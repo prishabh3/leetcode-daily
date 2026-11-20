@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-04T19:56:53.482Z",
-  "totalProblems": 98,
-  "totalSubmissions": 110,
+  "lastUpdated": "2026-12-04T19:57:35.422Z",
+  "totalProblems": 99,
+  "totalSubmissions": 111,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1024,6 +1024,19 @@
       "syncedAt": "2026-11-19T03:09:55.411Z",
       "filePath": "solutions/2706-minimum-score-by-changing-two-elements/cpp/solution.cpp"
     },
+    "2199940901": {
+      "problemId": "3298",
+      "slug": "maximize-consecutive-elements-in-an-array-after-modification",
+      "title": "Maximize Consecutive Elements in an Array After Modification",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2199940901",
+      "contentHash": "0ba0a9fef9be51593fa032aeb8e7f2de4b0aecd3d57c5810d532db5fed791956",
+      "syncedAt": "2026-12-04T19:57:35.415Z",
+      "filePath": "solutions/3298-maximize-consecutive-elements-in-an-array-after-modification/cpp/solution.cpp",
+      "solvedAt": "2026-11-20T11:27:23.000Z"
+    },
     "rank-scores-a592f06bef0a": {
       "problemId": "0178",
       "slug": "rank-scores",
@@ -1825,6 +1838,21 @@
       "lastSyncedAt": "2026-11-19T03:09:47.443Z",
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-19",
+      "tags": [],
+      "patterns": []
+    },
+    "3298": {
+      "id": "3298",
+      "title": "Maximize Consecutive Elements in an Array After Modification",
+      "slug": "maximize-consecutive-elements-in-an-array-after-modification",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:57:35.415Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
       "tags": [],
       "patterns": []
     },

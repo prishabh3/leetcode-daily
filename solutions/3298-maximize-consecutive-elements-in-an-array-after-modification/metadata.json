@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "3298",
+  "title": "Maximize Consecutive Elements in an Array After Modification",
+  "slug": "maximize-consecutive-elements-in-an-array-after-modification",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:57:35.417Z",
+  "lastSyncedAt": "2026-12-04T19:57:35.415Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3298-maximize-consecutive-elements-in-an-array-after-modification/cpp/solution.cpp",
+      "submissionId": "2199940901",
+      "contentHash": "0ba0a9fef9be51593fa032aeb8e7f2de4b0aecd3d57c5810d532db5fed791956",
+      "syncedAt": "2026-12-04T19:57:35.415Z",
+      "runtime": "264 ms",
+      "memory": "138 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}
