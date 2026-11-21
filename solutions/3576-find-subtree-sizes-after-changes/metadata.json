@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "3576",
+  "title": "Find Subtree Sizes After Changes",
+  "slug": "find-subtree-sizes-after-changes",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:57:43.550Z",
+  "lastSyncedAt": "2026-12-04T19:57:43.547Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3576-find-subtree-sizes-after-changes/cpp/solution.cpp",
+      "submissionId": "2200672284",
+      "contentHash": "4395eeb600a85107233d40ac66194648e5b046acad29268497b96f5dbb76dace",
+      "syncedAt": "2026-12-04T19:57:43.547Z",
+      "runtime": "428 ms",
+      "memory": "280.5 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}

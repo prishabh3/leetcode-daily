@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-04T19:57:35.422Z",
-  "totalProblems": 99,
-  "totalSubmissions": 111,
+  "lastUpdated": "2026-12-04T19:57:43.557Z",
+  "totalProblems": 100,
+  "totalSubmissions": 112,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1037,6 +1037,19 @@
       "filePath": "solutions/3298-maximize-consecutive-elements-in-an-array-after-modification/cpp/solution.cpp",
       "solvedAt": "2026-11-20T11:27:23.000Z"
     },
+    "2200672284": {
+      "problemId": "3576",
+      "slug": "find-subtree-sizes-after-changes",
+      "title": "Find Subtree Sizes After Changes",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2200672284",
+      "contentHash": "4395eeb600a85107233d40ac66194648e5b046acad29268497b96f5dbb76dace",
+      "syncedAt": "2026-12-04T19:57:43.547Z",
+      "filePath": "solutions/3576-find-subtree-sizes-after-changes/cpp/solution.cpp",
+      "solvedAt": "2026-11-21T15:48:01.000Z"
+    },
     "rank-scores-a592f06bef0a": {
       "problemId": "0178",
       "slug": "rank-scores",
@@ -1883,6 +1896,21 @@
       "lastSyncedAt": "2026-11-04T03:30:52.984Z",
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-06",
+      "tags": [],
+      "patterns": []
+    },
+    "3576": {
+      "id": "3576",
+      "title": "Find Subtree Sizes After Changes",
+      "slug": "find-subtree-sizes-after-changes",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:57:43.547Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
       "tags": [],
       "patterns": []
     },
