@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-04T19:57:43.557Z",
-  "totalProblems": 100,
-  "totalSubmissions": 112,
+  "lastUpdated": "2026-12-04T19:57:52.118Z",
+  "totalProblems": 101,
+  "totalSubmissions": 113,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1050,6 +1050,19 @@
       "filePath": "solutions/3576-find-subtree-sizes-after-changes/cpp/solution.cpp",
       "solvedAt": "2026-11-21T15:48:01.000Z"
     },
+    "2201023380": {
+      "problemId": "2243",
+      "slug": "check-if-all-as-appears-before-all-bs",
+      "title": "Check if All A's Appears Before All B's",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2201023380",
+      "contentHash": "ef5e9b95b03b739b058672ebb050f1f0492cba003f5d629f24e7749ce7922a69",
+      "syncedAt": "2026-12-04T19:57:52.107Z",
+      "filePath": "solutions/2243-check-if-all-as-appears-before-all-bs/cpp/solution.cpp",
+      "solvedAt": "2026-11-22T04:17:24.000Z"
+    },
     "rank-scores-a592f06bef0a": {
       "problemId": "0178",
       "slug": "rank-scores",
@@ -1641,6 +1654,21 @@
       "lastSyncedAt": "2026-10-25T10:45:18.571Z",
       "confidenceRating": 3,
       "nextReviewDate": "2026-10-25",
+      "tags": [],
+      "patterns": []
+    },
+    "2243": {
+      "id": "2243",
+      "title": "Check if All A's Appears Before All B's",
+      "slug": "check-if-all-as-appears-before-all-bs",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:57:52.107Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
       "tags": [],
       "patterns": []
     },

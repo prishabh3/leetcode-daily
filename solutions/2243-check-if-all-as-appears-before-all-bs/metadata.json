@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "2243",
+  "title": "Check if All A's Appears Before All B's",
+  "slug": "check-if-all-as-appears-before-all-bs",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:57:52.110Z",
+  "lastSyncedAt": "2026-12-04T19:57:52.107Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2243-check-if-all-as-appears-before-all-bs/cpp/solution.cpp",
+      "submissionId": "2201023380",
+      "contentHash": "ef5e9b95b03b739b058672ebb050f1f0492cba003f5d629f24e7749ce7922a69",
+      "syncedAt": "2026-12-04T19:57:52.107Z",
+      "runtime": "0 ms",
+      "memory": "8.2 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}
