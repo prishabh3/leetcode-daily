@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "1477",
+  "title": "Product of the Last K Numbers",
+  "slug": "product-of-the-last-k-numbers",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:58:00.401Z",
+  "lastSyncedAt": "2026-12-04T19:58:00.398Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/1477-product-of-the-last-k-numbers/cpp/solution.cpp",
+      "submissionId": "2202025066",
+      "contentHash": "6b5dd7ad64dc0b52488f4d4f6649d05779d221e94aa00e05e4dfb568f215f3a1",
+      "syncedAt": "2026-12-04T19:58:00.398Z",
+      "runtime": "124 ms",
+      "memory": "98.1 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}
