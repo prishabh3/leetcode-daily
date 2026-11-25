@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "3702",
+  "title": "Maximum Subarray With Equal Products",
+  "slug": "maximum-subarray-with-equal-products",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:58:09.824Z",
+  "lastSyncedAt": "2026-12-04T19:58:09.822Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3702-maximum-subarray-with-equal-products/cpp/solution.cpp",
+      "submissionId": "2203028911",
+      "contentHash": "87c0417a285dd655def9ae45025bb7aa5738b647f5a601a0fe677ae38efb68ea",
+      "syncedAt": "2026-12-04T19:58:09.822Z",
+      "runtime": "1 ms",
+      "memory": "28.2 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}

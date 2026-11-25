@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "4105",
+  "title": "Smallest Unique Subarray",
+  "slug": "smallest-unique-subarray",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:58:09.810Z",
+  "lastSyncedAt": "2026-12-04T19:58:09.807Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/4105-smallest-unique-subarray/cpp/solution.cpp",
+      "submissionId": "2203027164",
+      "contentHash": "69e1d2ff025e7ed09f5eb3f595649d598329a0cda7e8fb284da22806805d41f7",
+      "syncedAt": "2026-12-04T19:58:09.807Z",
+      "runtime": "796 ms",
+      "memory": "357.4 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}

@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **107** (🟢 Easy: **38** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414281)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414290)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414281)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414290)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,23 +24,23 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-102-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-104-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **Distinct Problems Tracked**: **102**
-- **Total Accepted Submissions**: **114**
-- **Repository Solutions & Historical Versions**: **114** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **Distinct Problems Tracked**: **104**
+- **Total Accepted Submissions**: **116**
+- **Repository Solutions & Historical Versions**: **116** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
 | 🟢 Easy | **11** |
-| 🟡 Medium | **89** |
+| 🟡 Medium | **91** |
 | 🔴 Hard | **2** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `95` |
+| C++ | `97` |
 | SQL | `4` |
 | Python 3 | `3` |
 
@@ -57,17 +57,17 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [3702. Maximum Subarray With Equal Products](./solutions/3702-maximum-subarray-with-equal-products) | Medium | C++ | [solution.cpp](./solutions/3702-maximum-subarray-with-equal-products/cpp/solution.cpp) |
+| [4105. Smallest Unique Subarray](./solutions/4105-smallest-unique-subarray) | Medium | C++ | [solution.cpp](./solutions/4105-smallest-unique-subarray/cpp/solution.cpp) |
 | [1477. Product of the Last K Numbers](./solutions/1477-product-of-the-last-k-numbers) | Medium | C++ | [solution.cpp](./solutions/1477-product-of-the-last-k-numbers/cpp/solution.cpp) |
 | [2243. Check if All A's Appears Before All B's](./solutions/2243-check-if-all-as-appears-before-all-bs) | Medium | C++ | [solution.cpp](./solutions/2243-check-if-all-as-appears-before-all-bs/cpp/solution.cpp) |
 | [3576. Find Subtree Sizes After Changes](./solutions/3576-find-subtree-sizes-after-changes) | Medium | C++ | [solution.cpp](./solutions/3576-find-subtree-sizes-after-changes/cpp/solution.cpp) |
 | [3298. Maximize Consecutive Elements in an Array After Modification](./solutions/3298-maximize-consecutive-elements-in-an-array-after-modification) | Medium | C++ | [solution.cpp](./solutions/3298-maximize-consecutive-elements-in-an-array-after-modification/cpp/solution.cpp) |
 | [0009. Palindrome Number](./solutions/0009-palindrome-number) | Easy | C++ | [solution.cpp](./solutions/0009-palindrome-number/cpp/solution.cpp) |
 | [2706. Minimum Score by Changing Two Elements](./solutions/2706-minimum-score-by-changing-two-elements) | Medium | C++ | [solution.cpp](./solutions/2706-minimum-score-by-changing-two-elements/cpp/solution.cpp) |
-| [3174. Minimum Number of Changes to Make Binary String Beautiful](./solutions/3174-minimum-number-of-changes-to-make-binary-string-beautiful) | Medium | C++ | [solution.cpp](./solutions/3174-minimum-number-of-changes-to-make-binary-string-beautiful/cpp/solution.cpp) |
-| [2879. Minimum Changes to Make K Semi-palindromes](./solutions/2879-minimum-changes-to-make-k-semi-palindromes) | Medium | C++ | [solution.cpp](./solutions/2879-minimum-changes-to-make-k-semi-palindromes/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (102)</strong></summary>
+<summary><strong>View All Tracked Problems (104)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -142,6 +142,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 3665 | [Twisted Mirror Path Count](./solutions/3665-twisted-mirror-path-count) | Medium | [`C++`](./solutions/3665-twisted-mirror-path-count/cpp) | - | [Notes](./solutions/3665-twisted-mirror-path-count/notes.md) | 2026-10-31 | `2026-11-02` |
 | 3674 | [Count Non-Decreasing Subarrays After K Operations](./solutions/3674-count-non-decreasing-subarrays-after-k-operations) | Medium | [`C++`](./solutions/3674-count-non-decreasing-subarrays-after-k-operations/cpp) | - | [Notes](./solutions/3674-count-non-decreasing-subarrays-after-k-operations/notes.md) | 2026-11-17 | `2026-11-17` |
 | 3693 | [Climbing Stairs II](./solutions/3693-climbing-stairs-ii) | Medium | [`C++`](./solutions/3693-climbing-stairs-ii/cpp) | - | [Notes](./solutions/3693-climbing-stairs-ii/notes.md) | 2026-11-10 | `2026-11-12` |
+| 3702 | [Maximum Subarray With Equal Products](./solutions/3702-maximum-subarray-with-equal-products) | Medium | [`C++`](./solutions/3702-maximum-subarray-with-equal-products/cpp) | - | [Notes](./solutions/3702-maximum-subarray-with-equal-products/notes.md) | 2026-12-04 | `2026-12-05` |
 | 3717 | [Minimum Operations to Make Elements Within K Subarrays Equal](./solutions/3717-minimum-operations-to-make-elements-within-k-subarrays-equal) | Medium | [`C++`](./solutions/3717-minimum-operations-to-make-elements-within-k-subarrays-equal/cpp) | - | [Notes](./solutions/3717-minimum-operations-to-make-elements-within-k-subarrays-equal/notes.md) | 2026-11-17 | `2026-11-17` |
 | 3736 | [Minimum Moves to Equal Array Elements III](./solutions/3736-minimum-moves-to-equal-array-elements-iii) | Easy | [`C++`](./solutions/3736-minimum-moves-to-equal-array-elements-iii/cpp) | - | [Notes](./solutions/3736-minimum-moves-to-equal-array-elements-iii/notes.md) | 2026-11-03 | `2026-11-05` |
 | 3769 | [Minimum Interval Selection to Cover Target Intervals](./solutions/3769-minimum-interval-selection-to-cover-target-intervals) | Medium | [`C++`](./solutions/3769-minimum-interval-selection-to-cover-target-intervals/cpp) | - | [Notes](./solutions/3769-minimum-interval-selection-to-cover-target-intervals/notes.md) | 2026-10-25 | `2026-10-25` |
@@ -159,6 +160,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 4078 | [Maximum Alternating Sum of Squares](./solutions/4078-maximum-alternating-sum-of-squares) | Medium | [`C++`](./solutions/4078-maximum-alternating-sum-of-squares/cpp) | - | [Notes](./solutions/4078-maximum-alternating-sum-of-squares/notes.md) | 2026-10-25 | `2026-10-25` |
 | 4084 | [Maximize Sum of Squares of Digits](./solutions/4084-maximize-sum-of-squares-of-digits) | Medium | [`C++`](./solutions/4084-maximize-sum-of-squares-of-digits/cpp) | - | [Notes](./solutions/4084-maximize-sum-of-squares-of-digits/notes.md) | 2026-10-25 | `2026-10-25` |
 | 4104 | [Shortest Path With At Most K Consecutive Identical Characters](./solutions/4104-shortest-path-with-at-most-k-consecutive-identical-characters) | Medium | [`C++`](./solutions/4104-shortest-path-with-at-most-k-consecutive-identical-characters/cpp) | - | [Notes](./solutions/4104-shortest-path-with-at-most-k-consecutive-identical-characters/notes.md) | 2026-11-17 | `2026-11-17` |
+| 4105 | [Smallest Unique Subarray](./solutions/4105-smallest-unique-subarray) | Medium | [`C++`](./solutions/4105-smallest-unique-subarray/cpp) | - | [Notes](./solutions/4105-smallest-unique-subarray/notes.md) | 2026-12-04 | `2026-12-05` |
 | 4116 | [Minimum Moves to Equal Array Elements III](./solutions/4116-minimum-moves-to-equal-array-elements-iii) | Medium | [`C++`](./solutions/4116-minimum-moves-to-equal-array-elements-iii/cpp) | - | [Notes](./solutions/4116-minimum-moves-to-equal-array-elements-iii/notes.md) | 2026-11-17 | `2026-11-17` |
 | 4147 | [Minimum Cost to Acquire Required Items](./solutions/4147-minimum-cost-to-acquire-required-items) | Medium | [`C++`](./solutions/4147-minimum-cost-to-acquire-required-items/cpp) | - | [Notes](./solutions/4147-minimum-cost-to-acquire-required-items/notes.md) | 2026-11-17 | `2026-11-17` |
 | 4184 | [Minimum Operations to Sort a Permutation](./solutions/4184-minimum-operations-to-sort-a-permutation) | Medium | [`C++`](./solutions/4184-minimum-operations-to-sort-a-permutation/cpp) | - | [Notes](./solutions/4184-minimum-operations-to-sort-a-permutation/notes.md) | 2026-10-25 | `2026-10-25` |
@@ -178,7 +180,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-04T19:58:00.408Z`_
+_Last synchronized via LC-Sync: `2026-12-04T19:58:09.830Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout

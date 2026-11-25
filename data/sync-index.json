@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-04T19:58:00.408Z",
-  "totalProblems": 102,
-  "totalSubmissions": 114,
+  "lastUpdated": "2026-12-04T19:58:09.830Z",
+  "totalProblems": 104,
+  "totalSubmissions": 116,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1076,6 +1076,32 @@
       "filePath": "solutions/1477-product-of-the-last-k-numbers/cpp/solution.cpp",
       "solvedAt": "2026-11-23T15:55:15.000Z"
     },
+    "2203027164": {
+      "problemId": "4105",
+      "slug": "smallest-unique-subarray",
+      "title": "Smallest Unique Subarray",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2203027164",
+      "contentHash": "69e1d2ff025e7ed09f5eb3f595649d598329a0cda7e8fb284da22806805d41f7",
+      "syncedAt": "2026-12-04T19:58:09.807Z",
+      "filePath": "solutions/4105-smallest-unique-subarray/cpp/solution.cpp",
+      "solvedAt": "2026-11-25T06:06:57.000Z"
+    },
+    "2203028911": {
+      "problemId": "3702",
+      "slug": "maximum-subarray-with-equal-products",
+      "title": "Maximum Subarray With Equal Products",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2203028911",
+      "contentHash": "87c0417a285dd655def9ae45025bb7aa5738b647f5a601a0fe677ae38efb68ea",
+      "syncedAt": "2026-12-04T19:58:09.822Z",
+      "filePath": "solutions/3702-maximum-subarray-with-equal-products/cpp/solution.cpp",
+      "solvedAt": "2026-11-25T06:09:49.000Z"
+    },
     "rank-scores-a592f06bef0a": {
       "problemId": "0178",
       "slug": "rank-scores",
@@ -2045,6 +2071,21 @@
       "tags": [],
       "patterns": []
     },
+    "3702": {
+      "id": "3702",
+      "title": "Maximum Subarray With Equal Products",
+      "slug": "maximum-subarray-with-equal-products",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:58:09.822Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
+      "tags": [],
+      "patterns": []
+    },
     "3717": {
       "id": "3717",
       "title": "Minimum Operations to Make Elements Within K Subarrays Equal",
@@ -2297,6 +2338,21 @@
       "lastSyncedAt": "2026-11-17T03:52:26.780Z",
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-17",
+      "tags": [],
+      "patterns": []
+    },
+    "4105": {
+      "id": "4105",
+      "title": "Smallest Unique Subarray",
+      "slug": "smallest-unique-subarray",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:58:09.807Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
       "tags": [],
       "patterns": []
     },
