@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-04T19:58:09.830Z",
-  "totalProblems": 104,
-  "totalSubmissions": 116,
+  "lastUpdated": "2026-12-04T19:58:21.160Z",
+  "totalProblems": 105,
+  "totalSubmissions": 117,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1102,6 +1102,19 @@
       "filePath": "solutions/3702-maximum-subarray-with-equal-products/cpp/solution.cpp",
       "solvedAt": "2026-11-25T06:09:49.000Z"
     },
+    "2203596171": {
+      "problemId": "3625",
+      "slug": "stone-removal-game",
+      "title": "Stone Removal Game",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2203596171",
+      "contentHash": "1bdf878667636ef9a5247d02053ac812376c405ffc043c5f323730192dbe835c",
+      "syncedAt": "2026-12-04T19:58:21.150Z",
+      "filePath": "solutions/3625-stone-removal-game/cpp/solution.cpp",
+      "solvedAt": "2026-11-26T03:30:36.000Z"
+    },
     "rank-scores-a592f06bef0a": {
       "problemId": "0178",
       "slug": "rank-scores",
@@ -2008,6 +2021,21 @@
       "lastSyncedAt": "2026-10-26T03:39:23.707Z",
       "confidenceRating": 3,
       "nextReviewDate": "2026-10-28",
+      "tags": [],
+      "patterns": []
+    },
+    "3625": {
+      "id": "3625",
+      "title": "Stone Removal Game",
+      "slug": "stone-removal-game",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:58:21.150Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
       "tags": [],
       "patterns": []
     },

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "3625",
+  "title": "Stone Removal Game",
+  "slug": "stone-removal-game",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:58:21.152Z",
+  "lastSyncedAt": "2026-12-04T19:58:21.150Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3625-stone-removal-game/cpp/solution.cpp",
+      "submissionId": "2203596171",
+      "contentHash": "1bdf878667636ef9a5247d02053ac812376c405ffc043c5f323730192dbe835c",
+      "syncedAt": "2026-12-04T19:58:21.150Z",
+      "runtime": "0 ms",
+      "memory": "7.7 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}

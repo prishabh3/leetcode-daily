@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **107** (🟢 Easy: **38** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414290)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414301)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414290)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414301)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,23 +24,23 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-104-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-105-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **Distinct Problems Tracked**: **104**
-- **Total Accepted Submissions**: **116**
-- **Repository Solutions & Historical Versions**: **116** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **Distinct Problems Tracked**: **105**
+- **Total Accepted Submissions**: **117**
+- **Repository Solutions & Historical Versions**: **117** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
 | 🟢 Easy | **11** |
-| 🟡 Medium | **91** |
+| 🟡 Medium | **92** |
 | 🔴 Hard | **2** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `97` |
+| C++ | `98` |
 | SQL | `4` |
 | Python 3 | `3` |
 
@@ -57,6 +57,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [3625. Stone Removal Game](./solutions/3625-stone-removal-game) | Medium | C++ | [solution.cpp](./solutions/3625-stone-removal-game/cpp/solution.cpp) |
 | [3702. Maximum Subarray With Equal Products](./solutions/3702-maximum-subarray-with-equal-products) | Medium | C++ | [solution.cpp](./solutions/3702-maximum-subarray-with-equal-products/cpp/solution.cpp) |
 | [4105. Smallest Unique Subarray](./solutions/4105-smallest-unique-subarray) | Medium | C++ | [solution.cpp](./solutions/4105-smallest-unique-subarray/cpp/solution.cpp) |
 | [1477. Product of the Last K Numbers](./solutions/1477-product-of-the-last-k-numbers) | Medium | C++ | [solution.cpp](./solutions/1477-product-of-the-last-k-numbers/cpp/solution.cpp) |
@@ -64,10 +65,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [3576. Find Subtree Sizes After Changes](./solutions/3576-find-subtree-sizes-after-changes) | Medium | C++ | [solution.cpp](./solutions/3576-find-subtree-sizes-after-changes/cpp/solution.cpp) |
 | [3298. Maximize Consecutive Elements in an Array After Modification](./solutions/3298-maximize-consecutive-elements-in-an-array-after-modification) | Medium | C++ | [solution.cpp](./solutions/3298-maximize-consecutive-elements-in-an-array-after-modification/cpp/solution.cpp) |
 | [0009. Palindrome Number](./solutions/0009-palindrome-number) | Easy | C++ | [solution.cpp](./solutions/0009-palindrome-number/cpp/solution.cpp) |
-| [2706. Minimum Score by Changing Two Elements](./solutions/2706-minimum-score-by-changing-two-elements) | Medium | C++ | [solution.cpp](./solutions/2706-minimum-score-by-changing-two-elements/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (104)</strong></summary>
+<summary><strong>View All Tracked Problems (105)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -138,6 +138,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 3505 | [Minimum Operations to Make Elements Within K Subarrays Equal](./solutions/3505-minimum-operations-to-make-elements-within-k-subarrays-equal) | Medium | [`C++`](./solutions/3505-minimum-operations-to-make-elements-within-k-subarrays-equal/cpp) | - | [Notes](./solutions/3505-minimum-operations-to-make-elements-within-k-subarrays-equal/notes.md) | 2026-11-04 | `2026-11-06` |
 | 3576 | [Find Subtree Sizes After Changes](./solutions/3576-find-subtree-sizes-after-changes) | Medium | [`C++`](./solutions/3576-find-subtree-sizes-after-changes/cpp) | - | [Notes](./solutions/3576-find-subtree-sizes-after-changes/notes.md) | 2026-12-04 | `2026-12-05` |
 | 3619 | [Count Islands With Total Value Divisible by K](./solutions/3619-count-islands-with-total-value-divisible-by-k) | Medium | [`C++`](./solutions/3619-count-islands-with-total-value-divisible-by-k/cpp) | - | [Notes](./solutions/3619-count-islands-with-total-value-divisible-by-k/notes.md) | 2026-10-26 | `2026-10-28` |
+| 3625 | [Stone Removal Game](./solutions/3625-stone-removal-game) | Medium | [`C++`](./solutions/3625-stone-removal-game/cpp) | - | [Notes](./solutions/3625-stone-removal-game/notes.md) | 2026-12-04 | `2026-12-05` |
 | 3644 | [Minimum Positive Sum Subarray ](./solutions/3644-minimum-positive-sum-subarray) | Medium | [`C++`](./solutions/3644-minimum-positive-sum-subarray/cpp) | - | [Notes](./solutions/3644-minimum-positive-sum-subarray/notes.md) | 2026-11-17 | `2026-11-17` |
 | 3665 | [Twisted Mirror Path Count](./solutions/3665-twisted-mirror-path-count) | Medium | [`C++`](./solutions/3665-twisted-mirror-path-count/cpp) | - | [Notes](./solutions/3665-twisted-mirror-path-count/notes.md) | 2026-10-31 | `2026-11-02` |
 | 3674 | [Count Non-Decreasing Subarrays After K Operations](./solutions/3674-count-non-decreasing-subarrays-after-k-operations) | Medium | [`C++`](./solutions/3674-count-non-decreasing-subarrays-after-k-operations/cpp) | - | [Notes](./solutions/3674-count-non-decreasing-subarrays-after-k-operations/notes.md) | 2026-11-17 | `2026-11-17` |
@@ -180,7 +181,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-04T19:58:09.830Z`_
+_Last synchronized via LC-Sync: `2026-12-04T19:58:21.160Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
