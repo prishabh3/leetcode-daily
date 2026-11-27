@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **107** (🟢 Easy: **38** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414301)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414308)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414301)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414308)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,23 +24,23 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-105-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-106-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **Distinct Problems Tracked**: **105**
-- **Total Accepted Submissions**: **117**
-- **Repository Solutions & Historical Versions**: **117** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **Distinct Problems Tracked**: **106**
+- **Total Accepted Submissions**: **118**
+- **Repository Solutions & Historical Versions**: **118** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
 | 🟢 Easy | **11** |
-| 🟡 Medium | **92** |
+| 🟡 Medium | **93** |
 | 🔴 Hard | **2** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `98` |
+| C++ | `99` |
 | SQL | `4` |
 | Python 3 | `3` |
 
@@ -57,6 +57,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [3742. Maximum Number of Items From Sale I](./solutions/3742-maximum-number-of-items-from-sale-i) | Medium | C++ | [solution.cpp](./solutions/3742-maximum-number-of-items-from-sale-i/cpp/solution.cpp) |
 | [3625. Stone Removal Game](./solutions/3625-stone-removal-game) | Medium | C++ | [solution.cpp](./solutions/3625-stone-removal-game/cpp/solution.cpp) |
 | [3702. Maximum Subarray With Equal Products](./solutions/3702-maximum-subarray-with-equal-products) | Medium | C++ | [solution.cpp](./solutions/3702-maximum-subarray-with-equal-products/cpp/solution.cpp) |
 | [4105. Smallest Unique Subarray](./solutions/4105-smallest-unique-subarray) | Medium | C++ | [solution.cpp](./solutions/4105-smallest-unique-subarray/cpp/solution.cpp) |
@@ -64,10 +65,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [2243. Check if All A's Appears Before All B's](./solutions/2243-check-if-all-as-appears-before-all-bs) | Medium | C++ | [solution.cpp](./solutions/2243-check-if-all-as-appears-before-all-bs/cpp/solution.cpp) |
 | [3576. Find Subtree Sizes After Changes](./solutions/3576-find-subtree-sizes-after-changes) | Medium | C++ | [solution.cpp](./solutions/3576-find-subtree-sizes-after-changes/cpp/solution.cpp) |
 | [3298. Maximize Consecutive Elements in an Array After Modification](./solutions/3298-maximize-consecutive-elements-in-an-array-after-modification) | Medium | C++ | [solution.cpp](./solutions/3298-maximize-consecutive-elements-in-an-array-after-modification/cpp/solution.cpp) |
-| [0009. Palindrome Number](./solutions/0009-palindrome-number) | Easy | C++ | [solution.cpp](./solutions/0009-palindrome-number/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (105)</strong></summary>
+<summary><strong>View All Tracked Problems (106)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -146,6 +146,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 3702 | [Maximum Subarray With Equal Products](./solutions/3702-maximum-subarray-with-equal-products) | Medium | [`C++`](./solutions/3702-maximum-subarray-with-equal-products/cpp) | - | [Notes](./solutions/3702-maximum-subarray-with-equal-products/notes.md) | 2026-12-04 | `2026-12-05` |
 | 3717 | [Minimum Operations to Make Elements Within K Subarrays Equal](./solutions/3717-minimum-operations-to-make-elements-within-k-subarrays-equal) | Medium | [`C++`](./solutions/3717-minimum-operations-to-make-elements-within-k-subarrays-equal/cpp) | - | [Notes](./solutions/3717-minimum-operations-to-make-elements-within-k-subarrays-equal/notes.md) | 2026-11-17 | `2026-11-17` |
 | 3736 | [Minimum Moves to Equal Array Elements III](./solutions/3736-minimum-moves-to-equal-array-elements-iii) | Easy | [`C++`](./solutions/3736-minimum-moves-to-equal-array-elements-iii/cpp) | - | [Notes](./solutions/3736-minimum-moves-to-equal-array-elements-iii/notes.md) | 2026-11-03 | `2026-11-05` |
+| 3742 | [Maximum Number of Items From Sale I](./solutions/3742-maximum-number-of-items-from-sale-i) | Medium | [`C++`](./solutions/3742-maximum-number-of-items-from-sale-i/cpp) | - | [Notes](./solutions/3742-maximum-number-of-items-from-sale-i/notes.md) | 2026-12-04 | `2026-12-05` |
 | 3769 | [Minimum Interval Selection to Cover Target Intervals](./solutions/3769-minimum-interval-selection-to-cover-target-intervals) | Medium | [`C++`](./solutions/3769-minimum-interval-selection-to-cover-target-intervals/cpp) | - | [Notes](./solutions/3769-minimum-interval-selection-to-cover-target-intervals/notes.md) | 2026-10-25 | `2026-10-25` |
 | 3789 | [Minimum Cost to Acquire Required Items](./solutions/3789-minimum-cost-to-acquire-required-items) | Medium | [`C++`](./solutions/3789-minimum-cost-to-acquire-required-items/cpp) | - | [Notes](./solutions/3789-minimum-cost-to-acquire-required-items/notes.md) | 2026-11-11 | `2026-11-13` |
 | 3823 | [Count Islands With Total Value Divisible by K](./solutions/3823-count-islands-with-total-value-divisible-by-k) | Medium | [`C++`](./solutions/3823-count-islands-with-total-value-divisible-by-k/cpp) | - | [Notes](./solutions/3823-count-islands-with-total-value-divisible-by-k/notes.md) | 2026-11-17 | `2026-11-17` |
@@ -181,7 +182,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-04T19:58:21.160Z`_
+_Last synchronized via LC-Sync: `2026-12-04T19:58:28.372Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "3742",
+  "title": "Maximum Number of Items From Sale I",
+  "slug": "maximum-number-of-items-from-sale-i",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:58:28.363Z",
+  "lastSyncedAt": "2026-12-04T19:58:28.360Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3742-maximum-number-of-items-from-sale-i/cpp/solution.cpp",
+      "submissionId": "2204291723",
+      "contentHash": "6cb9d0a5d69c98ae500fcf08c4f22a5bc0db666abe756358d396286b07948fdd",
+      "syncedAt": "2026-12-04T19:58:28.360Z",
+      "runtime": "29 ms",
+      "memory": "47 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}
