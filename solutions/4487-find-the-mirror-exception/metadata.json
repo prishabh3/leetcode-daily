@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "4487",
+  "title": "Find the Mirror Exception",
+  "slug": "find-the-mirror-exception",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:58:45.583Z",
+  "lastSyncedAt": "2026-12-04T19:58:45.580Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/4487-find-the-mirror-exception/cpp/solution.cpp",
+      "submissionId": "2205474064",
+      "contentHash": "bd10bdaffdc7969b44c45e72d30eeb4a44665b22afebba56624ce02c122338a2",
+      "syncedAt": "2026-12-04T19:58:45.580Z",
+      "runtime": "8 ms",
+      "memory": "34.9 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}

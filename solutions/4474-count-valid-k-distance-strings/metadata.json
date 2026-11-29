@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "4474",
+  "title": "Count Valid K-Distance Strings",
+  "slug": "count-valid-k-distance-strings",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:58:45.591Z",
+  "lastSyncedAt": "2026-12-04T19:58:45.590Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/4474-count-valid-k-distance-strings/cpp/solution.cpp",
+      "submissionId": "2205496713",
+      "contentHash": "18429f8597b1dbde53038962499dc9275062e9297b47f1b9d10292f94d3f68f9",
+      "syncedAt": "2026-12-04T19:58:45.590Z",
+      "runtime": "0 ms",
+      "memory": "8.7 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-04T19:58:36.566Z",
-  "totalProblems": 107,
-  "totalSubmissions": 119,
+  "lastUpdated": "2026-12-04T19:58:45.605Z",
+  "totalProblems": 111,
+  "totalSubmissions": 123,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1141,6 +1141,58 @@
       "filePath": "solutions/3745-maximum-number-of-items-from-sale-ii/cpp/solution.cpp",
       "solvedAt": "2026-11-28T03:22:29.000Z"
     },
+    "2205445784": {
+      "problemId": "2198",
+      "slug": "process-restricted-friend-requests",
+      "title": "Process Restricted Friend Requests",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2205445784",
+      "contentHash": "89402c1095b2e44f1e3ec82c54652a8d0fdc3cb7b4aa4ccb8b41ab96c1549d77",
+      "syncedAt": "2026-12-04T19:58:45.565Z",
+      "filePath": "solutions/2198-process-restricted-friend-requests/cpp/solution.cpp",
+      "solvedAt": "2026-11-29T01:46:52.000Z"
+    },
+    "2205474064": {
+      "problemId": "4487",
+      "slug": "find-the-mirror-exception",
+      "title": "Find the Mirror Exception",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2205474064",
+      "contentHash": "bd10bdaffdc7969b44c45e72d30eeb4a44665b22afebba56624ce02c122338a2",
+      "syncedAt": "2026-12-04T19:58:45.580Z",
+      "filePath": "solutions/4487-find-the-mirror-exception/cpp/solution.cpp",
+      "solvedAt": "2026-11-29T02:46:52.000Z"
+    },
+    "2205496713": {
+      "problemId": "4474",
+      "slug": "count-valid-k-distance-strings",
+      "title": "Count Valid K-Distance Strings",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2205496713",
+      "contentHash": "18429f8597b1dbde53038962499dc9275062e9297b47f1b9d10292f94d3f68f9",
+      "syncedAt": "2026-12-04T19:58:45.590Z",
+      "filePath": "solutions/4474-count-valid-k-distance-strings/cpp/solution.cpp",
+      "solvedAt": "2026-11-29T03:04:29.000Z"
+    },
+    "2205517412": {
+      "problemId": "4423",
+      "slug": "maximum-billboard-revenue",
+      "title": "Maximum Billboard Revenue",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2205517412",
+      "contentHash": "9ceade2eea9c6378ffff71602eae72bea79c77196f19f3dcb51226296b479be7",
+      "syncedAt": "2026-12-04T19:58:45.598Z",
+      "filePath": "solutions/4423-maximum-billboard-revenue/cpp/solution.cpp",
+      "solvedAt": "2026-11-29T03:22:54.000Z"
+    },
     "rank-scores-a592f06bef0a": {
       "problemId": "0178",
       "slug": "rank-scores",
@@ -1732,6 +1784,21 @@
       "lastSyncedAt": "2026-11-17T03:53:26.479Z",
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-17",
+      "tags": [],
+      "patterns": []
+    },
+    "2198": {
+      "id": "2198",
+      "title": "Process Restricted Friend Requests",
+      "slug": "process-restricted-friend-requests",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:58:45.565Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
       "tags": [],
       "patterns": []
     },
@@ -2605,6 +2672,21 @@
       "tags": [],
       "patterns": []
     },
+    "4423": {
+      "id": "4423",
+      "title": "Maximum Billboard Revenue",
+      "slug": "maximum-billboard-revenue",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:58:45.598Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
+      "tags": [],
+      "patterns": []
+    },
     "4430": {
       "id": "4430",
       "title": "Minimum Deletions to Make Array Sharp",
@@ -2647,6 +2729,36 @@
       "lastSyncedAt": "2026-10-25T10:44:56.384Z",
       "confidenceRating": 3,
       "nextReviewDate": "2026-10-25",
+      "tags": [],
+      "patterns": []
+    },
+    "4474": {
+      "id": "4474",
+      "title": "Count Valid K-Distance Strings",
+      "slug": "count-valid-k-distance-strings",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:58:45.590Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
+      "tags": [],
+      "patterns": []
+    },
+    "4487": {
+      "id": "4487",
+      "title": "Find the Mirror Exception",
+      "slug": "find-the-mirror-exception",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:58:45.580Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
       "tags": [],
       "patterns": []
     },

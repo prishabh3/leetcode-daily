@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **107** (🟢 Easy: **38** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414316)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414325)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414316)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414325)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,23 +24,23 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-107-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-111-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **Distinct Problems Tracked**: **107**
-- **Total Accepted Submissions**: **119**
-- **Repository Solutions & Historical Versions**: **119** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **Distinct Problems Tracked**: **111**
+- **Total Accepted Submissions**: **123**
+- **Repository Solutions & Historical Versions**: **123** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
 | 🟢 Easy | **11** |
-| 🟡 Medium | **94** |
+| 🟡 Medium | **98** |
 | 🔴 Hard | **2** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `100` |
+| C++ | `104` |
 | SQL | `4` |
 | Python 3 | `3` |
 
@@ -57,17 +57,17 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [4423. Maximum Billboard Revenue](./solutions/4423-maximum-billboard-revenue) | Medium | C++ | [solution.cpp](./solutions/4423-maximum-billboard-revenue/cpp/solution.cpp) |
+| [4474. Count Valid K-Distance Strings](./solutions/4474-count-valid-k-distance-strings) | Medium | C++ | [solution.cpp](./solutions/4474-count-valid-k-distance-strings/cpp/solution.cpp) |
+| [4487. Find the Mirror Exception](./solutions/4487-find-the-mirror-exception) | Medium | C++ | [solution.cpp](./solutions/4487-find-the-mirror-exception/cpp/solution.cpp) |
+| [2198. Process Restricted Friend Requests](./solutions/2198-process-restricted-friend-requests) | Medium | C++ | [solution.cpp](./solutions/2198-process-restricted-friend-requests/cpp/solution.cpp) |
 | [3745. Maximum Number of Items From Sale II](./solutions/3745-maximum-number-of-items-from-sale-ii) | Medium | C++ | [solution.cpp](./solutions/3745-maximum-number-of-items-from-sale-ii/cpp/solution.cpp) |
 | [3742. Maximum Number of Items From Sale I](./solutions/3742-maximum-number-of-items-from-sale-i) | Medium | C++ | [solution.cpp](./solutions/3742-maximum-number-of-items-from-sale-i/cpp/solution.cpp) |
 | [3625. Stone Removal Game](./solutions/3625-stone-removal-game) | Medium | C++ | [solution.cpp](./solutions/3625-stone-removal-game/cpp/solution.cpp) |
 | [3702. Maximum Subarray With Equal Products](./solutions/3702-maximum-subarray-with-equal-products) | Medium | C++ | [solution.cpp](./solutions/3702-maximum-subarray-with-equal-products/cpp/solution.cpp) |
-| [4105. Smallest Unique Subarray](./solutions/4105-smallest-unique-subarray) | Medium | C++ | [solution.cpp](./solutions/4105-smallest-unique-subarray/cpp/solution.cpp) |
-| [1477. Product of the Last K Numbers](./solutions/1477-product-of-the-last-k-numbers) | Medium | C++ | [solution.cpp](./solutions/1477-product-of-the-last-k-numbers/cpp/solution.cpp) |
-| [2243. Check if All A's Appears Before All B's](./solutions/2243-check-if-all-as-appears-before-all-bs) | Medium | C++ | [solution.cpp](./solutions/2243-check-if-all-as-appears-before-all-bs/cpp/solution.cpp) |
-| [3576. Find Subtree Sizes After Changes](./solutions/3576-find-subtree-sizes-after-changes) | Medium | C++ | [solution.cpp](./solutions/3576-find-subtree-sizes-after-changes/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (107)</strong></summary>
+<summary><strong>View All Tracked Problems (111)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -117,6 +117,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 1791 | [Richest Customer Wealth](./solutions/1791-richest-customer-wealth) | Medium | [`C++`](./solutions/1791-richest-customer-wealth/cpp) | - | [Notes](./solutions/1791-richest-customer-wealth/notes.md) | 2026-10-25 | `2026-10-25` |
 | 1882 | [Process Tasks Using Servers](./solutions/1882-process-tasks-using-servers) | Medium | [`C++`](./solutions/1882-process-tasks-using-servers/cpp) | - | [Notes](./solutions/1882-process-tasks-using-servers/notes.md) | 2026-11-07 | `2026-11-09` |
 | 2012 | [Process Tasks Using Servers](./solutions/2012-process-tasks-using-servers) | Medium | [`C++`](./solutions/2012-process-tasks-using-servers/cpp) | - | [Notes](./solutions/2012-process-tasks-using-servers/notes.md) | 2026-11-17 | `2026-11-17` |
+| 2198 | [Process Restricted Friend Requests](./solutions/2198-process-restricted-friend-requests) | Medium | [`C++`](./solutions/2198-process-restricted-friend-requests/cpp) | - | [Notes](./solutions/2198-process-restricted-friend-requests/notes.md) | 2026-12-04 | `2026-12-05` |
 | 2210 | [Find Target Indices After Sorting Array](./solutions/2210-find-target-indices-after-sorting-array) | Medium | [`C++`](./solutions/2210-find-target-indices-after-sorting-array/cpp) | - | [Notes](./solutions/2210-find-target-indices-after-sorting-array/notes.md) | 2026-10-25 | `2026-10-25` |
 | 2243 | [Check if All A's Appears Before All B's](./solutions/2243-check-if-all-as-appears-before-all-bs) | Medium | [`C++`](./solutions/2243-check-if-all-as-appears-before-all-bs/cpp) | - | [Notes](./solutions/2243-check-if-all-as-appears-before-all-bs/notes.md) | 2026-12-04 | `2026-12-05` |
 | 2361 | [Calculate Digit Sum of a String](./solutions/2361-calculate-digit-sum-of-a-string) | Medium | [`C++`](./solutions/2361-calculate-digit-sum-of-a-string/cpp) | - | [Notes](./solutions/2361-calculate-digit-sum-of-a-string/notes.md) | 2026-11-17 | `2026-11-17` |
@@ -175,15 +176,18 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 4391 | [Count Subarrays With Loose Bounds](./solutions/4391-count-subarrays-with-loose-bounds) | Medium | [`C++`](./solutions/4391-count-subarrays-with-loose-bounds/cpp) | - | [Notes](./solutions/4391-count-subarrays-with-loose-bounds/notes.md) | 2026-10-25 | `2026-10-25` |
 | 4402 | [Count Magical Substring Pairs I](./solutions/4402-count-magical-substring-pairs-i) | Medium | [`C++`](./solutions/4402-count-magical-substring-pairs-i/cpp) | - | [Notes](./solutions/4402-count-magical-substring-pairs-i/notes.md) | 2026-10-25 | `2026-10-25` |
 | 4403 | [Count Magical Substring Pairs II](./solutions/4403-count-magical-substring-pairs-ii) | Medium | [`C++`](./solutions/4403-count-magical-substring-pairs-ii/cpp) | - | [Notes](./solutions/4403-count-magical-substring-pairs-ii/notes.md) | 2026-10-25 | `2026-10-25` |
+| 4423 | [Maximum Billboard Revenue](./solutions/4423-maximum-billboard-revenue) | Medium | [`C++`](./solutions/4423-maximum-billboard-revenue/cpp) | - | [Notes](./solutions/4423-maximum-billboard-revenue/notes.md) | 2026-12-04 | `2026-12-05` |
 | 4430 | [Minimum Deletions to Make Array Sharp](./solutions/4430-minimum-deletions-to-make-array-sharp) | Medium | [`C++`](./solutions/4430-minimum-deletions-to-make-array-sharp/cpp) | - | [Notes](./solutions/4430-minimum-deletions-to-make-array-sharp/notes.md) | 2026-10-25 | `2026-10-25` |
 | 4436 | [Difference Between Peaks and Valleys](./solutions/4436-difference-between-peaks-and-valleys) | Medium | [`C++`](./solutions/4436-difference-between-peaks-and-valleys/cpp) | - | [Notes](./solutions/4436-difference-between-peaks-and-valleys/notes.md) | 2026-10-25 | `2026-10-25` |
 | 4456 | [Last Visited Cell in a Directional Grid](./solutions/4456-last-visited-cell-in-a-directional-grid) | Medium | [`C++`](./solutions/4456-last-visited-cell-in-a-directional-grid/cpp) | - | [Notes](./solutions/4456-last-visited-cell-in-a-directional-grid/notes.md) | 2026-10-25 | `2026-10-25` |
+| 4474 | [Count Valid K-Distance Strings](./solutions/4474-count-valid-k-distance-strings) | Medium | [`C++`](./solutions/4474-count-valid-k-distance-strings/cpp) | - | [Notes](./solutions/4474-count-valid-k-distance-strings/notes.md) | 2026-12-04 | `2026-12-05` |
+| 4487 | [Find the Mirror Exception](./solutions/4487-find-the-mirror-exception) | Medium | [`C++`](./solutions/4487-find-the-mirror-exception/cpp) | - | [Notes](./solutions/4487-find-the-mirror-exception/notes.md) | 2026-12-04 | `2026-12-05` |
 
 </details>
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-04T19:58:36.566Z`_
+_Last synchronized via LC-Sync: `2026-12-04T19:58:45.605Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout

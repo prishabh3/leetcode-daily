@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "2198",
+  "title": "Process Restricted Friend Requests",
+  "slug": "process-restricted-friend-requests",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:58:45.568Z",
+  "lastSyncedAt": "2026-12-04T19:58:45.565Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2198-process-restricted-friend-requests/cpp/solution.cpp",
+      "submissionId": "2205445784",
+      "contentHash": "89402c1095b2e44f1e3ec82c54652a8d0fdc3cb7b4aa4ccb8b41ab96c1549d77",
+      "syncedAt": "2026-12-04T19:58:45.565Z",
+      "runtime": "141 ms",
+      "memory": "26.1 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}

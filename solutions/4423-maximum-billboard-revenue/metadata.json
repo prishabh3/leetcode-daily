@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "4423",
+  "title": "Maximum Billboard Revenue",
+  "slug": "maximum-billboard-revenue",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:58:45.600Z",
+  "lastSyncedAt": "2026-12-04T19:58:45.598Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/4423-maximum-billboard-revenue/cpp/solution.cpp",
+      "submissionId": "2205517412",
+      "contentHash": "9ceade2eea9c6378ffff71602eae72bea79c77196f19f3dcb51226296b479be7",
+      "syncedAt": "2026-12-04T19:58:45.598Z",
+      "runtime": "43 ms",
+      "memory": "246 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}
