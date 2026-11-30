@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "1459",
+  "title": "Apply Discount Every n Orders",
+  "slug": "apply-discount-every-n-orders",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:58:58.601Z",
+  "lastSyncedAt": "2026-12-04T19:58:58.597Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/1459-apply-discount-every-n-orders/cpp/solution.cpp",
+      "submissionId": "2206207796",
+      "contentHash": "3dc04a63961bc720b7017c28cac98fe6bbf4b54830c92403bef95cf9363b494c",
+      "syncedAt": "2026-12-04T19:58:58.597Z",
+      "runtime": "13 ms",
+      "memory": "132 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}

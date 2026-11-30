@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-04T19:58:45.605Z",
-  "totalProblems": 111,
-  "totalSubmissions": 123,
+  "lastUpdated": "2026-12-04T19:58:58.611Z",
+  "totalProblems": 112,
+  "totalSubmissions": 124,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1193,6 +1193,19 @@
       "filePath": "solutions/4423-maximum-billboard-revenue/cpp/solution.cpp",
       "solvedAt": "2026-11-29T03:22:54.000Z"
     },
+    "2206207796": {
+      "problemId": "1459",
+      "slug": "apply-discount-every-n-orders",
+      "title": "Apply Discount Every n Orders",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2206207796",
+      "contentHash": "3dc04a63961bc720b7017c28cac98fe6bbf4b54830c92403bef95cf9363b494c",
+      "syncedAt": "2026-12-04T19:58:58.597Z",
+      "filePath": "solutions/1459-apply-discount-every-n-orders/cpp/solution.cpp",
+      "solvedAt": "2026-11-30T05:16:24.000Z"
+    },
     "rank-scores-a592f06bef0a": {
       "problemId": "0178",
       "slug": "rank-scores",
@@ -1604,6 +1617,21 @@
       "lastSyncedAt": "2026-10-25T08:29:56.926Z",
       "confidenceRating": 3,
       "nextReviewDate": "2026-10-27",
+      "tags": [],
+      "patterns": []
+    },
+    "1459": {
+      "id": "1459",
+      "title": "Apply Discount Every n Orders",
+      "slug": "apply-discount-every-n-orders",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:58:58.597Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
       "tags": [],
       "patterns": []
     },

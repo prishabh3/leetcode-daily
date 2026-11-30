@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **107** (🟢 Easy: **38** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414325)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414339)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414325)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414339)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,23 +24,23 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-111-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-112-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **Distinct Problems Tracked**: **111**
-- **Total Accepted Submissions**: **123**
-- **Repository Solutions & Historical Versions**: **123** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **Distinct Problems Tracked**: **112**
+- **Total Accepted Submissions**: **124**
+- **Repository Solutions & Historical Versions**: **124** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
 | 🟢 Easy | **11** |
-| 🟡 Medium | **98** |
+| 🟡 Medium | **99** |
 | 🔴 Hard | **2** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `104` |
+| C++ | `105` |
 | SQL | `4` |
 | Python 3 | `3` |
 
@@ -57,6 +57,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [1459. Apply Discount Every n Orders](./solutions/1459-apply-discount-every-n-orders) | Medium | C++ | [solution.cpp](./solutions/1459-apply-discount-every-n-orders/cpp/solution.cpp) |
 | [4423. Maximum Billboard Revenue](./solutions/4423-maximum-billboard-revenue) | Medium | C++ | [solution.cpp](./solutions/4423-maximum-billboard-revenue/cpp/solution.cpp) |
 | [4474. Count Valid K-Distance Strings](./solutions/4474-count-valid-k-distance-strings) | Medium | C++ | [solution.cpp](./solutions/4474-count-valid-k-distance-strings/cpp/solution.cpp) |
 | [4487. Find the Mirror Exception](./solutions/4487-find-the-mirror-exception) | Medium | C++ | [solution.cpp](./solutions/4487-find-the-mirror-exception/cpp/solution.cpp) |
@@ -64,10 +65,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [3745. Maximum Number of Items From Sale II](./solutions/3745-maximum-number-of-items-from-sale-ii) | Medium | C++ | [solution.cpp](./solutions/3745-maximum-number-of-items-from-sale-ii/cpp/solution.cpp) |
 | [3742. Maximum Number of Items From Sale I](./solutions/3742-maximum-number-of-items-from-sale-i) | Medium | C++ | [solution.cpp](./solutions/3742-maximum-number-of-items-from-sale-i/cpp/solution.cpp) |
 | [3625. Stone Removal Game](./solutions/3625-stone-removal-game) | Medium | C++ | [solution.cpp](./solutions/3625-stone-removal-game/cpp/solution.cpp) |
-| [3702. Maximum Subarray With Equal Products](./solutions/3702-maximum-subarray-with-equal-products) | Medium | C++ | [solution.cpp](./solutions/3702-maximum-subarray-with-equal-products/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (111)</strong></summary>
+<summary><strong>View All Tracked Problems (112)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -105,6 +105,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 1385 | [Find the Distance Value Between Two Arrays](./solutions/1385-find-the-distance-value-between-two-arrays) | Easy | [`C++`](./solutions/1385-find-the-distance-value-between-two-arrays/cpp) | - | [Notes](./solutions/1385-find-the-distance-value-between-two-arrays/notes.md) | 2026-11-05 | `2026-11-07` |
 | 1396 | [Count Servers that Communicate](./solutions/1396-count-servers-that-communicate) | Medium | [`C++`](./solutions/1396-count-servers-that-communicate/cpp) | - | [Notes](./solutions/1396-count-servers-that-communicate/notes.md) | 2026-11-17 | `2026-11-17` |
 | 1407 | [Top Travellers](./solutions/1407-top-travellers) | Easy | [`C++`](./solutions/1407-top-travellers/cpp) | - | [Notes](./solutions/1407-top-travellers/notes.md) | 2026-10-25 | `2026-10-27` |
+| 1459 | [Apply Discount Every n Orders](./solutions/1459-apply-discount-every-n-orders) | Medium | [`C++`](./solutions/1459-apply-discount-every-n-orders/cpp) | - | [Notes](./solutions/1459-apply-discount-every-n-orders/notes.md) | 2026-12-04 | `2026-12-05` |
 | 1477 | [Product of the Last K Numbers](./solutions/1477-product-of-the-last-k-numbers) | Medium | [`C++`](./solutions/1477-product-of-the-last-k-numbers/cpp) | - | [Notes](./solutions/1477-product-of-the-last-k-numbers/notes.md) | 2026-12-04 | `2026-12-05` |
 | 1486 | [Find the Distance Value Between Two Arrays](./solutions/1486-find-the-distance-value-between-two-arrays) | Medium | [`C++`](./solutions/1486-find-the-distance-value-between-two-arrays/cpp) | - | [Notes](./solutions/1486-find-the-distance-value-between-two-arrays/notes.md) | 2026-11-17 | `2026-11-17` |
 | 1606 | [Find Servers That Handled Most Number of Requests](./solutions/1606-find-servers-that-handled-most-number-of-requests) | Hard | [`C++`](./solutions/1606-find-servers-that-handled-most-number-of-requests/cpp) | - | [Notes](./solutions/1606-find-servers-that-handled-most-number-of-requests/notes.md) | 2026-11-09 | `2026-11-11` |
@@ -187,7 +188,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-04T19:58:45.605Z`_
+_Last synchronized via LC-Sync: `2026-12-04T19:58:58.611Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
