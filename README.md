@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **107** (🟢 Easy: **38** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414339)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414347)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414339)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414347)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,23 +24,23 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-112-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-113-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **Distinct Problems Tracked**: **112**
-- **Total Accepted Submissions**: **124**
-- **Repository Solutions & Historical Versions**: **124** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **Distinct Problems Tracked**: **113**
+- **Total Accepted Submissions**: **125**
+- **Repository Solutions & Historical Versions**: **125** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
 | 🟢 Easy | **11** |
-| 🟡 Medium | **99** |
+| 🟡 Medium | **100** |
 | 🔴 Hard | **2** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `105` |
+| C++ | `106` |
 | SQL | `4` |
 | Python 3 | `3` |
 
@@ -57,6 +57,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [1307. Ugly Number III](./solutions/1307-ugly-number-iii) | Medium | C++ | [solution.cpp](./solutions/1307-ugly-number-iii/cpp/solution.cpp) |
 | [1459. Apply Discount Every n Orders](./solutions/1459-apply-discount-every-n-orders) | Medium | C++ | [solution.cpp](./solutions/1459-apply-discount-every-n-orders/cpp/solution.cpp) |
 | [4423. Maximum Billboard Revenue](./solutions/4423-maximum-billboard-revenue) | Medium | C++ | [solution.cpp](./solutions/4423-maximum-billboard-revenue/cpp/solution.cpp) |
 | [4474. Count Valid K-Distance Strings](./solutions/4474-count-valid-k-distance-strings) | Medium | C++ | [solution.cpp](./solutions/4474-count-valid-k-distance-strings/cpp/solution.cpp) |
@@ -64,10 +65,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [2198. Process Restricted Friend Requests](./solutions/2198-process-restricted-friend-requests) | Medium | C++ | [solution.cpp](./solutions/2198-process-restricted-friend-requests/cpp/solution.cpp) |
 | [3745. Maximum Number of Items From Sale II](./solutions/3745-maximum-number-of-items-from-sale-ii) | Medium | C++ | [solution.cpp](./solutions/3745-maximum-number-of-items-from-sale-ii/cpp/solution.cpp) |
 | [3742. Maximum Number of Items From Sale I](./solutions/3742-maximum-number-of-items-from-sale-i) | Medium | C++ | [solution.cpp](./solutions/3742-maximum-number-of-items-from-sale-i/cpp/solution.cpp) |
-| [3625. Stone Removal Game](./solutions/3625-stone-removal-game) | Medium | C++ | [solution.cpp](./solutions/3625-stone-removal-game/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (112)</strong></summary>
+<summary><strong>View All Tracked Problems (113)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -100,6 +100,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 1078 | [Remove Outermost Parentheses](./solutions/1078-remove-outermost-parentheses) | Medium | [`C++`](./solutions/1078-remove-outermost-parentheses/cpp) | - | [Notes](./solutions/1078-remove-outermost-parentheses/notes.md) | 2026-10-25 | `2026-10-25` |
 | 1208 | [Maximum Nesting Depth of Two Valid Parentheses Strings](./solutions/1208-maximum-nesting-depth-of-two-valid-parentheses-strings) | Medium | [`C++`](./solutions/1208-maximum-nesting-depth-of-two-valid-parentheses-strings/cpp) | - | [Notes](./solutions/1208-maximum-nesting-depth-of-two-valid-parentheses-strings/notes.md) | 2026-10-25 | `2026-10-25` |
 | 1267 | [Count Servers that Communicate](./solutions/1267-count-servers-that-communicate) | Medium | [`C++`](./solutions/1267-count-servers-that-communicate/cpp) | - | [Notes](./solutions/1267-count-servers-that-communicate/notes.md) | 2026-11-08 | `2026-11-10` |
+| 1307 | [Ugly Number III](./solutions/1307-ugly-number-iii) | Medium | [`C++`](./solutions/1307-ugly-number-iii/cpp) | - | [Notes](./solutions/1307-ugly-number-iii/notes.md) | 2026-12-04 | `2026-12-05` |
 | 1341 | [Movie Rating](./solutions/1341-movie-rating) | Medium | [`SQL`](./solutions/1341-movie-rating/sql) | - | [Notes](./solutions/1341-movie-rating/notes.md) | 2026-11-04 | `2026-11-06` |
 | 1380 | [Number of Closed Islands](./solutions/1380-number-of-closed-islands) | Medium | [`C++`](./solutions/1380-number-of-closed-islands/cpp) | - | [Notes](./solutions/1380-number-of-closed-islands/notes.md) | 2026-10-25 | `2026-10-25` |
 | 1385 | [Find the Distance Value Between Two Arrays](./solutions/1385-find-the-distance-value-between-two-arrays) | Easy | [`C++`](./solutions/1385-find-the-distance-value-between-two-arrays/cpp) | - | [Notes](./solutions/1385-find-the-distance-value-between-two-arrays/notes.md) | 2026-11-05 | `2026-11-07` |
@@ -188,7 +189,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-04T19:58:58.611Z`_
+_Last synchronized via LC-Sync: `2026-12-04T19:59:07.184Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout

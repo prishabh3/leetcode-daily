@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "1307",
+  "title": "Ugly Number III",
+  "slug": "ugly-number-iii",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:59:07.172Z",
+  "lastSyncedAt": "2026-12-04T19:59:07.166Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/1307-ugly-number-iii/cpp/solution.cpp",
+      "submissionId": "2206850137",
+      "contentHash": "7716f1e371675c6b94c1e1e9ca03d9b1d906ca7122ee1299d0fb981cc2296a92",
+      "syncedAt": "2026-12-04T19:59:07.166Z",
+      "runtime": "0 ms",
+      "memory": "7.9 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}
