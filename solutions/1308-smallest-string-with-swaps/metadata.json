@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "1308",
+  "title": "Smallest String With Swaps",
+  "slug": "smallest-string-with-swaps",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:59:15.160Z",
+  "lastSyncedAt": "2026-12-04T19:59:15.155Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/1308-smallest-string-with-swaps/cpp/solution.cpp",
+      "submissionId": "2208011731",
+      "contentHash": "4a864ebfbf516c352a23343ffe99442d0bc77a43f64d734523054321b14c46fe",
+      "syncedAt": "2026-12-04T19:59:15.155Z",
+      "runtime": "22 ms",
+      "memory": "53.7 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}
