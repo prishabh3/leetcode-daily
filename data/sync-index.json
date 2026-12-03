@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-04T19:59:15.173Z",
-  "totalProblems": 114,
-  "totalSubmissions": 126,
+  "lastUpdated": "2026-12-04T19:59:23.674Z",
+  "totalProblems": 115,
+  "totalSubmissions": 127,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1232,6 +1232,19 @@
       "filePath": "solutions/1308-smallest-string-with-swaps/cpp/solution.cpp",
       "solvedAt": "2026-12-02T15:33:14.000Z"
     },
+    "2208652965": {
+      "problemId": "1309",
+      "slug": "sort-items-by-groups-respecting-dependencies",
+      "title": "Sort Items by Groups Respecting Dependencies",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2208652965",
+      "contentHash": "bb41d6a6891e4a0ea5f0dcb36c8da4d69969df0fa251c2e43330104e908eddb2",
+      "syncedAt": "2026-12-04T19:59:23.655Z",
+      "filePath": "solutions/1309-sort-items-by-groups-respecting-dependencies/cpp/solution.cpp",
+      "solvedAt": "2026-12-03T13:33:32.000Z"
+    },
     "rank-scores-a592f06bef0a": {
       "problemId": "0178",
       "slug": "rank-scores",
@@ -1596,6 +1609,21 @@
       ],
       "approachesCount": 1,
       "lastSyncedAt": "2026-12-04T19:59:15.155Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-05",
+      "tags": [],
+      "patterns": []
+    },
+    "1309": {
+      "id": "1309",
+      "title": "Sort Items by Groups Respecting Dependencies",
+      "slug": "sort-items-by-groups-respecting-dependencies",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:59:23.655Z",
       "confidenceRating": 3,
       "nextReviewDate": "2026-12-05",
       "tags": [],

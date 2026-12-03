@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "1309",
+  "title": "Sort Items by Groups Respecting Dependencies",
+  "slug": "sort-items-by-groups-respecting-dependencies",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:59:23.660Z",
+  "lastSyncedAt": "2026-12-04T19:59:23.655Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/1309-sort-items-by-groups-respecting-dependencies/cpp/solution.cpp",
+      "submissionId": "2208652965",
+      "contentHash": "bb41d6a6891e4a0ea5f0dcb36c8da4d69969df0fa251c2e43330104e908eddb2",
+      "syncedAt": "2026-12-04T19:59:23.655Z",
+      "runtime": "47 ms",
+      "memory": "48.6 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}
