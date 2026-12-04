@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-11-19T03:09:55.420Z",
-  "totalProblems": 97,
-  "totalSubmissions": 109,
+  "lastUpdated": "2026-12-04T19:56:53.482Z",
+  "totalProblems": 98,
+  "totalSubmissions": 110,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1287,6 +1287,19 @@
       "contentHash": "9e5be96367e203235d0782bd0af19aab501f0373e50dd2db4a6b1ae1d179084a",
       "syncedAt": "2026-11-12T03:35:49.427Z",
       "filePath": "solutions/3105-longest-strictly-increasing-or-strictly-decreasing-subarray/cpp/solution.cpp"
+    },
+    "palindrome-number-588a85cebe24": {
+      "problemId": "0009",
+      "slug": "palindrome-number",
+      "title": "Palindrome Number",
+      "difficulty": "Easy",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "588a85cebe24e9d9c5e730bbef06637a8eaff9b24a8a3f5fd8fde4e79841fa56",
+      "syncedAt": "2026-12-04T19:56:53.482Z",
+      "filePath": "solutions/0009-palindrome-number/cpp/solution.cpp",
+      "solvedAt": "2026-12-04T19:56:52.640Z",
+      "solveSeconds": 29
     }
   },
   "problems": {
@@ -2743,6 +2756,24 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-04",
       "tags": [],
+      "patterns": []
+    },
+    "0009": {
+      "id": "0009",
+      "title": "Palindrome Number",
+      "slug": "palindrome-number",
+      "difficulty": "Easy",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-04T19:56:53.482Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-07",
+      "lastReviewedAt": "2026-12-04T19:56:53.482Z",
+      "tags": [
+        "Math"
+      ],
       "patterns": []
     }
   }

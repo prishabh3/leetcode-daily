@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "0009",
+  "title": "Palindrome Number",
+  "slug": "palindrome-number",
+  "url": "https://leetcode.com/problems/palindrome-number/",
+  "difficulty": "Easy",
+  "tags": [
+    "Math"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:56:53.487Z",
+  "lastSyncedAt": "2026-12-04T19:56:53.482Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/0009-palindrome-number/cpp/solution.cpp",
+      "contentHash": "588a85cebe24e9d9c5e730bbef06637a8eaff9b24a8a3f5fd8fde4e79841fa56",
+      "syncedAt": "2026-12-04T19:56:53.482Z",
+      "solveSeconds": 29,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-05",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-04T19:56:53.487Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

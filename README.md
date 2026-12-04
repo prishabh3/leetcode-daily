@@ -8,13 +8,13 @@
 ### 🔗 LeetCode Profile
 [rishxxbh](https://leetcode.com/u/rishxxbh/)
 
-- **Total Solved on LeetCode**: **89** (🟢 Easy: **33** • 🟡 Medium: **41** • 🔴 Hard: **15**) • Ranking: `#1905305`
+- **Total Solved on LeetCode**: **107** (🟢 Easy: **38** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1795057795)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414213)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1795057795)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414213)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,28 +24,29 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-97-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-98-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **Distinct Problems Tracked**: **97**
-- **Total Accepted Submissions**: **109**
-- **Repository Solutions & Historical Versions**: **109** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **🔥 Current Streak**: **1 day** • 🏆 Longest: **19** • 🎯 Daily goal: **1** problem/day
+- **Distinct Problems Tracked**: **98**
+- **Total Accepted Submissions**: **110**
+- **Repository Solutions & Historical Versions**: **110** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
-| 🟢 Easy | **10** |
+| 🟢 Easy | **11** |
 | 🟡 Medium | **85** |
 | 🔴 Hard | **2** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `90` |
+| C++ | `91` |
 | SQL | `4` |
 | Python 3 | `3` |
 
 ### 🏷️ Topic Tags
-_No topic tags recorded yet._
+`Math (1)`
 
 ---
 
@@ -57,6 +58,7 @@ _No topic tags recorded yet._
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [0009. Palindrome Number](./solutions/0009-palindrome-number) | Easy | C++ | [solution.cpp](./solutions/0009-palindrome-number/cpp/solution.cpp) |
 | [2706. Minimum Score by Changing Two Elements](./solutions/2706-minimum-score-by-changing-two-elements) | Medium | C++ | [solution.cpp](./solutions/2706-minimum-score-by-changing-two-elements/cpp/solution.cpp) |
 | [3174. Minimum Number of Changes to Make Binary String Beautiful](./solutions/3174-minimum-number-of-changes-to-make-binary-string-beautiful) | Medium | C++ | [solution.cpp](./solutions/3174-minimum-number-of-changes-to-make-binary-string-beautiful/cpp/solution.cpp) |
 | [2879. Minimum Changes to Make K Semi-palindromes](./solutions/2879-minimum-changes-to-make-k-semi-palindromes) | Medium | C++ | [solution.cpp](./solutions/2879-minimum-changes-to-make-k-semi-palindromes/cpp/solution.cpp) |
@@ -64,16 +66,16 @@ _No topic tags recorded yet._
 | [1631. Number of Sub-arrays With Odd Sum](./solutions/1631-number-of-sub-arrays-with-odd-sum) | Medium | C++ | [solution.cpp](./solutions/1631-number-of-sub-arrays-with-odd-sum/cpp/solution.cpp) |
 | [3644. Minimum Positive Sum Subarray ](./solutions/3644-minimum-positive-sum-subarray) | Medium | C++ | [solution.cpp](./solutions/3644-minimum-positive-sum-subarray/cpp/solution.cpp) |
 | [3674. Count Non-Decreasing Subarrays After K Operations](./solutions/3674-count-non-decreasing-subarrays-after-k-operations) | Medium | C++ | [solution.cpp](./solutions/3674-count-non-decreasing-subarrays-after-k-operations/cpp/solution.cpp) |
-| [3372. Longest Strictly Increasing or Strictly Decreasing Subarray](./solutions/3372-longest-strictly-increasing-or-strictly-decreasing-subarray) | Medium | C++ | [solution.cpp](./solutions/3372-longest-strictly-increasing-or-strictly-decreasing-subarray/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (97)</strong></summary>
+<summary><strong>View All Tracked Problems (98)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
 | 0001 | [Two Sum](./solutions/0001-two-sum) | Medium | [`C++`](./solutions/0001-two-sum/cpp) | - | [Notes](./solutions/0001-two-sum/notes.md) | 2026-10-25 | `2026-10-25` |
 | 0002 | [Add Two Numbers](./solutions/0002-add-two-numbers) | Medium | [`C++`](./solutions/0002-add-two-numbers/cpp) | - | [Notes](./solutions/0002-add-two-numbers/notes.md) | 2026-10-25 | `2026-10-25` |
 | 0004 | [Median of Two Sorted Arrays](./solutions/0004-median-of-two-sorted-arrays) | Medium | [`C++`](./solutions/0004-median-of-two-sorted-arrays/cpp) | - | [Notes](./solutions/0004-median-of-two-sorted-arrays/notes.md) | 2026-10-25 | `2026-10-25` |
+| 0009 | [Palindrome Number](./solutions/0009-palindrome-number) | Easy | [`C++`](./solutions/0009-palindrome-number/cpp) | Math | [Notes](./solutions/0009-palindrome-number/notes.md) | 2026-12-04 | `2026-12-07` |
 | 0013 | [Roman to Integer](./solutions/0013-roman-to-integer) | Easy | [`C++`](./solutions/0013-roman-to-integer/cpp) | - | [Notes](./solutions/0013-roman-to-integer/notes.md) | 2026-10-25 | `2026-10-27` |
 | 0014 | [Longest Common Prefix](./solutions/0014-longest-common-prefix) | Easy | [`C++`](./solutions/0014-longest-common-prefix/cpp) | - | [Notes](./solutions/0014-longest-common-prefix/notes.md) | 2026-11-17 | `2026-10-29` |
 | 0015 | [3Sum](./solutions/0015-3sum) | Medium | [`C++`](./solutions/0015-3sum/cpp) | - | [Notes](./solutions/0015-3sum/notes.md) | 2026-10-25 | `2026-10-25` |
@@ -173,7 +175,7 @@ _No topic tags recorded yet._
 
 ---
 
-_Last synchronized via LC-Sync: `2026-11-19T03:09:55.420Z`_
+_Last synchronized via LC-Sync: `2026-12-04T19:56:53.482Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
