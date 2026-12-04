@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "4264",
+  "title": "First Matching Character From Both Ends",
+  "slug": "first-matching-character-from-both-ends",
+  "url": "",
+  "difficulty": "Unknown",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-04T19:59:31.853Z",
+  "lastSyncedAt": "2026-12-04T19:59:31.849Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/4264-first-matching-character-from-both-ends/cpp/solution.cpp",
+      "submissionId": "2209487885",
+      "contentHash": "3c7f3a031878d02568b194c807a7ec59b3175238780fb100a0d2b7fe4a707329",
+      "syncedAt": "2026-12-04T19:59:31.849Z",
+      "runtime": "1 ms",
+      "memory": "8.7 MB",
+      "rawPlatformLanguage": "cpp"
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
+}

@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **107** (🟢 Easy: **38** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414364)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414372)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414364)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414372)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,23 +24,23 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-115-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-116-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **Distinct Problems Tracked**: **115**
-- **Total Accepted Submissions**: **127**
-- **Repository Solutions & Historical Versions**: **127** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **Distinct Problems Tracked**: **116**
+- **Total Accepted Submissions**: **128**
+- **Repository Solutions & Historical Versions**: **128** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
 | 🟢 Easy | **11** |
-| 🟡 Medium | **102** |
+| 🟡 Medium | **103** |
 | 🔴 Hard | **2** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `108` |
+| C++ | `109` |
 | SQL | `4` |
 | Python 3 | `3` |
 
@@ -57,6 +57,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [4264. First Matching Character From Both Ends](./solutions/4264-first-matching-character-from-both-ends) | Medium | C++ | [solution.cpp](./solutions/4264-first-matching-character-from-both-ends/cpp/solution.cpp) |
 | [1309. Sort Items by Groups Respecting Dependencies](./solutions/1309-sort-items-by-groups-respecting-dependencies) | Medium | C++ | [solution.cpp](./solutions/1309-sort-items-by-groups-respecting-dependencies/cpp/solution.cpp) |
 | [1308. Smallest String With Swaps](./solutions/1308-smallest-string-with-swaps) | Medium | C++ | [solution.cpp](./solutions/1308-smallest-string-with-swaps/cpp/solution.cpp) |
 | [1307. Ugly Number III](./solutions/1307-ugly-number-iii) | Medium | C++ | [solution.cpp](./solutions/1307-ugly-number-iii/cpp/solution.cpp) |
@@ -64,10 +65,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [4423. Maximum Billboard Revenue](./solutions/4423-maximum-billboard-revenue) | Medium | C++ | [solution.cpp](./solutions/4423-maximum-billboard-revenue/cpp/solution.cpp) |
 | [4474. Count Valid K-Distance Strings](./solutions/4474-count-valid-k-distance-strings) | Medium | C++ | [solution.cpp](./solutions/4474-count-valid-k-distance-strings/cpp/solution.cpp) |
 | [4487. Find the Mirror Exception](./solutions/4487-find-the-mirror-exception) | Medium | C++ | [solution.cpp](./solutions/4487-find-the-mirror-exception/cpp/solution.cpp) |
-| [2198. Process Restricted Friend Requests](./solutions/2198-process-restricted-friend-requests) | Medium | C++ | [solution.cpp](./solutions/2198-process-restricted-friend-requests/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (115)</strong></summary>
+<summary><strong>View All Tracked Problems (116)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -176,6 +176,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 4209 | [Palindromic Path Queries in a Tree](./solutions/4209-palindromic-path-queries-in-a-tree) | Medium | [`C++`](./solutions/4209-palindromic-path-queries-in-a-tree/cpp) | - | [Notes](./solutions/4209-palindromic-path-queries-in-a-tree/notes.md) | 2026-11-17 | `2026-11-17` |
 | 4220 | [Minimum Operations to Sort a String](./solutions/4220-minimum-operations-to-sort-a-string) | Medium | [`C++`](./solutions/4220-minimum-operations-to-sort-a-string/cpp) | - | [Notes](./solutions/4220-minimum-operations-to-sort-a-string/notes.md) | 2026-10-25 | `2026-10-25` |
 | 4257 | [Sum of Sortable Integers](./solutions/4257-sum-of-sortable-integers) | Medium | [`C++`](./solutions/4257-sum-of-sortable-integers/cpp) | - | [Notes](./solutions/4257-sum-of-sortable-integers/notes.md) | 2026-10-25 | `2026-10-25` |
+| 4264 | [First Matching Character From Both Ends](./solutions/4264-first-matching-character-from-both-ends) | Medium | [`C++`](./solutions/4264-first-matching-character-from-both-ends/cpp) | - | [Notes](./solutions/4264-first-matching-character-from-both-ends/notes.md) | 2026-12-04 | `2026-12-05` |
 | 4342 | [Create Grid With Exactly One Path](./solutions/4342-create-grid-with-exactly-one-path) | Medium | [`C++`](./solutions/4342-create-grid-with-exactly-one-path/cpp) | - | [Notes](./solutions/4342-create-grid-with-exactly-one-path/notes.md) | 2026-11-17 | `2026-11-17` |
 | 4391 | [Count Subarrays With Loose Bounds](./solutions/4391-count-subarrays-with-loose-bounds) | Medium | [`C++`](./solutions/4391-count-subarrays-with-loose-bounds/cpp) | - | [Notes](./solutions/4391-count-subarrays-with-loose-bounds/notes.md) | 2026-10-25 | `2026-10-25` |
 | 4402 | [Count Magical Substring Pairs I](./solutions/4402-count-magical-substring-pairs-i) | Medium | [`C++`](./solutions/4402-count-magical-substring-pairs-i/cpp) | - | [Notes](./solutions/4402-count-magical-substring-pairs-i/notes.md) | 2026-10-25 | `2026-10-25` |
@@ -191,7 +192,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-04T19:59:23.674Z`_
+_Last synchronized via LC-Sync: `2026-12-04T19:59:31.867Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
