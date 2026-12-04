@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **107** (🟢 Easy: **38** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414372)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796414380)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414372)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796414380)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -27,8 +27,8 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 [![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-116-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
 - **Distinct Problems Tracked**: **116**
-- **Total Accepted Submissions**: **128**
-- **Repository Solutions & Historical Versions**: **128** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **Total Accepted Submissions**: **129**
+- **Repository Solutions & Historical Versions**: **129** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
@@ -57,6 +57,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [0009. Palindrome Number](./solutions/0009-palindrome-number) | Easy | C++ | [solution.cpp](./solutions/0009-palindrome-number/cpp/solution.cpp) |
 | [4264. First Matching Character From Both Ends](./solutions/4264-first-matching-character-from-both-ends) | Medium | C++ | [solution.cpp](./solutions/4264-first-matching-character-from-both-ends/cpp/solution.cpp) |
 | [1309. Sort Items by Groups Respecting Dependencies](./solutions/1309-sort-items-by-groups-respecting-dependencies) | Medium | C++ | [solution.cpp](./solutions/1309-sort-items-by-groups-respecting-dependencies/cpp/solution.cpp) |
 | [1308. Smallest String With Swaps](./solutions/1308-smallest-string-with-swaps) | Medium | C++ | [solution.cpp](./solutions/1308-smallest-string-with-swaps/cpp/solution.cpp) |
@@ -64,7 +65,6 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [1459. Apply Discount Every n Orders](./solutions/1459-apply-discount-every-n-orders) | Medium | C++ | [solution.cpp](./solutions/1459-apply-discount-every-n-orders/cpp/solution.cpp) |
 | [4423. Maximum Billboard Revenue](./solutions/4423-maximum-billboard-revenue) | Medium | C++ | [solution.cpp](./solutions/4423-maximum-billboard-revenue/cpp/solution.cpp) |
 | [4474. Count Valid K-Distance Strings](./solutions/4474-count-valid-k-distance-strings) | Medium | C++ | [solution.cpp](./solutions/4474-count-valid-k-distance-strings/cpp/solution.cpp) |
-| [4487. Find the Mirror Exception](./solutions/4487-find-the-mirror-exception) | Medium | C++ | [solution.cpp](./solutions/4487-find-the-mirror-exception/cpp/solution.cpp) |
 
 <details>
 <summary><strong>View All Tracked Problems (116)</strong></summary>
@@ -192,7 +192,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-04T19:59:31.867Z`_
+_Last synchronized via LC-Sync: `2026-12-04T19:59:39.950Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout

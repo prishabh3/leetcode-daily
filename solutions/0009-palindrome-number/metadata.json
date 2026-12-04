@@ -1,43 +1,43 @@
 {
-  "schemaVersion": 2,
-  "id": "0009",
-  "title": "Palindrome Number",
-  "slug": "palindrome-number",
-  "url": "https://leetcode.com/problems/palindrome-number/",
+  "confidenceRating": 3,
   "difficulty": "Easy",
-  "tags": [
-    "Math"
-  ],
-  "patterns": [],
+  "failedRecallCount": 0,
   "firstTrackedAt": "2026-12-04T19:56:53.487Z",
-  "lastSyncedAt": "2026-12-04T19:56:53.482Z",
+  "id": "0009",
+  "lastSyncedAt": "2026-12-04T19:59:39.938Z",
+  "nextReviewDate": "2026-12-07",
+  "patterns": [],
+  "reviewHistory": [
+    {
+      "date": "2026-12-05",
+      "intervalDays": 2,
+      "kind": "solve",
+      "rating": 3,
+      "recalled": true,
+      "recordedAt": "2026-12-04T19:56:53.487Z"
+    }
+  ],
+  "reviewsCount": 0,
+  "schemaVersion": 2,
+  "slug": "palindrome-number",
   "solutions": {
     "cpp/solution": {
       "language": "cpp",
       "approachName": "solution",
       "filePath": "solutions/0009-palindrome-number/cpp/solution.cpp",
-      "contentHash": "588a85cebe24e9d9c5e730bbef06637a8eaff9b24a8a3f5fd8fde4e79841fa56",
-      "syncedAt": "2026-12-04T19:56:53.482Z",
-      "solveSeconds": 29,
-      "complexity": {
-        "time": "O(?)",
-        "space": "O(?)"
-      }
+      "submissionId": "2209588375",
+      "contentHash": "fee88d54d00c1602f90a9e3a74812b691bff537ed917a7eb22854bd57865ad93",
+      "syncedAt": "2026-12-04T19:59:39.938Z",
+      "runtime": "3 ms",
+      "memory": "8.4 MB",
+      "rawPlatformLanguage": "cpp"
     }
   },
-  "confidenceRating": 3,
-  "reviewHistory": [
-    {
-      "date": "2026-12-05",
-      "rating": 3,
-      "recalled": true,
-      "intervalDays": 2,
-      "kind": "solve",
-      "recordedAt": "2026-12-04T19:56:53.487Z"
-    }
+  "tags": [
+    "Math"
   ],
-  "nextReviewDate": "2026-12-07",
-  "reviewsCount": 0,
-  "failedRecallCount": 0,
-  "verifiedComplexity": false
+  "title": "Palindrome Number",
+  "url": "https://leetcode.com/problems/palindrome-number/",
+  "verifiedComplexity": false,
+  "rawPlatformLanguage": "cpp"
 }
