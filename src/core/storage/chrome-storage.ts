@@ -13,6 +13,8 @@ export interface StorageSchema {
   active_draft: SubmissionDraft | null;
   problems_cache: Record<string, ProblemMetadata>;
   historical_checkpoint: HistoricalImportCheckpoint | null;
+  /** Problem ids whose review/rating changed locally and still need pushing to GitHub */
+  pending_review_pushes: string[];
 }
 
 class StorageManager {
@@ -142,6 +144,40 @@ class StorageManager {
     cache[meta.id] = meta;
     cache[meta.slug] = meta;
     await this.set('problems_cache', cache);
+  }
+
+  async getPendingReviewPushes(): Promise<string[]> {
+    const ids = await this.get('pending_review_pushes');
+    return Array.isArray(ids) ? ids : [];
+  }
+
+  async addPendingReviewPush(problemId: string): Promise<void> {
+    const ids = await this.getPendingReviewPushes();
+    if (!ids.includes(problemId)) {
+      ids.push(problemId);
+      await this.set('pending_review_pushes', ids);
+    }
+  }
+
+  async removePendingReviewPushes(done: string[]): Promise<void> {
+    const ids = await this.getPendingReviewPushes();
+    await this.set('pending_review_pushes', ids.filter((id) => !done.includes(id)));
+  }
+
+  /**
+   * Saves a locally-changed review state (metadata + index summary) and marks it for pushing.
+   */
+  async saveLocalReview(meta: ProblemMetadata): Promise<void> {
+    await this.saveProblemMetadata(meta);
+    const index = await this.getSyncIndex();
+    const summary = index.problems[meta.id];
+    if (summary) {
+      summary.confidenceRating = meta.confidenceRating;
+      summary.nextReviewDate = meta.nextReviewDate;
+      summary.lastReviewedAt = new Date().toISOString();
+      await this.saveSyncIndex(index);
+    }
+    await this.addPendingReviewPush(meta.id);
   }
 
   async getHistoricalCheckpoint(): Promise<HistoricalImportCheckpoint | null> {

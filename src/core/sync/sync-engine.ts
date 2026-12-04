@@ -18,8 +18,10 @@ import { formatNotesMarkdown, parseNotesMarkdown } from '../generator/template';
 import { generateReadme } from '../generator/readme-generator';
 import { extractLeetCodeUsername } from '../leetcode/profile-validator';
 import { generateProgressSvg, ProgressStats } from '../generator/svg-generator';
-import { calculateNextReview } from '../revision/scheduler';
-import { migrateProblemMetadata } from '../storage/schema-migration';
+import { classifyAttempt, applyAttempt, mergeReviewFields, mergeSummaryReviewFields } from '../revision/review-state';
+import { computeActivityStats } from '../stats/streak';
+import { generateWeeklySummary, weeklySummaryPath } from '../stats/weekly';
+import { migrateProblemMetadata, migrateSyncIndex } from '../storage/schema-migration';
 import { storage } from '../storage/chrome-storage';
 
 export interface SyncExecutionResult {
@@ -41,16 +43,34 @@ export async function executeSyncItem(
   const submission = item.submission;
   const approachName = sanitizeApproachName(item.approachName || 'solution');
 
-  // 1. Fetch current sync-index from repo or local fallback
-  let syncIndex: SyncIndex = await storage.getSyncIndex();
-  try {
-    const remoteIndexFile = await client.getFileContent(SYNC_INDEX_PATH);
-    if (remoteIndexFile?.content) {
-      const parsed = JSON.parse(remoteIndexFile.content);
-      syncIndex = parsed;
+  const basePrefixEarly = settings.defaultPathPrefix || 'solutions';
+  const metadataPathEarly = getMetadataFilePath(submission.problemId, submission.problemSlug, basePrefixEarly);
+  const notesPathEarly = getNotesFilePath(submission.problemId, submission.problemSlug, basePrefixEarly);
+
+  // Fetch all remote files we need in parallel.
+  // getFileContent returns null only for "file does not exist" (404). Any other failure
+  // (network, rate limit, auth) THROWS, aborting this sync so it is retried later —
+  // otherwise we would overwrite the repo's index/README with stale local data.
+  const [remoteIndexFile, remoteMetaFile, remoteNotesFile, remoteReadme] = await Promise.all([
+    client.getFileContent(SYNC_INDEX_PATH),
+    client.getFileContent(metadataPathEarly),
+    client.getFileContent(notesPathEarly),
+    client.getFileContent(README_PATH),
+  ]);
+
+  // 1. Use the repo's sync-index (validated/migrated), falling back to the local copy
+  const localIndex = await storage.getSyncIndex();
+  let syncIndex: SyncIndex = localIndex;
+  if (remoteIndexFile?.content) {
+    try {
+      syncIndex = migrateSyncIndex(JSON.parse(remoteIndexFile.content));
+    } catch {
+      throw new Error('data/sync-index.json in the repository is not valid JSON. Fix or delete it, then retry.');
     }
-  } catch {
-    // If not found remotely, use local index
+    // Keep reviews done locally (dashboard / rating prompt) that are newer than the repo's copy
+    for (const [id, remoteSummary] of Object.entries(syncIndex.problems)) {
+      syncIndex.problems[id] = mergeSummaryReviewFields(remoteSummary, localIndex.problems[id]);
+    }
   }
 
   // 2. Duplicate detection
@@ -90,7 +110,6 @@ export async function executeSyncItem(
   // 3. Load or initialize ProblemMetadata
   let existingMeta: ProblemMetadata | null = null;
   try {
-    const remoteMetaFile = await client.getFileContent(metadataRelPath);
     if (remoteMetaFile?.content) {
       existingMeta = migrateProblemMetadata(
         JSON.parse(remoteMetaFile.content),
@@ -102,17 +121,14 @@ export async function executeSyncItem(
     // fallback to local cache
   }
 
+  const localMeta = await storage.getProblemMetadata(paddedId);
   if (!existingMeta) {
-    existingMeta = (await storage.getProblemMetadata(paddedId)) ||
-      migrateProblemMetadata(null, paddedId, submission.problemSlug);
+    existingMeta = localMeta || migrateProblemMetadata(null, paddedId, submission.problemSlug);
+  } else {
+    existingMeta = mergeReviewFields(existingMeta, localMeta);
   }
 
-  // Calculate revision schedule
-  const reviewCalc = calculateNextReview(
-    item.confidence || existingMeta.confidenceRating || 3,
-    existingMeta.reviewsCount || 0,
-    existingMeta.reviewHistory[existingMeta.reviewHistory.length - 1]?.intervalDays || 0
-  );
+  const solvedAtIso = submission.timestamp ? new Date(submission.timestamp).toISOString() : now;
 
   const solutionRecord: SolutionRecord = {
     language: submission.language,
@@ -123,6 +139,7 @@ export async function executeSyncItem(
     syncedAt: now,
     runtime: submission.runtime,
     memory: submission.memory,
+    solveSeconds: submission.solveSeconds,
     complexity: {
       time: item.timeComplexity || existingMeta.estimatedTimeComplexity || 'O(?)',
       space: item.spaceComplexity || existingMeta.estimatedSpaceComplexity || 'O(?)',
@@ -131,8 +148,16 @@ export async function executeSyncItem(
 
   const solutionKey = `${submission.language}/${approachName}`;
 
+  // Spaced repetition: a first solve sets the schedule; a re-solve counts as a review
+  // only when the problem is due. Early re-submissions leave the schedule alone.
+  const attemptKind = classifyAttempt(existingMeta);
+  const scheduled =
+    attemptKind === 'none'
+      ? existingMeta
+      : applyAttempt(existingMeta, item.confidence || existingMeta.confidenceRating || 3, attemptKind);
+
   const updatedMeta: ProblemMetadata = {
-    ...existingMeta,
+    ...scheduled,
     id: paddedId,
     title: submission.problemTitle || existingMeta.title,
     slug: submission.problemSlug,
@@ -145,11 +170,6 @@ export async function executeSyncItem(
       ...existingMeta.solutions,
       [solutionKey]: solutionRecord,
     },
-    confidenceRating: item.confidence,
-    nextReviewDate: reviewCalc.nextReviewDate,
-    reviewsCount: existingMeta.reviewsCount + 1,
-    failedRecallCount: existingMeta.failedRecallCount + (reviewCalc.recalled ? 0 : 1),
-    reviewHistory: [...existingMeta.reviewHistory, reviewCalc.newReviewRecord],
     estimatedTimeComplexity: item.timeComplexity || existingMeta.estimatedTimeComplexity,
     estimatedSpaceComplexity: item.spaceComplexity || existingMeta.estimatedSpaceComplexity,
     verifiedComplexity: false,
@@ -158,7 +178,6 @@ export async function executeSyncItem(
   // 4. Load or merge Notes
   let notesContent = '';
   try {
-    const remoteNotesFile = await client.getFileContent(notesRelPath);
     if (remoteNotesFile?.content) {
       const existingParsed = parseNotesMarkdown(remoteNotesFile.content);
       const mergedNotes = { ...existingParsed, ...(item.notes || {}) };
@@ -185,6 +204,8 @@ export async function executeSyncItem(
     contentHash,
     syncedAt: now,
     filePath: solutionRelPath,
+    solvedAt: solvedAtIso,
+    solveSeconds: submission.solveSeconds,
   };
 
   const existingProblemSummary = syncIndex.problems[paddedId] || syncIndex.problems[submission.problemSlug];
@@ -200,8 +221,10 @@ export async function executeSyncItem(
     languages: problemLanguages,
     approachesCount: Object.keys(updatedMeta.solutions).length,
     lastSyncedAt: now,
-    confidenceRating: item.confidence,
-    nextReviewDate: reviewCalc.nextReviewDate,
+    confidenceRating: updatedMeta.confidenceRating,
+    nextReviewDate: updatedMeta.nextReviewDate,
+    lastReviewedAt:
+      attemptKind === 'none' ? existingProblemSummary?.lastReviewedAt : now,
     tags: updatedMeta.tags,
     patterns: updatedMeta.patterns,
   };
@@ -213,13 +236,7 @@ export async function executeSyncItem(
   syncIndex.lastUpdated = now;
 
   // 6. Generate deterministic README & Progress SVG
-  let existingReadme: string | null = null;
-  try {
-    const remoteReadme = await client.getFileContent(README_PATH);
-    existingReadme = remoteReadme?.content || null;
-  } catch {
-    // no existing readme
-  }
+  const existingReadme: string | null = remoteReadme?.content || null;
 
   // Migrate any legacy 'problems/' paths to canonical basePrefix
   for (const sub of Object.values(syncIndex.submissions)) {
@@ -232,7 +249,14 @@ export async function executeSyncItem(
   const cleanLeetCodeUser = extractLeetCodeUsername(appSettings?.leetcodeProfileUsername);
   const cacheBuster = Math.floor(new Date(now).getTime() / 1000);
 
+  const activity = computeActivityStats(syncIndex, appSettings?.preferences?.dailyGoal ?? 1);
+
   const generatedReadme = generateReadme(existingReadme, syncIndex, {
+    streak: {
+      current: activity.currentStreak,
+      longest: activity.longestStreak,
+      dailyGoal: activity.dailyGoal,
+    },
     repoName: settings.repo,
     githubUsername: settings.owner,
     leetcodeUsername: cleanLeetCodeUser || undefined,
@@ -295,6 +319,11 @@ export async function executeSyncItem(
     {
       path: PROGRESS_SVG_PATH,
       content: generatedSvg,
+    },
+    {
+      // One file per ISO week, regenerated on each sync so it is always current
+      path: weeklySummaryPath(new Date(solvedAtIso)),
+      content: generateWeeklySummary(syncIndex, new Date(solvedAtIso), basePrefix),
     },
   ];
 

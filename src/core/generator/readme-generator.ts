@@ -21,6 +21,7 @@ export interface ReadmeOptions {
   repoName?: string;
   basePrefix?: string; // Default: 'solutions'
   cacheBuster?: string | number;
+  streak?: { current: number; longest: number; dailyGoal: number };
 }
 
 /**
@@ -200,7 +201,11 @@ ${profileSection}
 
 ${badges.join(' ')}
 
-- **Distinct Problems Tracked**: **${problemsList.length}**
+${
+  options.streak
+    ? `- **🔥 Current Streak**: **${options.streak.current} day${options.streak.current === 1 ? '' : 's'}** • 🏆 Longest: **${options.streak.longest}** • 🎯 Daily goal: **${options.streak.dailyGoal}** problem${options.streak.dailyGoal === 1 ? '' : 's'}/day\n`
+    : ''
+}- **Distinct Problems Tracked**: **${problemsList.length}**
 - **Total Accepted Submissions**: **${syncIndex.totalSubmissions}**
 - **Repository Solutions & Historical Versions**: **${syncIndex.totalSubmissions}**${githubLink}
 
@@ -273,6 +278,8 @@ export function generateReadme(
 │       │   └── solution.cpp # Source code by language
 │       ├── metadata.json    # Problem metadata and revision schedule
 │       └── notes.md         # Learning journal & approach notes
+├── weekly/
+│   └── 2026-W49.md          # Weekly summary: problems, time spent, weak topics
 ├── data/
 │   └── sync-index.json      # Durable sync index and deduplication records
 └── assets/

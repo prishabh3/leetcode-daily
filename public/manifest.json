@@ -5,7 +5,9 @@
   "description": "Personal DSA Learning, GitHub Automation, and Spaced Repetition Platform",
   "permissions": [
     "storage",
-    "tabs"
+    "tabs",
+    "alarms",
+    "notifications"
   ],
   "host_permissions": [
     "*://leetcode.com/*",
@@ -22,7 +24,9 @@
         "*://leetcode.com/problems/*",
         "*://leetcode.cn/problems/*"
       ],
-      "js": ["content.js"],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
@@ -44,8 +48,17 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["assets/*", "*.js", "dashboard.html", "icons/*", "favicon.png"],
-      "matches": ["*://leetcode.com/*", "*://leetcode.cn/*"]
+      "resources": [
+        "assets/*",
+        "*.js",
+        "dashboard.html",
+        "icons/*",
+        "favicon.png"
+      ],
+      "matches": [
+        "*://leetcode.com/*",
+        "*://leetcode.cn/*"
+      ]
     }
   ]
 }

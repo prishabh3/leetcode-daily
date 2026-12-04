@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateNextReview, getReviewUrgency, sortProblemsForReview } from '../src/core/revision/scheduler';
 
 describe('6. Revision interval calculations', () => {
-  const refDate = new Date('2026-10-24T00:00:00.000Z');
+  const refDate = new Date(2026, 9, 24, 12, 0, 0); // local noon, timezone-independent
 
   it('resets interval to 1 day for rating 1 (failed recall)', () => {
     const res = calculateNextReview(1, 4, 14, refDate);
@@ -62,5 +62,15 @@ describe('6. Revision interval calculations', () => {
     expect(sorted[0].id).toBe('2'); // overdue first
     expect(sorted[1].id).toBe('3'); // today second
     expect(sorted[2].id).toBe('1'); // upcoming last
+  });
+});
+
+describe('Local-timezone date keys', () => {
+  it('uses the local calendar day, not the UTC day', async () => {
+    const { toLocalDateKey, diffDateKeys } = await import('../src/core/utils/date');
+    const lateNight = new Date(2026, 11, 5, 0, 30); // 00:30 local on Dec 5
+    expect(toLocalDateKey(lateNight)).toBe('2026-12-05');
+    expect(diffDateKeys('2026-12-05', '2026-12-08')).toBe(3);
+    expect(diffDateKeys('2026-03-01', '2026-02-27')).toBe(-2);
   });
 });

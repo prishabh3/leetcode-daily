@@ -503,8 +503,8 @@ describe('Automatic LeetCode-to-GitHub Sync Workflow & Regression Suite', () => 
     const badge = document.getElementById('lc-sync-floating-badge');
     expect(badge?.textContent).toContain('Syncing Delete Duplicate Emails...');
 
-    // Advance past 25s timeout
-    await vi.advanceTimersByTimeAsync(26000);
+    // Advance past the 40s content-side timeout (worker budget is 25s)
+    await vi.advanceTimersByTimeAsync(41000);
 
     expect(badge?.textContent).toContain('Sync timed out');
     expect(badge?.textContent).toContain('Retry');

@@ -12,7 +12,7 @@ describe('LeetCode Authenticated Session Connection & Verification Suite', () =>
 
   it('1. Successfully verifies active session and fetches account-wide stats', async () => {
     const originalFetch = globalThis.fetch;
-    globalThis.fetch = vi.fn().mockImplementation((url: string, init: any) => {
+    globalThis.fetch = vi.fn().mockImplementation((_url: string, init: any) => {
       const body = JSON.parse(init.body);
       if (body.query.includes('userStatus')) {
         return Promise.resolve({
@@ -117,7 +117,7 @@ describe('LeetCode Authenticated Session Connection & Verification Suite', () =>
     const originalFetch = globalThis.fetch;
     let loggedIn = false;
 
-    globalThis.fetch = vi.fn().mockImplementation((url: string, init: any) => {
+    globalThis.fetch = vi.fn().mockImplementation((_url: string, init: any) => {
       const body = JSON.parse(init.body);
       if (body.query.includes('userStatus')) {
         return Promise.resolve({

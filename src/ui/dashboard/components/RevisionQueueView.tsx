@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ProblemSummaryEntry } from '../../../core/types/sync-index';
 import { getReviewUrgency, calculateNextReview } from '../../../core/revision/scheduler';
 import { storage } from '../../../core/storage/chrome-storage';
+import { applyAttempt } from '../../../core/revision/review-state';
 
 interface Props {
   problems: ProblemSummaryEntry[];
@@ -41,30 +42,21 @@ export const RevisionQueueView: React.FC<Props> = ({ problems, onRefresh, onOpen
 
     try {
       const meta = await storage.getProblemMetadata(reviewingProblem.id);
-      const pastReviewsCount = meta?.reviewsCount || 0;
-      const lastInterval =
-        meta?.reviewHistory && meta.reviewHistory.length > 0
-          ? meta.reviewHistory[meta.reviewHistory.length - 1].intervalDays
-          : 0;
 
-      const calc = calculateNextReview(rating, pastReviewsCount, lastInterval);
-
-      // Update problem metadata
       if (meta) {
-        meta.confidenceRating = rating;
-        meta.nextReviewDate = calc.nextReviewDate;
-        meta.reviewsCount += 1;
-        if (!calc.recalled) meta.failedRecallCount += 1;
-        meta.reviewHistory.push(calc.newReviewRecord);
-        await storage.saveProblemMetadata(meta);
-      }
-
-      // Update sync index
-      const index = await storage.getSyncIndex();
-      if (index.problems[reviewingProblem.id]) {
-        index.problems[reviewingProblem.id].confidenceRating = rating;
-        index.problems[reviewingProblem.id].nextReviewDate = calc.nextReviewDate;
-        await storage.saveSyncIndex(index);
+        // Records a review, saves locally and queues it for the next batched GitHub push
+        await storage.saveLocalReview(applyAttempt(meta, rating, 'review'));
+      } else {
+        // No local metadata cached: still update the schedule in the index
+        const calc = calculateNextReview(rating, 0, 0);
+        const index = await storage.getSyncIndex();
+        const summary = index.problems[reviewingProblem.id];
+        if (summary) {
+          summary.confidenceRating = rating;
+          summary.nextReviewDate = calc.nextReviewDate;
+          summary.lastReviewedAt = new Date().toISOString();
+          await storage.saveSyncIndex(index);
+        }
       }
 
       setReviewingProblem(null);

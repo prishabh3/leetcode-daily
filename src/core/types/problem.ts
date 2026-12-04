@@ -16,6 +16,10 @@ export interface ReviewRecord {
   rating: number; // 1 to 5
   recalled: boolean;
   intervalDays: number;
+  /** 'solve' = first time solving (sets the initial schedule), 'review' = a revision. Missing = legacy review. */
+  kind?: 'solve' | 'review';
+  /** Exact time this record was made (ISO). Orders same-day re-ratings when merging. */
+  recordedAt?: string;
 }
 
 export interface SolutionRecord {
@@ -27,6 +31,8 @@ export interface SolutionRecord {
   syncedAt: string; // ISO string
   runtime?: string;
   memory?: string;
+  /** Seconds from opening the problem to the accepted submission (if measured) */
+  solveSeconds?: number;
   complexity?: {
     time: string;
     space: string;

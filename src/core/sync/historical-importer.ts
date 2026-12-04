@@ -1,4 +1,5 @@
 import { GitHubClient, FileChange } from '../github/client';
+import { toLocalDateKey } from '../utils/date';
 import { createAtomicCommit } from '../github/git-database';
 import { LeetCodeHistoricalAdapter } from '../leetcode/historical-adapter';
 import {
@@ -157,6 +158,7 @@ async function buildSubmissionFileChanges(
     contentHash,
     syncedAt: importNowIsoDate,
     filePath: solutionPath,
+    solvedAt: sub.timestamp > 0 ? new Date(sub.timestamp * 1000).toISOString() : undefined,
   };
   syncIndex.submissions[sub.id] = indexEntry;
 
@@ -173,7 +175,7 @@ async function buildSubmissionFileChanges(
     approachesCount: (existingProblemSummary?.approachesCount || 0) + 1,
     lastSyncedAt: importNowIsoDate,
     confidenceRating: existingProblemSummary?.confidenceRating || 3,
-    nextReviewDate: existingProblemSummary?.nextReviewDate || new Date().toISOString().split('T')[0],
+    nextReviewDate: existingProblemSummary?.nextReviewDate || toLocalDateKey(),
     tags: Array.from(new Set([...(existingProblemSummary?.tags || []), ...tags])),
     patterns: existingProblemSummary?.patterns || [],
   };
@@ -476,7 +478,7 @@ export async function executeHistoricalImport(
     let currentDayStr = '';
 
     for (const sub of pendingSubmissions) {
-      const subDay = sub.timestamp > 0 ? new Date(sub.timestamp * 1000).toISOString().split('T')[0] : 'unknown';
+      const subDay = sub.timestamp > 0 ? toLocalDateKey(sub.timestamp * 1000) : 'unknown';
       if (currentDayBatch.length === 0) {
         currentDayBatch.push(sub);
         currentDayStr = subDay;

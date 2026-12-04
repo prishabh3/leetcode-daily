@@ -27,10 +27,52 @@ export interface SyncFeedback {
   commitSha?: string;
   isDuplicate?: boolean;
   problemTitle?: string;
+  problemId?: string;
   repo?: string;
   error?: string;
   actionRequired?: 'OPEN_SETTINGS' | 'RETRY' | 'MANUAL_IMPORT' | 'REFRESH_PAGE';
 }
+
+const SYNC_FEEDBACK_TIMEOUT_MS = 40000;
+
+// --- Solve timer: time from opening a problem to its accepted submission ---
+const TIMER_PREFIX = 'lc_sync_timer_';
+const TIMER_STALE_MS = 12 * 60 * 60 * 1000; // an older start is a previous session
+const MAX_SOLVE_SECONDS = 6 * 60 * 60; // ignore implausible durations
+
+export function startSolveTimer(slug: string, now: number = Date.now()): void {
+  if (!slug) return;
+  try {
+    const key = TIMER_PREFIX + slug;
+    const existing = Number(window.localStorage.getItem(key));
+    if (!existing || now - existing > TIMER_STALE_MS) {
+      window.localStorage.setItem(key, String(now));
+    }
+  } catch {
+    // storage unavailable (privacy mode): no timing
+  }
+}
+
+/** Returns elapsed seconds for the slug and clears its timer, or undefined if not measurable. */
+export function takeSolveSeconds(slug: string, now: number = Date.now()): number | undefined {
+  try {
+    const key = TIMER_PREFIX + slug;
+    const start = Number(window.localStorage.getItem(key));
+    window.localStorage.removeItem(key);
+    if (!start) return undefined;
+    const secs = Math.round((now - start) / 1000);
+    return secs > 0 && secs <= MAX_SOLVE_SECONDS ? secs : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** "How did it go?" choices shown after a sync, mapped to the 1–5 confidence scale. */
+export const RATING_CHOICES: Array<{ label: string; rating: number; hint: string }> = [
+  { label: '💪 Solo', rating: 4, hint: 'Solved it on my own' },
+  { label: '💡 Hints', rating: 3, hint: 'Needed some hints' },
+  { label: '📖 Solution', rating: 1, hint: 'Had to look at the solution' },
+];
 
 /**
  * Checks if the Chrome extension context is currently alive and valid for messaging.
@@ -69,6 +111,7 @@ export class LeetCodeObserver {
   start(): void {
     const current = parseLeetCodeUrl(window.location.href);
     this.currentSlug = current.slug;
+    startSolveTimer(this.currentSlug);
 
     this.attachSubmitListener();
     this.attachNavigationListener();
@@ -202,6 +245,7 @@ export class LeetCodeObserver {
 
   private resetForNewProblem(newSlug: string): void {
     this.currentSlug = newSlug;
+    startSolveTimer(newSlug);
     this.state = 'IDLE';
     this.submitButtonClickedTime = 0;
     this.submittedCodeSnapshot = '';
@@ -321,6 +365,7 @@ export class LeetCodeObserver {
           status: 'Accepted',
           runtime: verdictDetails.runtime,
           memory: verdictDetails.memory,
+          solveSeconds: takeSolveSeconds(pageData.problemSlug || this.currentSlug, now),
         };
 
         this.activeSubmission = submission;
@@ -335,7 +380,8 @@ export class LeetCodeObserver {
           clearTimeout(this.syncTimeoutTimer);
         }
 
-        // Set defensive timeout (25 seconds) to prevent frozen "Syncing..." UI
+        // Defensive timeout to prevent a frozen "Syncing..." UI. Must be longer than the
+        // worker's own 25s sync budget so we don't report failure just before success arrives.
         this.syncTimeoutTimer = setTimeout(async () => {
           if (this.state === 'SYNCING') {
             console.warn('[LC-Sync] Sync operation timed out waiting for feedback.');
@@ -343,8 +389,9 @@ export class LeetCodeObserver {
             let resolvedFromStorage = false;
             try {
               if (typeof chrome !== 'undefined' && chrome.storage?.local) {
-                const data = await chrome.storage.local.get(['lc_sync_last_sync']);
-                const last = data?.lc_sync_last_sync;
+                // lastSyncInfo is persisted inside the 'settings' object by the worker
+                const data = await chrome.storage.local.get(['settings']);
+                const last = data?.settings?.lastSyncInfo;
                 if (last && last.problemTitle === submission.problemTitle) {
                   if (last.status === 'synced' || last.status === 'duplicate') {
                     resolvedFromStorage = true;
@@ -371,7 +418,7 @@ export class LeetCodeObserver {
               });
             }
           }
-        }, 25000);
+        }, SYNC_FEEDBACK_TIMEOUT_MS);
 
         // Trigger automatic sync via callback
         if (this.onAcceptedCallback) {
@@ -407,20 +454,28 @@ export class LeetCodeObserver {
             ? `https://github.com/${feedback.repo}/commit/${feedback.commitSha}`
             : undefined;
 
+        const problemId = feedback.problemId || this.activeSubmission?.problemId;
         this.updateBadge({
           type: 'synced',
-          text: `✓ Synced: ${feedback.problemTitle || 'Solution'} → GitHub`,
+          text: `✓ Synced: ${feedback.problemTitle || 'Solution'} → GitHub · How did it go?`,
           link: commitUrl ? { label: 'View Commit', url: commitUrl } : undefined,
+          choices: problemId
+            ? RATING_CHOICES.map((c) => ({
+                label: c.label,
+                title: c.hint,
+                onClick: () => this.submitRating(problemId, c.rating, feedback.problemTitle),
+              }))
+            : undefined,
         });
       }
 
-      // Revert badge to ready after 10 seconds
+      // Revert badge to ready (longer when waiting for the rating answer)
       this.safeTimeout(() => {
         if (this.state === 'SYNCED') {
           this.state = 'IDLE';
           this.updateBadge({ type: 'ready', text: 'LC-Sync Ready' });
         }
-      }, 10000);
+      }, feedback.isDuplicate ? 10000 : 45000);
     } else if (feedback.status === 'FAILED') {
       this.state = 'FAILED';
       const isMissingConfig = feedback.actionRequired === 'OPEN_SETTINGS';
@@ -497,13 +552,32 @@ export class LeetCodeObserver {
           actionRequired: 'RETRY',
         });
       }
-    }, 25000);
+    }, SYNC_FEEDBACK_TIMEOUT_MS);
 
     if (this.onAcceptedCallback) {
       this.onAcceptedCallback(this.activeSubmission, (feedback) => {
         this.handleSyncFeedback(feedback);
       });
     }
+  }
+
+  private submitRating(problemId: string, rating: number, title?: string): void {
+    if (!isExtensionContextValid()) return;
+    chrome.runtime.sendMessage({ action: 'RATE_PROBLEM', problemId, rating }, (res: any) => {
+      if (chrome.runtime.lastError) return;
+      this.updateBadge({
+        type: 'synced',
+        text: res?.success
+          ? `✓ ${title || 'Problem'} · next review ${res.nextReviewDate}`
+          : `✓ Synced (rating not saved: ${res?.error || 'unknown error'})`,
+      });
+      this.safeTimeout(() => {
+        if (this.state === 'SYNCED') {
+          this.state = 'IDLE';
+          this.updateBadge({ type: 'ready', text: 'LC-Sync Ready' });
+        }
+      }, 6000);
+    });
   }
 
   private openSettings(): void {
@@ -554,6 +628,7 @@ export class LeetCodeObserver {
     text: string;
     link?: { label: string; url: string };
     action?: { label: string; onClick: () => void };
+    choices?: Array<{ label: string; title?: string; onClick: () => void }>;
   }): void {
     const badge = document.getElementById('lc-sync-floating-badge');
     if (!badge) return;
@@ -584,10 +659,15 @@ export class LeetCodeObserver {
     badge.style.borderColor = borderColor;
     badge.style.backgroundColor = bgColor;
 
-    badge.innerHTML = `
-      <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:${dotColor}; flex-shrink:0;"></span>
-      <span style="max-width:320px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${options.text}</span>
-    `;
+    // Build with DOM APIs: text may contain page/problem/error strings, never inject as HTML
+    badge.replaceChildren();
+    const dot = document.createElement('span');
+    dot.style.cssText = `display:inline-block; width:8px; height:8px; border-radius:50%; background:${dotColor}; flex-shrink:0;`;
+    const label = document.createElement('span');
+    label.style.cssText = 'max-width:320px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
+    label.textContent = options.text;
+    label.title = options.text;
+    badge.append(dot, label);
 
     if (options.link) {
       const linkEl = document.createElement('a');
@@ -599,6 +679,19 @@ export class LeetCodeObserver {
       linkEl.style.textDecoration = 'underline';
       linkEl.style.marginLeft = '4px';
       badge.appendChild(linkEl);
+    }
+
+    for (const choice of options.choices || []) {
+      const btn = document.createElement('button');
+      btn.textContent = choice.label;
+      if (choice.title) btn.title = choice.title;
+      btn.style.cssText =
+        'margin-left:6px; padding:2px 8px; font-size:11px; background:#21262d; border:1px solid #30363d; color:#f0f6fc; border-radius:4px; cursor:pointer;';
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        choice.onClick();
+      });
+      badge.appendChild(btn);
     }
 
     if (options.action) {

@@ -1,5 +1,6 @@
 import { SyncIndex } from '../types/sync-index';
 import { ProblemMetadata } from '../types/problem';
+import { toLocalDateKey } from '../utils/date';
 
 export const CURRENT_SCHEMA_VERSION = 2;
 
@@ -38,7 +39,7 @@ export function migrateSyncIndex(raw: any): SyncIndex {
         problem.confidenceRating = 3;
       }
       if (!problem.nextReviewDate) {
-        problem.nextReviewDate = new Date().toISOString().split('T')[0];
+        problem.nextReviewDate = toLocalDateKey();
       }
       if (!Array.isArray(problem.tags)) {
         problem.tags = [];
@@ -61,7 +62,7 @@ export function migrateSyncIndex(raw: any): SyncIndex {
  */
 export function migrateProblemMetadata(raw: any, fallbackId: string, fallbackSlug: string): ProblemMetadata {
   const now = new Date().toISOString();
-  const today = now.split('T')[0];
+  const today = toLocalDateKey();
 
   const defaultMeta: ProblemMetadata = {
     schemaVersion: CURRENT_SCHEMA_VERSION,

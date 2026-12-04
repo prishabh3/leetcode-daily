@@ -44,7 +44,11 @@ export const OptionsApp: React.FC = () => {
   const checkLeetCodeSession = async (silent: boolean = false) => {
     if (!silent) setIsDetectingSession(true);
     try {
-      const site = settings.leetcodeSite || 'us';
+      // Always read the latest persisted settings: this function is also called from
+      // a window focus listener registered on mount, whose closure only sees the
+      // initial DEFAULT_SETTINGS. Merging into that stale copy wiped the GitHub config.
+      const current = await storage.getSettings();
+      const site = current.leetcodeSite || 'us';
       const baseUrl = site === 'cn' ? 'https://leetcode.cn' : 'https://leetcode.com';
       const adapter = new LeetCodeHistoricalAdapter(baseUrl);
       const identity = await adapter.checkAuthenticatedIdentity();
@@ -52,8 +56,9 @@ export const OptionsApp: React.FC = () => {
       if (identity.status === 'CONNECTED' && identity.username) {
         const clean = extractLeetCodeUsername(identity.username) || identity.username;
         const profileUrl = `https://${site === 'cn' ? 'leetcode.cn' : 'leetcode.com'}/u/${clean}/`;
+        const latest = await storage.getSettings();
         const updated: AppSettings = {
-          ...settings,
+          ...latest,
           leetcodeProfileUsername: clean,
           leetcodeProfileUrl: profileUrl,
           leetcodeVerified: true,
@@ -146,6 +151,8 @@ export const OptionsApp: React.FC = () => {
       leetcodeProfileUrl: profileUrl,
       leetcodeSite: site,
       leetcodeVerified: cleanLcUsername ? settings.leetcodeVerified : false,
+      // Written by the background worker; don't clobber it with this page's older copy
+      lastSyncInfo: (await storage.getSettings()).lastSyncInfo,
     };
     setSettings(updatedSettings);
     await storage.saveSettings(updatedSettings);
@@ -388,7 +395,7 @@ export const OptionsApp: React.FC = () => {
                     onClick={handleConnectLeetCode}
                     style={{ backgroundColor: 'var(--accent-blue)', color: '#fff', border: 'none', fontWeight: 600 }}
                   >
-                    🔗 Connect LeetCode
+                    {waitingForLogin ? '⏳ Waiting for login…' : '🔗 Connect LeetCode'}
                   </button>
                   <button
                     type="button"
@@ -807,6 +814,71 @@ export const OptionsApp: React.FC = () => {
               />
               Review before syncing (Require manual review and confirmation before each commit)
             </label>
+          </div>
+        </div>
+
+        {/* Daily Routine: goal, streak, reminder */}
+        <div className="card">
+          <h3 style={{ fontSize: '15px', fontWeight: 600, marginBottom: '6px' }}>🔥 Daily Routine</h3>
+          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '14px' }}>
+            Set a daily goal to build a streak, and get a reminder when the goal isn't met yet or revisions are due.
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13px' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              Daily goal:
+              <input
+                type="number"
+                min={1}
+                max={20}
+                value={settings.preferences.dailyGoal ?? 1}
+                onChange={(e) =>
+                  setSettings({
+                    ...settings,
+                    preferences: {
+                      ...settings.preferences,
+                      dailyGoal: Math.max(1, Math.min(20, Number(e.target.value) || 1)),
+                    },
+                  })
+                }
+                style={{ width: '70px' }}
+              />
+              problem(s) per day
+            </label>
+
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={settings.preferences.reminderEnabled ?? true}
+                onChange={(e) =>
+                  setSettings({
+                    ...settings,
+                    preferences: { ...settings.preferences, reminderEnabled: e.target.checked },
+                  })
+                }
+                style={{ width: 'auto' }}
+              />
+              Daily reminder notification at
+              <select
+                value={settings.preferences.reminderHour ?? 20}
+                disabled={!(settings.preferences.reminderEnabled ?? true)}
+                onChange={(e) =>
+                  setSettings({
+                    ...settings,
+                    preferences: { ...settings.preferences, reminderHour: Number(e.target.value) },
+                  })
+                }
+                style={{ width: 'auto' }}
+              >
+                {Array.from({ length: 24 }, (_, h) => (
+                  <option key={h} value={h}>
+                    {String(h).padStart(2, '0')}:00
+                  </option>
+                ))}
+              </select>
+            </label>
+            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+              The reminder is skipped on days when your goal is met and no revisions are due.
+            </span>
           </div>
         </div>
 

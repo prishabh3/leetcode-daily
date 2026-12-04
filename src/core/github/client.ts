@@ -184,6 +184,18 @@ export class GitHubClient {
           sha: res.sha,
         };
       }
+      // Files over 1 MB: the contents API returns metadata with an empty body
+      // (encoding "none"). Fetch the raw blob instead (supports up to 100 MB).
+      if (res && res.sha && typeof res.size === 'number' && res.size > 0) {
+        const blob = await this.request(`/repos/${owner}/${repo}/git/blobs/${res.sha}`);
+        if (blob?.content) {
+          return { content: base64ToUtf8(blob.content), sha: res.sha };
+        }
+        throw new GitHubError(`Could not read large file '${filePath}' from GitHub.`, 500);
+      }
+      if (res && res.sha && res.size === 0) {
+        return { content: '', sha: res.sha };
+      }
       return null;
     } catch (err: any) {
       if (err.status === 404) return null;

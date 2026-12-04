@@ -11,6 +11,10 @@ export interface SyncIndexEntry {
   contentHash: string;
   syncedAt: string;
   filePath: string;
+  /** When the submission was actually accepted on LeetCode (ISO). Falls back to syncedAt. */
+  solvedAt?: string;
+  /** Seconds from opening the problem to acceptance (if measured) */
+  solveSeconds?: number;
 }
 
 export interface ProblemSummaryEntry {
@@ -23,6 +27,8 @@ export interface ProblemSummaryEntry {
   lastSyncedAt: string;
   confidenceRating: number;
   nextReviewDate: string;
+  /** ISO timestamp of the latest solve/review that set nextReviewDate (used to merge local vs remote) */
+  lastReviewedAt?: string;
   tags: string[];
   patterns: string[];
 }

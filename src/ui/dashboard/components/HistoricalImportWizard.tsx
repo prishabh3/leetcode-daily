@@ -102,7 +102,11 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
       const clean = extractLeetCodeUsername(lcRes.username);
       if (clean && !settings.leetcodeProfileUsername) {
         settings.leetcodeProfileUsername = clean;
-        storage.saveSettings(settings).catch(() => {});
+        // Merge into the latest stored settings so a stale copy never overwrites GitHub config
+        storage
+          .getSettings()
+          .then((latest) => storage.saveSettings({ ...latest, leetcodeProfileUsername: clean }))
+          .catch(() => {});
       }
     }
   };

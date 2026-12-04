@@ -9,12 +9,8 @@ export type LeetCodeValidationState =
   | 'PROVIDER_UNAVAILABLE'
   | 'UNVERIFIED';
 
-export interface LeetCodeAccountStats {
-  totalSolved: number;
-  easySolved: number;
-  mediumSolved: number;
-  hardSolved: number;
-}
+import type { LeetCodeAccountStats } from '../types/settings';
+export type { LeetCodeAccountStats };
 
 export interface LeetCodeVerificationResult {
   state: LeetCodeValidationState;

@@ -42,6 +42,8 @@ export interface PlatformSubmission {
   status: SubmissionStatus;
   runtime?: string;
   memory?: string;
+  /** Seconds from opening the problem to acceptance (measured by the content script) */
+  solveSeconds?: number;
 }
 
 export interface SubmissionDraft extends PlatformSubmission {

@@ -112,4 +112,54 @@ describe('8 & 9. Sync queue state transitions & Retry behavior', () => {
     expect(q[0].attemptCount).toBe(3);
     expect(q[0].status).toBe('Needs Attention');
   });
+
+  it('does not lose a submission enqueued while another item is syncing', async () => {
+    const queueManager = new SyncQueueManager();
+    await storage.saveSyncQueue([]);
+    await queueManager.enqueue(sampleSubmission, { approachName: 'first' });
+
+    let releaseSync!: () => void;
+    const gate = new Promise<void>((r) => (releaseSync = r));
+    const slowClient = {
+      rawSettings: { token: 't', owner: 'o', repo: 'r', branch: 'main', defaultPathPrefix: 'problems' },
+      getFileContent: vi.fn().mockImplementation(async () => {
+        await gate;
+        return null;
+      }),
+      rawRequest: vi.fn().mockRejectedValue(new Error('fail')),
+    } as unknown as GitHubClient;
+
+    const running = queueManager.processQueue(slowClient);
+    await new Promise((r) => setTimeout(r, 10));
+    const second = await queueManager.enqueue(
+      { ...sampleSubmission, submissionId: '999', code: 'different code' },
+      { approachName: 'second' }
+    );
+    releaseSync();
+    await running;
+
+    const q = await storage.getSyncQueue();
+    expect(q.find((i) => i.id === second.id)).toBeDefined();
+  });
+
+  it('recovers items stuck in Syncing after the worker was suspended', async () => {
+    const queueManager = new SyncQueueManager();
+    await storage.saveSyncQueue([]);
+    const item = await queueManager.enqueue(sampleSubmission, { approachName: 'stuck' });
+    const q0 = await storage.getSyncQueue();
+    q0[0] = { ...q0[0], status: 'Syncing', attemptCount: 1, lastAttempt: new Date(Date.now() - 10 * 60_000).toISOString() };
+    await storage.saveSyncQueue(q0);
+
+    const failingClient = {
+      rawSettings: { token: 't', owner: 'o', repo: 'r', branch: 'main', defaultPathPrefix: 'problems' },
+      getFileContent: vi.fn().mockResolvedValue(null),
+      rawRequest: vi.fn().mockRejectedValue(new Error('fail')),
+    } as unknown as GitHubClient;
+
+    await queueManager.processQueue(failingClient);
+    const q = await storage.getSyncQueue();
+    const recovered = q.find((i) => i.id === item.id)!;
+    expect(recovered.status).not.toBe('Syncing');
+    expect(recovered.attemptCount).toBe(2); // it was retried
+  });
 });

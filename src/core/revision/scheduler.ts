@@ -1,4 +1,5 @@
 import { ReviewRecord } from '../types/problem';
+import { toLocalDateKey, diffDateKeys } from '../utils/date';
 
 export const REVISION_INTERVALS = [1, 3, 7, 14, 30, 60];
 
@@ -58,8 +59,8 @@ export function calculateNextReview(
 
   const targetDate = new Date(referenceDate);
   targetDate.setDate(targetDate.getDate() + nextInterval);
-  const nextReviewDate = targetDate.toISOString().split('T')[0];
-  const todayStr = referenceDate.toISOString().split('T')[0];
+  const nextReviewDate = toLocalDateKey(targetDate);
+  const todayStr = toLocalDateKey(referenceDate);
 
   const newReviewRecord: ReviewRecord = {
     date: todayStr,
@@ -88,11 +89,7 @@ export function getReviewUrgency(nextReviewDateStr: string, referenceDate: Date 
     return { isOverdue: false, isDueToday: true, daysDifference: 0 };
   }
 
-  const today = new Date(referenceDate.toISOString().split('T')[0]);
-  const target = new Date(nextReviewDateStr);
-
-  const diffTime = target.getTime() - today.getTime();
-  const daysDifference = Math.round(diffTime / (1000 * 60 * 60 * 24));
+  const daysDifference = diffDateKeys(toLocalDateKey(referenceDate), nextReviewDateStr.slice(0, 10));
 
   return {
     isOverdue: daysDifference < 0,

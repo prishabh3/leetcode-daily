@@ -1,5 +1,7 @@
 import React from 'react';
 import { SyncIndex } from '../../../core/types/sync-index';
+import { toLocalDateKey } from '../../../core/utils/date';
+import { solvedTimestamp } from '../../../core/stats/streak';
 
 interface Props {
   syncIndex: SyncIndex;
@@ -11,21 +13,23 @@ export const HeatmapView: React.FC<Props> = ({ syncIndex }) => {
   const activityMap = new Map<string, number>();
 
   for (const s of submissions) {
-    if (s.syncedAt) {
-      const dateKey = s.syncedAt.split('T')[0];
+    const ts = solvedTimestamp(s);
+    if (ts) {
+      const dateKey = toLocalDateKey(ts);
       activityMap.set(dateKey, (activityMap.get(dateKey) || 0) + 1);
     }
   }
 
-  // Generate 52 weeks of dates ending today
+  // Generate ~52 weeks of dates ending today, starting on a Sunday so each
+  // column is a calendar week and each row is a fixed weekday.
   const today = new Date();
   const days: { date: string; count: number; dayOfWeek: number }[] = [];
-  const totalDays = 364;
+  const totalDays = 357 + today.getDay() + 1;
 
   for (let i = totalDays - 1; i >= 0; i--) {
     const d = new Date(today);
     d.setDate(d.getDate() - i);
-    const dateStr = d.toISOString().split('T')[0];
+    const dateStr = toLocalDateKey(d);
     days.push({
       date: dateStr,
       count: activityMap.get(dateStr) || 0,

@@ -24,6 +24,12 @@ export interface SyncPreferences {
   generateProgressSvg: boolean;
   defaultLanguage: string;
   defaultConfidence: number;
+  /** Distinct problems to solve per day for the streak goal */
+  dailyGoal?: number;
+  /** Daily desktop reminder about due reviews / unmet goal */
+  reminderEnabled?: boolean;
+  /** Local hour (0-23) the reminder fires */
+  reminderHour?: number;
 }
 
 export interface LeetCodeAccountStats {
@@ -72,6 +78,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
     generateProgressSvg: true,
     defaultLanguage: 'cpp',
     defaultConfidence: 3,
+    dailyGoal: 1,
+    reminderEnabled: true,
+    reminderHour: 20,
   },
   leetcodeSite: 'us',
   leetcodeVerified: false,
