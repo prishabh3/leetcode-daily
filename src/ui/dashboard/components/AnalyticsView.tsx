@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SyncIndex } from '../../../core/types/sync-index';
 import { HeatmapView } from './HeatmapView';
 import { generateProgressSvg, ProgressStats } from '../../../core/generator/svg-generator';
@@ -7,6 +7,9 @@ import { extractLeetCodeUsername } from '../../../core/leetcode/profile-validato
 import { storage } from '../../../core/storage/chrome-storage';
 import { GitHubClient } from '../../../core/github/client';
 import { README_PATH, PROGRESS_SVG_PATH } from '../../../core/sync/path-sanitizer';
+import { computeActivityStats } from '../../../core/stats/streak';
+import { getLanguageConfig } from '../../../core/utils/languages';
+import { IconRefresh } from '../../common/icons';
 
 interface Props {
   syncIndex: SyncIndex;
@@ -16,6 +19,11 @@ interface Props {
 export const AnalyticsView: React.FC<Props> = ({ syncIndex, onRefresh }) => {
   const [isPushing, setIsPushing] = useState(false);
   const [pushStatus, setPushStatus] = useState<string | null>(null);
+  const [dailyGoal, setDailyGoal] = useState(1);
+
+  useEffect(() => {
+    storage.getSettings().then((s) => setDailyGoal(s.preferences.dailyGoal ?? 1));
+  }, []);
 
   const problems = Object.values(syncIndex.problems || {});
 
@@ -63,7 +71,7 @@ export const AnalyticsView: React.FC<Props> = ({ syncIndex, onRefresh }) => {
       const fullSettings = await storage.getSettings();
       const settings = fullSettings.github;
       if (!settings.token || !settings.owner || !settings.repo) {
-        setPushStatus('GitHub repository not configured in Settings.');
+        setPushStatus('Error: set up your GitHub repository in Settings first.');
         return;
       }
 
@@ -87,7 +95,7 @@ export const AnalyticsView: React.FC<Props> = ({ syncIndex, onRefresh }) => {
       const existingSvg = await client.getFileContent(PROGRESS_SVG_PATH);
       await client.putSingleFile(PROGRESS_SVG_PATH, svgContent, 'chore: regenerate LC-Sync progress SVG', existingSvg?.sha);
 
-      setPushStatus('README and SVG successfully regenerated and pushed to GitHub!');
+      setPushStatus('README and progress graphic pushed to GitHub.');
       setTimeout(() => setPushStatus(null), 4000);
       onRefresh();
     } catch (err: any) {
@@ -97,162 +105,145 @@ export const AnalyticsView: React.FC<Props> = ({ syncIndex, onRefresh }) => {
     }
   };
 
+  const activity = computeActivityStats(syncIndex, dailyGoal);
+  const langRows = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
+  const langTotal = Math.max(1, langRows.reduce((s, [, n]) => s + n, 0));
+  const topicRows = Object.entries(topicCounts).sort((a, b) => b[1] - a[1]).slice(0, 12);
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      {/* Notice about verified data */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+      <header>
+        <div className="eyebrow">Overview</div>
+        <h1 className="page-title" style={{ marginTop: 4 }}>Progress</h1>
+      </header>
+
+      {/* Key numbers */}
       <div
         style={{
-          padding: '10px 14px',
-          borderRadius: 'var(--radius-md)',
-          backgroundColor: 'rgba(88, 166, 255, 0.08)',
-          border: '1px solid rgba(88, 166, 255, 0.2)',
-          color: 'var(--text-secondary)',
-          fontSize: '12px',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(4, 1fr)',
+          borderTop: '1px solid var(--line)',
+          borderBottom: '1px solid var(--line)',
         }}
       >
-        ℹ️ <strong>Note</strong>: The statistics below represent DSA records verified and tracked by LC-Sync in your personal destination repository, rather than unverified global LeetCode account statistics.
+        <Metric label="Current streak" value={activity.currentStreak} suffix="days" accent />
+        <Metric label="Longest streak" value={activity.longestStreak} suffix="days" />
+        <Metric label="Problems" value={problems.length} />
+        <Metric label="Submissions" value={syncIndex.totalSubmissions} />
       </div>
 
-      {/* Top metrics grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '14px' }}>
-        <div className="card" style={{ textAlign: 'center', padding: '16px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Tracked Problems</div>
-          <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--accent-blue)', marginTop: '4px' }}>
-            {problems.length}
-          </div>
-        </div>
-
-        <div className="card" style={{ textAlign: 'center', padding: '16px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Total Submissions / Approaches</div>
-          <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--accent-green)', marginTop: '4px' }}>
-            {syncIndex.totalSubmissions}
-          </div>
-        </div>
-
-        <div className="card" style={{ textAlign: 'center', padding: '16px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Unique Languages</div>
-          <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--accent-yellow)', marginTop: '4px' }}>
-            {Object.keys(langCounts).length}
-          </div>
-        </div>
-
-        <div className="card" style={{ textAlign: 'center', padding: '16px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Algorithmic Topics</div>
-          <div style={{ fontSize: '24px', fontWeight: 700, color: '#bc8cff', marginTop: '4px' }}>
-            {Object.keys(topicCounts).length}
-          </div>
-        </div>
-      </div>
-
-      {/* Activity Heatmap */}
       <HeatmapView syncIndex={syncIndex} />
 
-      {/* Breakdown Grid: Difficulty & Languages */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-        {/* Difficulty Breakdown */}
-        <div className="card">
-          <h3 style={{ fontSize: '15px', fontWeight: 600, marginBottom: '14px' }}>Difficulty Breakdown</h3>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '4px' }}>
-                <span style={{ color: '#3fb950', fontWeight: 500 }}>Easy</span>
-                <span>{easyCount} ({easyPct}%)</span>
-              </div>
-              <div style={{ height: '8px', backgroundColor: 'var(--bg-tertiary)', borderRadius: '4px', overflow: 'hidden' }}>
-                <div style={{ width: `${easyPct}%`, height: '100%', backgroundColor: '#238636' }} />
-              </div>
-            </div>
-
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '4px' }}>
-                <span style={{ color: '#d29922', fontWeight: 500 }}>Medium</span>
-                <span>{mediumCount} ({medPct}%)</span>
-              </div>
-              <div style={{ height: '8px', backgroundColor: 'var(--bg-tertiary)', borderRadius: '4px', overflow: 'hidden' }}>
-                <div style={{ width: `${medPct}%`, height: '100%', backgroundColor: '#d29922' }} />
-              </div>
-            </div>
-
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '4px' }}>
-                <span style={{ color: '#f85149', fontWeight: 500 }}>Hard</span>
-                <span>{hardCount} ({hardPct}%)</span>
-              </div>
-              <div style={{ height: '8px', backgroundColor: 'var(--bg-tertiary)', borderRadius: '4px', overflow: 'hidden' }}>
-                <div style={{ width: `${hardPct}%`, height: '100%', backgroundColor: '#da3633' }} />
-              </div>
-            </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40 }}>
+        <section>
+          <div className="section-title" style={{ marginBottom: 12 }}>Difficulty</div>
+          <div style={{ display: 'flex', height: 8, borderRadius: 4, overflow: 'hidden', background: 'var(--bg-active)' }}>
+            <div style={{ width: `${easyPct}%`, background: 'var(--easy)' }} />
+            <div style={{ width: `${medPct}%`, background: 'var(--medium)' }} />
+            <div style={{ width: `${hardPct}%`, background: 'var(--hard)' }} />
           </div>
-        </div>
+          <div className="rows" style={{ marginTop: 8 }}>
+            {[
+              { k: 'Easy', n: easyCount, pct: easyPct, cls: 'badge-easy' },
+              { k: 'Medium', n: mediumCount, pct: medPct, cls: 'badge-medium' },
+              { k: 'Hard', n: hardCount, pct: hardPct, cls: 'badge-hard' },
+            ].map((d) => (
+              <div key={d.k} className="row" style={{ padding: '7px 0', minHeight: 0 }}>
+                <span className={`badge ${d.cls}`} style={{ flex: 1 }}>{d.k}</span>
+                <span className="num">{d.n}</span>
+                <span className="faint num" style={{ width: 40, textAlign: 'right' }}>{d.pct}%</span>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        {/* Language Distribution */}
-        <div className="card">
-          <h3 style={{ fontSize: '15px', fontWeight: 600, marginBottom: '14px' }}>Language Distribution</h3>
-          {Object.keys(langCounts).length === 0 ? (
-            <div style={{ color: 'var(--text-secondary)', fontSize: '13px' }}>No solutions synced yet.</div>
+        <section>
+          <div className="section-title" style={{ marginBottom: 12 }}>Languages</div>
+          {langRows.length === 0 ? (
+            <div className="faint">No solutions synced yet.</div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {Object.entries(langCounts)
-                .sort((a, b) => b[1] - a[1])
-                .map(([lang, count]) => {
-                  const pct = Math.round((count / syncIndex.totalSubmissions) * 100);
-                  return (
-                    <div key={lang}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '4px' }}>
-                        <span className="badge badge-lang">{lang}</span>
-                        <span>{count} solutions ({pct}%)</span>
-                      </div>
-                      <div style={{ height: '6px', backgroundColor: 'var(--bg-tertiary)', borderRadius: '3px', overflow: 'hidden' }}>
-                        <div style={{ width: `${pct}%`, height: '100%', backgroundColor: 'var(--accent-blue)' }} />
-                      </div>
-                    </div>
-                  );
-                })}
+            <div className="rows">
+              {langRows.map(([lang, count]) => (
+                <div key={lang} className="row" style={{ padding: '7px 0', minHeight: 0 }}>
+                  <span style={{ width: 90 }}>{getLanguageConfig(lang as any).name}</span>
+                  <div style={{ flex: 1, height: 4, background: 'var(--bg-active)', borderRadius: 2 }}>
+                    <div
+                      style={{
+                        width: `${Math.round((count / langTotal) * 100)}%`,
+                        height: '100%',
+                        background: 'var(--text-3)',
+                        borderRadius: 2,
+                      }}
+                    />
+                  </div>
+                  <span className="num muted" style={{ width: 32, textAlign: 'right' }}>{count}</span>
+                </div>
+              ))}
             </div>
           )}
-        </div>
+        </section>
       </div>
 
-      {/* SVG Progress Card Preview & Manual Re-generation Card */}
-      <div className="card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-          <div>
-            <h3 style={{ fontSize: '15px', fontWeight: 600 }}>Deterministic SVG Graphic & GitHub README</h3>
-            <p style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-              Rendered deterministically and committed to <code style={{ color: 'var(--accent-blue)' }}>assets/progress.svg</code>.
-            </p>
+      {topicRows.length > 0 && (
+        <section>
+          <div className="section-title" style={{ marginBottom: 12 }}>Topics</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            {topicRows.map(([t, n]) => (
+              <span key={t} className="badge" style={{ padding: '3px 9px', fontSize: 12 }}>
+                {t} <span className="faint num">{n}</span>
+              </span>
+            ))}
           </div>
+        </section>
+      )}
 
-          <button
-            className="primary"
-            onClick={handleRegenerateAndPush}
-            disabled={isPushing}
-            style={{ fontSize: '12px' }}
-          >
-            {isPushing ? 'Updating on GitHub...' : '🔄 Re-generate & Push to GitHub'}
+      <section style={{ borderTop: '1px solid var(--line)', paddingTop: 20 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
+          <div>
+            <div className="section-title">README and progress graphic</div>
+            <div className="faint" style={{ fontSize: 12, marginTop: 2 }}>
+              Both update on every sync. Rebuild them now if you edited the repo by hand.
+            </div>
+          </div>
+          <button onClick={handleRegenerateAndPush} disabled={isPushing}>
+            <IconRefresh size={14} />
+            {isPushing ? 'Pushing…' : 'Rebuild and push'}
           </button>
         </div>
 
         {pushStatus && (
-          <div
-            style={{
-              padding: '8px 12px',
-              borderRadius: 'var(--radius-md)',
-              backgroundColor: pushStatus.startsWith('Error') ? 'rgba(218, 54, 51, 0.15)' : 'rgba(35, 134, 54, 0.15)',
-              color: pushStatus.startsWith('Error') ? '#f85149' : '#3fb950',
-              fontSize: '13px',
-              marginBottom: '14px',
-            }}
-          >
+          <div className={`notice ${pushStatus.startsWith('Error') ? 'err' : 'ok'}`} style={{ marginTop: 12 }}>
             {pushStatus}
           </div>
         )}
 
-        <div style={{ display: 'flex', justifyContent: 'center', padding: '10px 0' }}>
-          <div dangerouslySetInnerHTML={{ __html: svgContent }} />
-        </div>
-      </div>
+        <details style={{ marginTop: 14 }}>
+          <summary className="muted" style={{ cursor: 'pointer', fontSize: 12.5 }}>Preview progress.svg</summary>
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '16px 0' }}>
+            <div dangerouslySetInnerHTML={{ __html: svgContent }} />
+          </div>
+        </details>
+      </section>
     </div>
   );
 };
+
+const Metric: React.FC<{ label: string; value: number; suffix?: string; accent?: boolean }> = ({
+  label,
+  value,
+  suffix,
+  accent,
+}) => (
+  <div style={{ padding: '16px 4px' }}>
+    <div className="faint" style={{ fontSize: 12 }}>{label}</div>
+    <div style={{ display: 'flex', alignItems: 'baseline', gap: 5, marginTop: 4 }}>
+      <span
+        className="num"
+        style={{ fontSize: 26, fontWeight: 600, letterSpacing: '-0.02em', color: accent ? 'var(--accent)' : 'var(--text)' }}
+      >
+        {value}
+      </span>
+      {suffix && <span className="faint" style={{ fontSize: 12 }}>{suffix}</span>}
+    </div>
+  </div>
+);

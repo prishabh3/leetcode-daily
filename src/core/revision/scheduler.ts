@@ -1,8 +1,6 @@
 import { ReviewRecord } from '../types/problem';
 import { toLocalDateKey, diffDateKeys } from '../utils/date';
 
-export const REVISION_INTERVALS = [1, 3, 7, 14, 30, 60];
-
 export interface ScheduledReviewResult {
   nextReviewDate: string; // YYYY-MM-DD
   intervalDays: number;

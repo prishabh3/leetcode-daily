@@ -149,7 +149,7 @@ export const ManualImportModal: React.FC<Props> = ({ initialDraft, onClose, onSu
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(0,0,0,0.75)',
+        backgroundColor: 'rgba(0, 0, 0, 0.55)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -172,13 +172,13 @@ export const ManualImportModal: React.FC<Props> = ({ initialDraft, onClose, onSu
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px' }}>
           <h2 style={{ fontSize: '18px', fontWeight: 600 }}>
-            {step === 'input' ? '📥 Manual Solution Import' : '🔍 Review Submission Before Sync'}
+            {step === 'input' ? 'Add a solution' : 'Review before syncing'}
           </h2>
-          <button onClick={onClose} style={{ padding: '2px 8px' }}>✕</button>
+          <button className="ghost sm" onClick={onClose}>Close</button>
         </div>
 
         {submitError && (
-          <div style={{ padding: '8px 12px', borderRadius: 'var(--radius-md)', backgroundColor: 'rgba(218, 54, 51, 0.15)', color: '#f85149', fontSize: '13px' }}>
+          <div style={{ padding: '8px 12px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--danger-soft)', color: 'var(--danger)', fontSize: '13px' }}>
             {submitError}
           </div>
         )}
@@ -345,7 +345,7 @@ export const ManualImportModal: React.FC<Props> = ({ initialDraft, onClose, onSu
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '10px' }}>
               <button type="button" onClick={onClose}>Cancel</button>
               <button type="button" className="primary" onClick={handleProceedToReview}>
-                Review Submission →
+                Continue
               </button>
             </div>
           </div>
@@ -353,8 +353,8 @@ export const ManualImportModal: React.FC<Props> = ({ initialDraft, onClose, onSu
           /* Step 2: Submission Review */
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {dupWarning && (
-              <div style={{ padding: '10px 14px', borderRadius: 'var(--radius-md)', backgroundColor: 'rgba(210, 153, 34, 0.15)', border: '1px solid var(--accent-yellow)', color: 'var(--accent-yellow)', fontSize: '13px' }}>
-                ⚠️ {dupWarning}
+              <div style={{ padding: '10px 14px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--accent-soft)', border: '1px solid var(--accent-yellow)', color: 'var(--accent-yellow)', fontSize: '13px' }}>
+                {dupWarning}
               </div>
             )}
 
@@ -405,7 +405,7 @@ export const ManualImportModal: React.FC<Props> = ({ initialDraft, onClose, onSu
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '10px' }}>
               <button type="button" onClick={() => setStep('input')}>
-                ← Back to Edit
+                Back
               </button>
 
               <div style={{ display: 'flex', gap: '10px' }}>
@@ -416,7 +416,7 @@ export const ManualImportModal: React.FC<Props> = ({ initialDraft, onClose, onSu
                   onClick={handleConfirmSync}
                   disabled={isSubmitting}
                 >
-                  {isSubmitting ? 'Syncing to GitHub...' : '🚀 Confirm & Upload to GitHub'}
+                  {isSubmitting ? 'Syncing…' : 'Sync to GitHub'}
                 </button>
               </div>
             </div>

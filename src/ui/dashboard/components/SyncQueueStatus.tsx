@@ -3,22 +3,42 @@ import { SyncQueueItem } from '../../../core/types/sync-queue';
 import { syncQueueManager } from '../../../core/sync/sync-queue-manager';
 import { storage } from '../../../core/storage/chrome-storage';
 import { GitHubClient } from '../../../core/github/client';
+import { IconRefresh, IconX } from '../../common/icons';
 
 interface Props {
   queue: SyncQueueItem[];
   onRefresh: () => void;
 }
 
+const STATUS_STYLE: Record<SyncQueueItem['status'], { label: string; color: string }> = {
+  Synced: { label: 'Synced', color: 'var(--success)' },
+  Syncing: { label: 'Syncing', color: 'var(--accent)' },
+  Pending: { label: 'Pending', color: 'var(--text-3)' },
+  Failed: { label: 'Failed', color: 'var(--danger)' },
+  'Needs Attention': { label: 'Needs attention', color: 'var(--danger)' },
+};
+
+function timeAgo(iso: string): string {
+  const s = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 60) return 'just now';
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m}m ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return new Date(iso).toLocaleDateString();
+}
+
 export const SyncQueueStatus: React.FC<Props> = ({ queue, onRefresh }) => {
   const [isProcessing, setIsProcessing] = useState(false);
+  const failed = queue.filter((q) => q.status === 'Failed' || q.status === 'Needs Attention').length;
+  const pending = queue.filter((q) => q.status === 'Pending').length;
 
   const handleProcessAll = async () => {
     setIsProcessing(true);
     try {
       const settings = (await storage.getSettings()).github;
       if (settings.token && settings.owner && settings.repo) {
-        const client = new GitHubClient(settings);
-        await syncQueueManager.processQueue(client);
+        await syncQueueManager.retryAll(new GitHubClient(settings));
       }
       onRefresh();
     } finally {
@@ -42,115 +62,84 @@ export const SyncQueueStatus: React.FC<Props> = ({ queue, onRefresh }) => {
     onRefresh();
   };
 
-  const getStatusBadge = (status: SyncQueueItem['status']) => {
-    switch (status) {
-      case 'Synced':
-        return <span className="badge badge-easy">Synced</span>;
-      case 'Syncing':
-        return <span className="badge badge-medium">Syncing...</span>;
-      case 'Pending':
-        return <span className="badge" style={{ backgroundColor: '#21262d', color: '#8b949e' }}>Pending</span>;
-      case 'Needs Attention':
-        return <span className="badge badge-hard">Needs Attention</span>;
-      case 'Failed':
-      default:
-        return <span className="badge badge-hard">Failed</span>;
-    }
-  };
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <header style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
         <div>
-          <h2 style={{ fontSize: '18px', fontWeight: 600 }}>Sync Queue & Health Monitor</h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '13px' }}>
-            Live status of submission uploads, atomic commits, and deduplication states.
-          </p>
+          <div className="eyebrow">GitHub</div>
+          <h1 className="page-title" style={{ marginTop: 4 }}>Sync</h1>
+          <div className="faint" style={{ marginTop: 2 }}>
+            {failed > 0
+              ? `${failed} failed · retried automatically every 15 minutes`
+              : pending > 0
+              ? `${pending} waiting`
+              : 'Everything is up to date'}
+          </div>
         </div>
-
-        <button
-          className="primary"
-          onClick={handleProcessAll}
-          disabled={isProcessing || queue.length === 0}
-        >
-          {isProcessing ? 'Processing Queue...' : '⚡ Process Pending Queue'}
+        <button onClick={handleProcessAll} disabled={isProcessing || failed + pending === 0}>
+          <IconRefresh size={14} />
+          {isProcessing ? 'Syncing…' : failed > 0 ? 'Retry all' : 'Sync now'}
         </button>
-      </div>
+      </header>
 
       {queue.length === 0 ? (
-        <div className="card" style={{ padding: '32px', textAlign: 'center', color: 'var(--text-secondary)' }}>
-          No synchronization events recorded yet. Submissions from LeetCode or manual imports will appear here.
+        <div
+          className="faint"
+          style={{ padding: '40px 0', textAlign: 'center', border: '1px dashed var(--line-strong)', borderRadius: 8 }}
+        >
+          Nothing synced yet. Accepted LeetCode submissions will appear here.
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          {queue.map((item) => (
-            <div
-              key={item.id}
-              className="card"
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'flex-start',
-                padding: '14px 16px',
-              }}
-            >
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  {getStatusBadge(item.status)}
-                  <span style={{ fontWeight: 600 }}>{item.submission.problemTitle}</span>
-                  <span className="badge badge-lang">{item.submission.language}</span>
-                  <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-                    Approach: {item.approachName}
-                  </span>
-                </div>
-
-                <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-                  Created: {new Date(item.createdAt).toLocaleString()} • Attempts: {item.attemptCount}/{item.maxAttempts}
-                  {item.commitSha && (
-                    <span style={{ marginLeft: '10px' }}>
-                      Commit:{' '}
-                      <code style={{ color: 'var(--accent-blue)', fontFamily: 'var(--font-mono)' }}>
-                        {item.commitSha.slice(0, 7)}
-                      </code>
-                    </span>
+        <div className="rows" style={{ borderTop: '1px solid var(--line)' }}>
+          {queue.map((item) => {
+            const st = STATUS_STYLE[item.status] || STATUS_STYLE.Failed;
+            const isDuplicateNote = item.status === 'Synced' && item.error;
+            return (
+              <div key={item.id} className="row" style={{ alignItems: 'flex-start', padding: '11px 10px' }}>
+                <span
+                  title={st.label}
+                  style={{ width: 7, height: 7, borderRadius: 4, background: st.color, marginTop: 6, flexShrink: 0 }}
+                />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'baseline', flexWrap: 'wrap' }}>
+                    <span style={{ fontWeight: 500 }}>{item.submission.problemTitle}</span>
+                    <span className="faint mono" style={{ fontSize: 11.5 }}>{item.submission.language}</span>
+                  </div>
+                  <div className="faint" style={{ fontSize: 12, marginTop: 2 }}>
+                    <span style={{ color: st.color }}>{st.label}</span> · {timeAgo(item.createdAt)}
+                    {item.attemptCount > 1 && ` · ${item.attemptCount} attempts`}
+                    {item.commitSha && (
+                      <>
+                        {' · '}
+                        <span className="mono">{item.commitSha.slice(0, 7)}</span>
+                      </>
+                    )}
+                  </div>
+                  {item.error && (
+                    <div
+                      style={{
+                        fontSize: 12,
+                        marginTop: 4,
+                        color: isDuplicateNote ? 'var(--text-3)' : 'var(--danger)',
+                      }}
+                    >
+                      {isDuplicateNote ? 'Already in the repo. Nothing new to commit.' : item.error}
+                    </div>
                   )}
                 </div>
-
-                {item.error && (
-                  <div
-                    style={{
-                      fontSize: '12px',
-                      color: item.status === 'Synced' ? 'var(--accent-yellow)' : 'var(--accent-red)',
-                      backgroundColor: 'var(--bg-primary)',
-                      padding: '6px 10px',
-                      borderRadius: 'var(--radius-sm)',
-                      marginTop: '4px',
-                    }}
-                  >
-                    {item.error}
-                  </div>
-                )}
-              </div>
-
-              <div style={{ display: 'flex', gap: '8px' }}>
-                {(item.status === 'Failed' || item.status === 'Needs Attention') && (
-                  <button
-                    onClick={() => handleRetry(item.id)}
-                    style={{ fontSize: '12px', padding: '4px 10px' }}
-                  >
-                    Retry
+                <div style={{ display: 'flex', gap: 4 }}>
+                  {(item.status === 'Failed' || item.status === 'Needs Attention') && (
+                    <button className="sm" onClick={() => handleRetry(item.id)}>
+                      Retry
+                    </button>
+                  )}
+                  <button className="icon" onClick={() => handleRemove(item.id)} title="Remove from list" aria-label="Remove">
+                    <IconX size={14} />
                   </button>
-                )}
-                <button
-                  onClick={() => handleRemove(item.id)}
-                  style={{ fontSize: '12px', padding: '4px 10px', color: 'var(--text-muted)' }}
-                  title="Dismiss from queue"
-                >
-                  ✕
-                </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

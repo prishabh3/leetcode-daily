@@ -35,6 +35,31 @@ export interface SyncFeedback {
 
 const SYNC_FEEDBACK_TIMEOUT_MS = 40000;
 
+// Floating badge palette (matches the extension's "quiet" theme; always dark on LeetCode)
+const BADGE = {
+  bg: '#141416',
+  line: '#2c2c31',
+  text: '#ececee',
+  subtle: '#a0a0a8',
+  muted: '#6c6c74',
+  accent: '#f0a63a',
+  success: '#4cb38a',
+  danger: '#e5585d',
+};
+const BADGE_BUTTON =
+  'padding:3px 9px;font-family:inherit;font-weight:500;font-size:11.5px;line-height:1.4;background:#1f1f23;border:1px solid #2c2c31;color:#ececee;border-radius:6px;cursor:pointer;';
+const BADGE_BUTTON_PRIMARY =
+  'padding:3px 10px;font-family:inherit;font-weight:600;font-size:11.5px;line-height:1.4;background:#f0a63a;border:1px solid transparent;color:#1b1203;border-radius:6px;cursor:pointer;margin-left:2px;';
+
+function ensureBadgeKeyframes(): void {
+  if (document.getElementById('lc-sync-badge-style')) return;
+  const style = document.createElement('style');
+  style.id = 'lc-sync-badge-style';
+  style.textContent =
+    '@keyframes lcsync-pulse{from{opacity:.35}to{opacity:1}}#lc-sync-floating-badge button:hover{filter:brightness(1.15)}#lc-sync-floating-badge:hover{opacity:1!important}';
+  document.head.appendChild(style);
+}
+
 // --- Solve timer: time from opening a problem to its accepted submission ---
 const TIMER_PREFIX = 'lc_sync_timer_';
 const TIMER_STALE_MS = 12 * 60 * 60 * 1000; // an older start is a previous session
@@ -69,9 +94,9 @@ export function takeSolveSeconds(slug: string, now: number = Date.now()): number
 
 /** "How did it go?" choices shown after a sync, mapped to the 1–5 confidence scale. */
 export const RATING_CHOICES: Array<{ label: string; rating: number; hint: string }> = [
-  { label: '💪 Solo', rating: 4, hint: 'Solved it on my own' },
-  { label: '💡 Hints', rating: 3, hint: 'Needed some hints' },
-  { label: '📖 Solution', rating: 1, hint: 'Had to look at the solution' },
+  { label: 'Solo', rating: 4, hint: 'Solved it on my own' },
+  { label: 'Hints', rating: 3, hint: 'Needed some hints' },
+  { label: 'Saw solution', rating: 1, hint: 'Had to look at the solution' },
 ];
 
 /**
@@ -131,7 +156,7 @@ export class LeetCodeObserver {
             this.state = 'SYNCING';
             this.updateBadge({
               type: 'syncing',
-              text: `Syncing ${pendingSub.problemTitle}...`,
+              text: `Syncing ${pendingSub.problemTitle}…`,
             });
             if (this.onAcceptedCallback) {
               this.onAcceptedCallback(pendingSub, (fb) => this.handleSyncFeedback(fb));
@@ -209,7 +234,7 @@ export class LeetCodeObserver {
 
           this.updateBadge({
             type: 'evaluating',
-            text: 'Evaluating submission...',
+            text: 'Waiting for verdict…',
           });
         }
       }
@@ -253,7 +278,7 @@ export class LeetCodeObserver {
     this.activeSubmission = null;
     this.updateBadge({
       type: 'ready',
-      text: 'LC-Sync Ready',
+      text: 'LC-Sync',
     });
   }
 
@@ -285,14 +310,14 @@ export class LeetCodeObserver {
       // Timeout after 60 seconds
       if (timeSinceSubmit > 60000 && !isDirectSubmissionUrl) {
         this.state = 'IDLE';
-        this.updateBadge({ type: 'ready', text: 'LC-Sync Ready' });
+        this.updateBadge({ type: 'ready', text: 'LC-Sync' });
         return;
       }
 
       const verdictDetails = detectSubmissionVerdict();
 
       if (verdictDetails.verdict === 'PENDING') {
-        this.updateBadge({ type: 'evaluating', text: 'Judging submission...' });
+        this.updateBadge({ type: 'evaluating', text: 'Judging…' });
         return;
       }
 
@@ -311,7 +336,7 @@ export class LeetCodeObserver {
           // Revert to ready after 6s
           this.safeTimeout(() => {
             if (this.state === 'IDLE') {
-              this.updateBadge({ type: 'ready', text: 'LC-Sync Ready' });
+              this.updateBadge({ type: 'ready', text: 'LC-Sync' });
             }
           }, 6000);
           return;
@@ -344,7 +369,7 @@ export class LeetCodeObserver {
             type: 'error',
             text: 'Extraction failed: Could not read submitted code.',
             action: {
-              label: 'Import Manually',
+              label: 'Add manually',
               onClick: () => this.openManualImport(),
             },
           });
@@ -372,7 +397,7 @@ export class LeetCodeObserver {
         this.state = 'SYNCING';
         this.updateBadge({
           type: 'syncing',
-          text: `Syncing ${submission.problemTitle}...`,
+          text: `Syncing ${submission.problemTitle}…`,
         });
 
         // Clear any previous timeout
@@ -446,7 +471,7 @@ export class LeetCodeObserver {
       if (feedback.isDuplicate) {
         this.updateBadge({
           type: 'synced',
-          text: `ℹ️ ${feedback.problemTitle || 'Solution'} is already synced`,
+          text: `${feedback.problemTitle || 'Solution'} is already in your repo`,
         });
       } else {
         const commitUrl =
@@ -457,8 +482,8 @@ export class LeetCodeObserver {
         const problemId = feedback.problemId || this.activeSubmission?.problemId;
         this.updateBadge({
           type: 'synced',
-          text: `✓ Synced: ${feedback.problemTitle || 'Solution'} → GitHub · How did it go?`,
-          link: commitUrl ? { label: 'View Commit', url: commitUrl } : undefined,
+          text: `Synced ${feedback.problemTitle || 'solution'}. How did it go?`,
+          link: commitUrl ? { label: 'Commit', url: commitUrl } : undefined,
           choices: problemId
             ? RATING_CHOICES.map((c) => ({
                 label: c.label,
@@ -473,7 +498,7 @@ export class LeetCodeObserver {
       this.safeTimeout(() => {
         if (this.state === 'SYNCED') {
           this.state = 'IDLE';
-          this.updateBadge({ type: 'ready', text: 'LC-Sync Ready' });
+          this.updateBadge({ type: 'ready', text: 'LC-Sync' });
         }
       }, feedback.isDuplicate ? 10000 : 45000);
     } else if (feedback.status === 'FAILED') {
@@ -491,15 +516,15 @@ export class LeetCodeObserver {
 
       this.updateBadge({
         type: 'error',
-        text: `✗ ${feedback.error || 'Sync failed'}`,
+        text: feedback.error || 'Sync failed',
         action: isMissingConfig
           ? {
-              label: 'Open Settings',
+              label: 'Settings',
               onClick: () => this.openSettings(),
             }
           : isNeedsRefresh
           ? {
-              label: 'Refresh Page',
+              label: 'Refresh',
               onClick: () => window.location.reload(),
             }
           : {
@@ -511,7 +536,7 @@ export class LeetCodeObserver {
       this.state = 'IDLE';
       this.updateBadge({
         type: 'ready',
-        text: 'Submission Queued for Review',
+        text: 'Queued for review',
       });
     }
   }
@@ -537,7 +562,7 @@ export class LeetCodeObserver {
     this.state = 'SYNCING';
     this.updateBadge({
       type: 'syncing',
-      text: `Retrying ${this.activeSubmission.problemTitle}...`,
+      text: `Retrying ${this.activeSubmission.problemTitle}…`,
     });
 
     if (this.syncTimeoutTimer) {
@@ -568,13 +593,13 @@ export class LeetCodeObserver {
       this.updateBadge({
         type: 'synced',
         text: res?.success
-          ? `✓ ${title || 'Problem'} · next review ${res.nextReviewDate}`
-          : `✓ Synced (rating not saved: ${res?.error || 'unknown error'})`,
+          ? `Got it. Next review of ${title || 'this problem'}: ${res.nextReviewDate}`
+          : `Synced, but the rating wasn't saved: ${res?.error || 'unknown error'}`,
       });
       this.safeTimeout(() => {
         if (this.state === 'SYNCED') {
           this.state = 'IDLE';
-          this.updateBadge({ type: 'ready', text: 'LC-Sync Ready' });
+          this.updateBadge({ type: 'ready', text: 'LC-Sync' });
         }
       }, 6000);
     });
@@ -594,31 +619,36 @@ export class LeetCodeObserver {
 
   private renderFloatingBadge(): void {
     if (document.getElementById('lc-sync-floating-badge')) return;
+    ensureBadgeKeyframes();
 
     const badge = document.createElement('div');
     badge.id = 'lc-sync-floating-badge';
-    badge.style.position = 'fixed';
-    badge.style.bottom = '20px';
-    badge.style.right = '20px';
-    badge.style.zIndex = '999999';
-    badge.style.display = 'flex';
-    badge.style.alignItems = 'center';
-    badge.style.gap = '8px';
-    badge.style.padding = '8px 14px';
-    badge.style.backgroundColor = '#161b22';
-    badge.style.color = '#c9d1d9';
-    badge.style.border = '1px solid #30363d';
-    badge.style.borderRadius = '20px';
-    badge.style.boxShadow = '0 4px 12px rgba(0,0,0,0.35)';
-    badge.style.fontFamily = '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
-    badge.style.fontSize = '12px';
-    badge.style.fontWeight = '500';
-    badge.style.transition = 'all 0.2s ease';
+    badge.style.cssText = [
+      'position:fixed',
+      'bottom:18px',
+      'right:18px',
+      'z-index:999999',
+      'display:flex',
+      'align-items:center',
+      'gap:8px',
+      'padding:7px 8px 7px 12px',
+      `background:${BADGE.bg}`,
+      `color:${BADGE.text}`,
+      `border:1px solid ${BADGE.line}`,
+      'border-radius:8px',
+      'box-shadow:0 8px 24px rgba(0,0,0,0.35)',
+      'font:500 12px/1.4 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif',
+      'letter-spacing:0',
+      'transition:opacity .15s ease',
+      'opacity:0.85',
+    ].join(';');
 
-    badge.innerHTML = `
-      <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#238636;"></span>
-      <span>LC-Sync Ready</span>
-    `;
+    const dot = document.createElement('span');
+    dot.style.cssText = `display:inline-block;width:6px;height:6px;border-radius:50%;background:${BADGE.muted}`;
+    const label = document.createElement('span');
+    label.textContent = 'LC-Sync';
+    label.style.paddingRight = '4px';
+    badge.append(dot, label);
 
     document.body.appendChild(badge);
   }
@@ -633,38 +663,27 @@ export class LeetCodeObserver {
     const badge = document.getElementById('lc-sync-floating-badge');
     if (!badge) return;
 
-    let dotColor = '#238636';
-    let borderColor = '#30363d';
-    let bgColor = '#161b22';
+    const dotColor =
+      options.type === 'evaluating' || options.type === 'syncing'
+        ? BADGE.accent
+        : options.type === 'synced'
+        ? BADGE.success
+        : options.type === 'rejected'
+        ? BADGE.muted
+        : options.type === 'error'
+        ? BADGE.danger
+        : BADGE.muted;
 
-    if (options.type === 'evaluating') {
-      dotColor = '#d29922';
-      borderColor = '#d29922';
-    } else if (options.type === 'syncing') {
-      dotColor = '#58a6ff';
-      borderColor = '#58a6ff';
-    } else if (options.type === 'synced') {
-      dotColor = '#3fb950';
-      borderColor = '#238636';
-      bgColor = '#0d1117';
-    } else if (options.type === 'rejected') {
-      dotColor = '#d29922';
-      borderColor = 'rgba(210, 153, 34, 0.4)';
-    } else if (options.type === 'error') {
-      dotColor = '#f85149';
-      borderColor = '#da3633';
-      bgColor = '#1c1214';
-    }
-
-    badge.style.borderColor = borderColor;
-    badge.style.backgroundColor = bgColor;
+    badge.style.borderColor = options.type === 'error' ? 'rgba(229,88,93,0.45)' : BADGE.line;
+    badge.style.opacity = options.type === 'ready' ? '0.85' : '1';
+    badge.style.padding = options.choices || options.action || options.link ? '6px 6px 6px 12px' : '7px 12px';
 
     // Build with DOM APIs: text may contain page/problem/error strings, never inject as HTML
     badge.replaceChildren();
     const dot = document.createElement('span');
-    dot.style.cssText = `display:inline-block; width:8px; height:8px; border-radius:50%; background:${dotColor}; flex-shrink:0;`;
+    dot.style.cssText = `display:inline-block;width:6px;height:6px;border-radius:50%;background:${dotColor};flex-shrink:0;${options.type === 'syncing' || options.type === 'evaluating' ? 'animation:lcsync-pulse 1s ease-in-out infinite alternate;' : ''}`;
     const label = document.createElement('span');
-    label.style.cssText = 'max-width:320px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
+    label.style.cssText = 'max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
     label.textContent = options.text;
     label.title = options.text;
     badge.append(dot, label);
@@ -675,9 +694,7 @@ export class LeetCodeObserver {
       linkEl.target = '_blank';
       linkEl.rel = 'noreferrer';
       linkEl.textContent = options.link.label;
-      linkEl.style.color = '#58a6ff';
-      linkEl.style.textDecoration = 'underline';
-      linkEl.style.marginLeft = '4px';
+      linkEl.style.cssText = `color:${BADGE.subtle};text-decoration:underline;text-underline-offset:2px;margin-left:2px`;
       badge.appendChild(linkEl);
     }
 
@@ -685,8 +702,7 @@ export class LeetCodeObserver {
       const btn = document.createElement('button');
       btn.textContent = choice.label;
       if (choice.title) btn.title = choice.title;
-      btn.style.cssText =
-        'margin-left:6px; padding:2px 8px; font-size:11px; background:#21262d; border:1px solid #30363d; color:#f0f6fc; border-radius:4px; cursor:pointer;';
+      btn.style.cssText = BADGE_BUTTON;
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         choice.onClick();
@@ -697,14 +713,7 @@ export class LeetCodeObserver {
     if (options.action) {
       const btn = document.createElement('button');
       btn.textContent = options.action.label;
-      btn.style.marginLeft = '8px';
-      btn.style.padding = '2px 8px';
-      btn.style.fontSize = '11px';
-      btn.style.backgroundColor = '#21262d';
-      btn.style.border = '1px solid #30363d';
-      btn.style.color = '#f0f6fc';
-      btn.style.borderRadius = '4px';
-      btn.style.cursor = 'pointer';
+      btn.style.cssText = BADGE_BUTTON_PRIMARY;
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         options.action?.onClick();

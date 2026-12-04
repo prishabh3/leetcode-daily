@@ -312,14 +312,12 @@ export async function executeSyncItem(
       path: SYNC_INDEX_PATH,
       content: JSON.stringify(syncIndex, null, 2),
     },
-    {
-      path: README_PATH,
-      content: generatedReadme,
-    },
-    {
-      path: PROGRESS_SVG_PATH,
-      content: generatedSvg,
-    },
+    ...(appSettings?.preferences?.generateReadme === false
+      ? []
+      : [{ path: README_PATH, content: generatedReadme }]),
+    ...(appSettings?.preferences?.generateProgressSvg === false
+      ? []
+      : [{ path: PROGRESS_SVG_PATH, content: generatedSvg }]),
     {
       // One file per ISO week, regenerated on each sync so it is always current
       path: weeklySummaryPath(new Date(solvedAtIso)),

@@ -1,4 +1,4 @@
-import{s,a as k,m as q}from"./assets/chrome-storage-BQB44hJd.js";import{m as U,h as _,d as H,s as h,r as $}from"./assets/sync-queue-manager-CcibWaeg.js";import{S as R,d as G,G as p,f as Q}from"./assets/profile-validator-D3F7aaaQ.js";import{a as F,g as Y}from"./assets/streak-CRYSkCoC.js";import"./assets/languages-C13mc9CV.js";async function W(e,o="us",a=4e3,i=fetch){var d;if(!e)return null;const t=o==="cn"?"https://leetcode.cn/graphql/":"https://leetcode.com/graphql",n=`
+import{s,a as k,m as q}from"./assets/chrome-storage-BQB44hJd.js";import{m as U,h as _,d as H,s as h,r as $}from"./assets/sync-queue-manager-BC_jDgA1.js";import{S as R,d as G,G as p,f as Q}from"./assets/profile-validator-D3F7aaaQ.js";import{b as F,g as Y}from"./assets/streak-D7lyAwl7.js";import"./assets/languages-C13mc9CV.js";async function W(e,o="us",a=4e3,i=fetch){var d;if(!e)return null;const t=o==="cn"?"https://leetcode.cn/graphql/":"https://leetcode.com/graphql",n=`
     query questionInfo($titleSlug: String!) {
       question(titleSlug: $titleSlug) {
         questionFrontendId

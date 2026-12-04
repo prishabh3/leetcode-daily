@@ -6,6 +6,7 @@ import { SyncIndex } from '../../core/types/sync-index';
 import { getReviewUrgency } from '../../core/revision/scheduler';
 import { computeActivityStats, ActivityStats } from '../../core/stats/streak';
 import { SyncQueueItem } from '../../core/types/sync-queue';
+import { IconSettings, IconChevronRight, IconRefresh } from '../common/icons';
 
 export const PopupApp: React.FC = () => {
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
@@ -30,7 +31,6 @@ export const PopupApp: React.FC = () => {
       setActivity(computeActivityStats(idx, s.preferences.dailyGoal ?? 1));
       setQueue(await storage.getSyncQueue());
 
-      // Calculate reviews due
       let due = 0;
       for (const p of Object.values(idx.problems || {})) {
         const urgency = getReviewUrgency(p.nextReviewDate);
@@ -71,268 +71,167 @@ export const PopupApp: React.FC = () => {
       setRetrying(false);
       setQueue(await storage.getSyncQueue());
       if (chrome.runtime.lastError) {
-        setRetryMsg('Could not reach background worker.');
+        setRetryMsg('Could not reach the background worker.');
       } else if (!res?.success) {
         setRetryMsg(res?.error || 'Retry failed.');
       } else {
         const left = (res.summary?.failed || 0) + (res.summary?.needsAttention || 0);
-        setRetryMsg(left === 0 ? '✓ Everything is synced.' : `${left} item${left === 1 ? '' : 's'} still failing — see Dashboard.`);
+        setRetryMsg(left === 0 ? 'All synced.' : `${left} still failing. See the dashboard.`);
       }
     });
   };
 
-  const isConfigured = Boolean(
-    settings.github.token && settings.github.owner && settings.github.repo
-  );
+  const isConfigured = Boolean(settings.github.token && settings.github.owner && settings.github.repo);
 
   if (loading) {
-    return <div style={{ padding: '16px', textAlign: 'center' }}>Loading LC-Sync...</div>;
+    return <div style={{ width: 320, padding: 20 }} className="faint">Loading…</div>;
   }
 
+  const goal = activity?.dailyGoal ?? 1;
+  const today = Math.min(activity?.todayCount ?? 0, goal);
+
   return (
-    <div style={{ width: '360px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+    <div style={{ width: 320, display: 'flex', flexDirection: 'column' }}>
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <img src="icons/icon32.png" alt="LC-Sync" width="22" height="22" style={{ borderRadius: '5px' }} />
-          <span style={{ fontSize: '18px', fontWeight: '700', letterSpacing: '-0.5px' }}>LC-Sync</span>
-          <span className="badge" style={{ backgroundColor: '#21262d', color: '#8b949e', fontSize: '10px' }}>v1.0</span>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 12px 4px 16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <img src="icons/icon32.png" alt="" width={18} height={18} style={{ borderRadius: 4 }} />
+          <span style={{ fontWeight: 600, letterSpacing: '-0.01em' }}>LC-Sync</span>
         </div>
-        <button
-          onClick={openOptions}
-          style={{ padding: '4px 8px', fontSize: '12px' }}
-          title="Open Settings"
-        >
-          ⚙️ Settings
+        <button className="icon" onClick={openOptions} title="Settings" aria-label="Settings">
+          <IconSettings />
         </button>
       </div>
 
-      {/* LeetCode Verification Status Banner */}
-      {!settings.leetcodeVerified ? (
-        <div
-          style={{
-            backgroundColor: 'rgba(255, 161, 22, 0.12)',
-            border: '1px solid #ffa116',
-            borderRadius: 'var(--radius-md)',
-            padding: '8px 12px',
-            fontSize: '12px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <div>
-            <strong style={{ color: '#ffa116' }}>🌐 Verify LeetCode</strong>
-            <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-              Connect your account to link live statistics.
-            </div>
+      {/* Streak */}
+      {activity && (
+        <div style={{ padding: '10px 16px 16px' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+            <span className="num" style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1 }}>
+              {activity.currentStreak}
+            </span>
+            <span className="muted">day streak</span>
+            <span className="faint num" style={{ marginLeft: 'auto', fontSize: 12 }}>
+              best {activity.longestStreak}
+            </span>
           </div>
-          <button
-            onClick={openOptions}
-            style={{ padding: '3px 8px', fontSize: '11px', backgroundColor: '#ffa116', color: '#000', fontWeight: 600, border: 'none', cursor: 'pointer' }}
-          >
-            Verify
-          </button>
-        </div>
-      ) : (
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            backgroundColor: 'var(--bg-secondary)',
-            padding: '6px 12px',
-            borderRadius: 'var(--radius-md)',
-            border: '1px solid var(--border-color)',
-            fontSize: '11px',
-          }}
-        >
-          <span style={{ color: 'var(--text-secondary)' }}>LeetCode Profile</span>
-          <span style={{ color: 'var(--accent-green)', fontWeight: 600 }}>
-            ✓ @{settings.leetcodeProfileUsername}
-          </span>
+
+          {/* Goal segments */}
+          <div style={{ display: 'flex', gap: 3, marginTop: 12 }}>
+            {Array.from({ length: goal }, (_, i) => (
+              <div
+                key={i}
+                style={{
+                  flex: 1,
+                  height: 4,
+                  borderRadius: 2,
+                  background: i < today ? 'var(--accent)' : 'var(--bg-active)',
+                }}
+              />
+            ))}
+          </div>
+          <div className="faint" style={{ fontSize: 12, marginTop: 6 }}>
+            {activity.goalMetToday ? (
+              <>Today's goal done</>
+            ) : (
+              <>
+                <span className="num">{today}</span> of <span className="num">{goal}</span> today ·{' '}
+                {activity.currentStreak > 0 ? 'keep it going' : 'start a streak'}
+              </>
+            )}
+          </div>
         </div>
       )}
 
-      {/* GitHub Repository Status Pill */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          backgroundColor: 'var(--bg-secondary)',
-          padding: '8px 12px',
-          borderRadius: 'var(--radius-md)',
-          border: '1px solid var(--border-color)',
-          fontSize: '12px',
-        }}
-      >
-        <span style={{ color: 'var(--text-secondary)' }}>Destination Repo</span>
-        {isConfigured ? (
-          <span style={{ color: 'var(--accent-blue)', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
-            {settings.github.owner}/{settings.github.repo}
+      <hr className="divider" />
+
+      {/* Rows */}
+      <div className="rows" style={{ padding: 6 }}>
+        {draft && (
+          <div className="row clickable" onClick={() => openTab('/review')} style={{ borderBottom: 0 }}>
+            <span style={{ width: 6, height: 6, borderRadius: 3, background: 'var(--accent)' }} />
+            <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              Review <strong>{draft.problemTitle}</strong>
+            </span>
+            <IconChevronRight className="faint" />
+          </div>
+        )}
+
+        <div className="row clickable" onClick={() => openTab('/revision')} style={{ borderBottom: 0 }}>
+          <span style={{ flex: 1 }}>Due for review</span>
+          <span className="num" style={{ color: dueCount > 0 ? 'var(--accent)' : 'var(--text-3)', fontWeight: 600 }}>
+            {dueCount}
           </span>
-        ) : (
-          <span style={{ color: 'var(--accent-yellow)', cursor: 'pointer' }} onClick={openOptions}>
-            ⚠️ Configure Repo
-          </span>
+          <IconChevronRight className="faint" />
+        </div>
+
+        <div className="row clickable" onClick={() => openTab('/catalog')} style={{ borderBottom: 0 }}>
+          <span style={{ flex: 1 }}>Problems tracked</span>
+          <span className="num muted">{syncIndex?.totalProblems || 0}</span>
+          <IconChevronRight className="faint" />
+        </div>
+
+        {(failedCount > 0 || pendingCount > 0) && (
+          <div className="row" style={{ borderBottom: 0 }}>
+            <span style={{ flex: 1 }}>
+              {failedCount > 0 ? (
+                <span style={{ color: 'var(--danger)' }}>
+                  <span className="num">{failedCount}</span> failed sync{failedCount === 1 ? '' : 's'}
+                </span>
+              ) : (
+                <>
+                  <span className="num">{pendingCount}</span> waiting to sync
+                </>
+              )}
+            </span>
+            <button className="sm" onClick={retryAll} disabled={retrying || !isConfigured}>
+              <IconRefresh size={13} />
+              {retrying ? 'Syncing' : failedCount > 0 ? 'Retry' : 'Sync'}
+            </button>
+          </div>
+        )}
+        {retryMsg && (
+          <div className="faint" style={{ fontSize: 12, padding: '0 10px 6px' }}>
+            {retryMsg}
+          </div>
         )}
       </div>
 
-      {/* Active Detected Submission Alert */}
-      {draft ? (
-        <div
-          className="card"
-          style={{
-            border: '1px solid var(--accent-green)',
-            backgroundColor: 'rgba(35, 134, 54, 0.08)',
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <div>
-              <span className="badge badge-easy" style={{ marginBottom: '6px' }}>Ready to Sync</span>
-              <h4 style={{ fontSize: '14px', fontWeight: 600 }}>{draft.problemTitle}</h4>
-              <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                Language: <span className="badge badge-lang">{draft.language}</span>
-              </p>
-            </div>
-          </div>
-          <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
-            <button
-              className="primary"
-              style={{ flex: 1, fontSize: '12px' }}
-              onClick={() => openTab('/review')}
-            >
-              Review & Sync →
-            </button>
-          </div>
-        </div>
-      ) : null}
+      <hr className="divider" />
 
-      {/* Daily streak & goal */}
-      {activity && (
-        <div
-          className="card"
-          style={{ padding: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-        >
-          <div>
-            <div style={{ fontSize: '20px', fontWeight: 700 }}>
-              🔥 {activity.currentStreak}
-              <span style={{ fontSize: '12px', fontWeight: 400, color: 'var(--text-secondary)' }}>
-                {' '}day streak · best {activity.longestStreak}
-              </span>
-            </div>
-            <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '2px' }}>
-              {activity.goalMetToday
-                ? '✓ Daily goal done — nice!'
-                : `Solve ${activity.dailyGoal - activity.todayCount} more today to ${activity.currentStreak > 0 ? 'keep' : 'start'} your streak`}
-            </div>
-          </div>
-          <div style={{ textAlign: 'right' }}>
-            <div
-              style={{
-                fontSize: '18px',
-                fontWeight: 700,
-                color: activity.goalMetToday ? 'var(--accent-green)' : 'var(--accent-yellow)',
-              }}
-            >
-              {Math.min(activity.todayCount, activity.dailyGoal)}/{activity.dailyGoal}
-            </div>
-            <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>today</div>
-          </div>
-        </div>
-      )}
-
-      {/* Sync queue status + Retry all */}
-      {(pendingCount > 0 || failedCount > 0 || retryMsg) && (
-        <div
-          className="card"
-          style={{
-            padding: '10px 12px',
-            border: `1px solid ${failedCount > 0 ? 'var(--accent-red)' : 'var(--border-color)'}`,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '6px',
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px' }}>
-            <span>
-              {failedCount > 0 && <strong style={{ color: 'var(--accent-red)' }}>{failedCount} failed</strong>}
-              {failedCount > 0 && pendingCount > 0 && ' · '}
-              {pendingCount > 0 && <span>{pendingCount} pending</span>}
-              {failedCount === 0 && pendingCount === 0 && <span>Sync queue</span>}
+      {/* Account + actions */}
+      <div style={{ padding: '12px 16px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, gap: 8 }}>
+          {settings.leetcodeVerified && settings.leetcodeProfileUsername ? (
+            <span className="muted">@{settings.leetcodeProfileUsername}</span>
+          ) : (
+            <a href="#" onClick={(e) => (e.preventDefault(), openOptions())} style={{ color: 'var(--accent)' }}>
+              Connect LeetCode
+            </a>
+          )}
+          {isConfigured ? (
+            <span className="faint mono" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {settings.github.owner}/{settings.github.repo}
             </span>
-            <button
-              onClick={retryAll}
-              disabled={retrying || !isConfigured}
-              style={{ padding: '3px 10px', fontSize: '11px' }}
-            >
-              {retrying ? 'Syncing…' : failedCount > 0 ? '↻ Retry all' : '⇪ Sync now'}
-            </button>
-          </div>
-          {retryMsg && <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>{retryMsg}</div>}
-        </div>
-      )}
-
-      {/* Stats Summary */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-        <div
-          className="card"
-          style={{ padding: '12px', textAlign: 'center', cursor: 'pointer' }}
-          onClick={() => openTab('/catalog')}
-        >
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Tracked Problems</div>
-          <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--accent-blue)' }}>
-            {syncIndex?.totalProblems || 0}
-          </div>
+          ) : (
+            <a href="#" onClick={(e) => (e.preventDefault(), openOptions())} style={{ color: 'var(--accent)' }}>
+              Set up GitHub repo
+            </a>
+          )}
         </div>
 
-        <div
-          className="card"
-          style={{ padding: '12px', textAlign: 'center', cursor: 'pointer' }}
-          onClick={() => openTab('/revision')}
-        >
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Reviews Due</div>
-          <div
-            style={{
-              fontSize: '20px',
-              fontWeight: 700,
-              color: dueCount > 0 ? 'var(--accent-yellow)' : 'var(--accent-green)',
-            }}
-          >
-            {dueCount}
-          </div>
+        <button className="primary" style={{ width: '100%', padding: '7px 12px' }} onClick={() => openTab()}>
+          Open dashboard
+        </button>
+
+        <div style={{ display: 'flex', gap: 6 }}>
+          <button className="ghost sm" style={{ flex: 1 }} onClick={() => openTab('/manual-import')}>
+            Add solution
+          </button>
+          <button className="ghost sm" style={{ flex: 1 }} onClick={() => openTab('/historical-import')}>
+            Import history
+          </button>
         </div>
-      </div>
-
-      {/* Actions */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        <button
-          className="primary"
-          style={{ width: '100%' }}
-          onClick={() => openTab()}
-        >
-          Open Dashboard & Journal
-        </button>
-
-        <button
-          style={{ width: '100%', fontSize: '12px' }}
-          onClick={() => openTab('/manual-import')}
-        >
-          Manual Solution Import
-        </button>
-
-        <button
-          style={{ width: '100%', fontSize: '12px' }}
-          onClick={() => openTab('/historical-import')}
-        >
-          📥 Import Historical Submissions
-        </button>
-      </div>
-
-      {/* Footer Info */}
-      <div style={{ textAlign: 'center', fontSize: '11px', color: 'var(--text-muted)' }}>
-        Local-first • Secure GitHub Sync • Spaced Repetition
       </div>
     </div>
   );

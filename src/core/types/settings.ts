@@ -19,7 +19,6 @@ export interface LastSyncInfo {
 export interface SyncPreferences {
   autoSyncOnAccepted: boolean;
   reviewBeforeSync: boolean;
-  autoOpenReview?: boolean; // legacy compatibility
   generateReadme: boolean;
   generateProgressSvg: boolean;
   defaultLanguage: string;

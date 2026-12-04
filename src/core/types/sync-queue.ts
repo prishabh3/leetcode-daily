@@ -8,7 +8,6 @@ export interface SyncQueueItem {
   submission: PlatformSubmission;
   approachName: string;
   notes?: Partial<StructuredNotes>;
-  rawNotesText?: string;
   confidence: number;
   tags: string[];
   patterns: string[];

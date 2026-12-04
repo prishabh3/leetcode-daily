@@ -224,7 +224,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(0,0,0,0.75)',
+        backgroundColor: 'rgba(0, 0, 0, 0.55)',
         backdropFilter: 'blur(4px)',
         zIndex: 1000,
         display: 'flex',
@@ -243,7 +243,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
           maxHeight: '90vh',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.55)',
           overflow: 'hidden',
         }}
       >
@@ -260,7 +260,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
         >
           <div>
             <h2 style={{ fontSize: '18px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              📥 Historical LeetCode Submissions Import
+              Import history
             </h2>
             <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>
               Backfill your complete past solutions into your GitHub repository with atomic batch commits
@@ -269,9 +269,9 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
           <button
             onClick={onClose}
             disabled={step === 'importing'}
-            style={{ fontSize: '14px', background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
+            className="ghost sm"
           >
-            ✕
+            Close
           </button>
         </div>
 
@@ -280,7 +280,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
           <div
             style={{
               padding: '10px 24px',
-              backgroundColor: 'rgba(210, 153, 34, 0.15)',
+              backgroundColor: 'var(--accent-soft)',
               borderBottom: '1px solid var(--accent-yellow)',
               display: 'flex',
               justifyContent: 'space-between',
@@ -289,7 +289,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
             }}
           >
             <div>
-              ⚠️ <strong>Interrupted import detected</strong>: {checkpoint.completedSubmissionIds.length} of {checkpoint.totalExpected} submissions previously processed.
+              <strong>Unfinished import found</strong>: {checkpoint.completedSubmissionIds.length} of {checkpoint.totalExpected} submissions previously processed.
             </div>
             <div style={{ display: 'flex', gap: '8px' }}>
               <button
@@ -362,7 +362,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                   >
                     <div>
                       <div style={{ fontWeight: 600, fontSize: '14px' }}>
-                        {leetcodeStatus?.isSignedIn ? '✓ LeetCode Browser Session Active' : '✕ LeetCode Session Not Detected'}
+                        {leetcodeStatus?.isSignedIn ? 'LeetCode session active' : 'LeetCode session not detected'}
                       </div>
                       <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px' }}>
                         {leetcodeStatus?.isSignedIn
@@ -389,7 +389,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                   >
                     <div>
                       <div style={{ fontWeight: 600, fontSize: '14px' }}>
-                        {githubStatus?.success ? '✓ GitHub Repository Connected' : '✕ GitHub Connection Error'}
+                        {githubStatus?.success ? 'GitHub repository connected' : 'GitHub connection error'}
                       </div>
                       <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px' }}>
                         {githubStatus?.success
@@ -411,7 +411,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                   onClick={() => setStep('configure')}
                   style={{ padding: '8px 20px' }}
                 >
-                  Continue to Configuration →
+                  Continue
                 </button>
               </div>
             </div>
@@ -435,7 +435,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                       padding: '12px',
                       borderRadius: 'var(--radius-md)',
                       border: `1px solid ${mode === 'ALL_ACCEPTED' ? 'var(--accent-blue)' : 'var(--border-color)'}`,
-                      backgroundColor: mode === 'ALL_ACCEPTED' ? 'rgba(88, 166, 255, 0.08)' : 'var(--bg-primary)',
+                      backgroundColor: mode === 'ALL_ACCEPTED' ? 'var(--accent-soft)' : 'var(--bg-primary)',
                       cursor: 'pointer',
                     }}
                   >
@@ -460,7 +460,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                       padding: '12px',
                       borderRadius: 'var(--radius-md)',
                       border: `1px solid ${mode === 'LATEST_ACCEPTED' ? 'var(--accent-blue)' : 'var(--border-color)'}`,
-                      backgroundColor: mode === 'LATEST_ACCEPTED' ? 'rgba(88, 166, 255, 0.08)' : 'var(--bg-primary)',
+                      backgroundColor: mode === 'LATEST_ACCEPTED' ? 'var(--accent-soft)' : 'var(--bg-primary)',
                       cursor: 'pointer',
                     }}
                   >
@@ -485,7 +485,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                       padding: '12px',
                       borderRadius: 'var(--radius-md)',
                       border: `1px solid ${mode === 'ALL_ATTEMPTS' ? 'var(--accent-yellow)' : 'var(--border-color)'}`,
-                      backgroundColor: mode === 'ALL_ATTEMPTS' ? 'rgba(210, 153, 34, 0.08)' : 'var(--bg-primary)',
+                      backgroundColor: mode === 'ALL_ATTEMPTS' ? 'var(--accent-soft)' : 'var(--bg-primary)',
                       cursor: 'pointer',
                     }}
                   >
@@ -518,7 +518,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                       padding: '12px',
                       borderRadius: 'var(--radius-md)',
                       border: `1px solid ${commitDateStrategy === 'IMPORT_DATE' ? 'var(--accent-blue)' : 'var(--border-color)'}`,
-                      backgroundColor: commitDateStrategy === 'IMPORT_DATE' ? 'rgba(88, 166, 255, 0.08)' : 'var(--bg-primary)',
+                      backgroundColor: commitDateStrategy === 'IMPORT_DATE' ? 'var(--accent-soft)' : 'var(--bg-primary)',
                       cursor: 'pointer',
                     }}
                   >
@@ -543,7 +543,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                       padding: '12px',
                       borderRadius: 'var(--radius-md)',
                       border: `1px solid ${commitDateStrategy === 'ORIGINAL_DATE' ? 'var(--accent-blue)' : 'var(--border-color)'}`,
-                      backgroundColor: commitDateStrategy === 'ORIGINAL_DATE' ? 'rgba(88, 166, 255, 0.08)' : 'var(--bg-primary)',
+                      backgroundColor: commitDateStrategy === 'ORIGINAL_DATE' ? 'var(--accent-soft)' : 'var(--bg-primary)',
                       cursor: 'pointer',
                     }}
                   >
@@ -567,14 +567,14 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                     marginTop: '8px',
                     padding: '8px 12px',
                     borderRadius: 'var(--radius-md)',
-                    backgroundColor: 'rgba(88, 166, 255, 0.06)',
-                    border: '1px solid rgba(88, 166, 255, 0.2)',
+                    backgroundColor: 'var(--accent-soft)',
+                    border: '1px solid var(--accent-soft)',
                     fontSize: '11px',
                     color: 'var(--text-secondary)',
                     lineHeight: '1.4',
                   }}
                 >
-                  💡 <strong>GitHub Contribution Graph Note:</strong> GitHub only reflects past activity on your contribution graph when commits are authored with your verified GitHub email address and pushed to the repository&apos;s default branch (<code>main</code>). Any submissions lacking valid timestamps safely fall back to the import date.
+                  <strong>Contribution graph:</strong> GitHub only reflects past activity on your contribution graph when commits are authored with your verified GitHub email address and pushed to the repository&apos;s default branch (<code>main</code>). Any submissions lacking valid timestamps safely fall back to the import date.
                 </div>
               </div>
 
@@ -638,9 +638,9 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '12px' }}>
-                <button onClick={() => setStep('check')}>← Back</button>
+                <button className="ghost" onClick={() => setStep('check')}>Back</button>
                 <button className="primary" onClick={handleStartDiscovery} style={{ padding: '8px 20px' }}>
-                  Preview Discovered History →
+                  Preview
                 </button>
               </div>
             </div>
@@ -657,7 +657,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                   <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>This inspects past submissions page by page. No changes are written to GitHub yet.</div>
                 </div>
               ) : previewError ? (
-                <div style={{ padding: '16px', backgroundColor: 'rgba(248, 81, 73, 0.1)', border: '1px solid var(--accent-red)', borderRadius: 'var(--radius-md)' }}>
+                <div style={{ padding: '16px', backgroundColor: 'var(--danger-soft)', border: '1px solid var(--accent-red)', borderRadius: 'var(--radius-md)' }}>
                   <strong>Error:</strong> {previewError}
                   <div style={{ marginTop: '10px' }}>
                     <button onClick={handleStartDiscovery} style={{ fontSize: '12px' }}>Retry Discovery</button>
@@ -702,7 +702,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                     <div>
                       <strong style={{ fontSize: '12px' }}>Commit Date Strategy:</strong>
                       <span style={{ fontSize: '12px', marginLeft: '6px', color: 'var(--accent-blue)', fontWeight: 600 }}>
-                        {commitDateStrategy === 'ORIGINAL_DATE' ? '📅 Use Original LeetCode Submission Dates' : '🕒 Commit on Import Date (Current Time)'}
+                        {commitDateStrategy === 'ORIGINAL_DATE' ? 'Original submission dates' : 'Import date (now)'}
                       </span>
                       <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '2px' }}>
                         {commitDateStrategy === 'ORIGINAL_DATE'
@@ -747,14 +747,14 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '10px' }}>
-                    <button onClick={() => setStep('configure')}>← Back to Config</button>
+                    <button className="ghost" onClick={() => setStep('configure')}>Back</button>
                     <button
                       className="primary"
                       disabled={previewData.newToImportCount === 0}
                       onClick={() => handleStartImport(null)}
                       style={{ padding: '8px 24px' }}
                     >
-                      Start Import to GitHub ({previewData.newToImportCount} Submissions) →
+                      Import {previewData.newToImportCount} submissions
                     </button>
                   </div>
                 </div>
@@ -821,7 +821,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
           {step === 'completed' && importSummary && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
               <div style={{ textAlign: 'center', padding: '16px 0' }}>
-                <div style={{ fontSize: '36px' }}>🎉</div>
+                
                 <h3 style={{ fontSize: '18px', marginTop: '8px' }}>Historical Import Completed!</h3>
                 <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>
                   Your LeetCode historical submissions are synchronized and indexed in GitHub.
@@ -856,7 +856,7 @@ export const HistoricalImportWizard: React.FC<HistoricalImportWizardProps> = ({
                   </span>
                   {typeof importSummary.fallbackTimestampsCount === 'number' && importSummary.fallbackTimestampsCount > 0 ? (
                     <div style={{ fontSize: '11px', color: 'var(--accent-yellow)', marginTop: '2px' }}>
-                      ⚠️ {importSummary.fallbackTimestampsCount} submissions lacked original timestamps and fell back to the import date.
+                      {importSummary.fallbackTimestampsCount} submissions lacked original timestamps and fell back to the import date.
                     </div>
                   ) : null}
                 </div>

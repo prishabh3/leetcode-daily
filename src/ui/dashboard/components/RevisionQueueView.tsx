@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { ProblemSummaryEntry } from '../../../core/types/sync-index';
-import { getReviewUrgency, calculateNextReview } from '../../../core/revision/scheduler';
+import { getReviewUrgency, calculateNextReview, sortProblemsForReview } from '../../../core/revision/scheduler';
 import { storage } from '../../../core/storage/chrome-storage';
 import { applyAttempt } from '../../../core/revision/review-state';
+import { IconX, IconExternal } from '../../common/icons';
 
 interface Props {
   problems: ProblemSummaryEntry[];
@@ -30,6 +31,9 @@ export const RevisionQueueView: React.FC<Props> = ({ problems, onRefresh, onOpen
       upcoming.push(p);
     }
   }
+
+  const toReview = sortProblemsForReview([...overdue, ...dueToday]);
+  const sortedUpcoming = sortProblemsForReview(upcoming);
 
   const handleStartReview = async (p: ProblemSummaryEntry) => {
     setReviewingProblem(p);
@@ -66,258 +70,194 @@ export const RevisionQueueView: React.FC<Props> = ({ problems, onRefresh, onOpen
     }
   };
 
+  const RATINGS = [
+    { val: 1, label: 'Forgot', desc: 'Could not solve it. Back tomorrow.' },
+    { val: 2, label: 'Hard', desc: 'Needed big hints. Short interval.' },
+    { val: 3, label: 'Okay', desc: 'Solved with some help.' },
+    { val: 4, label: 'Good', desc: 'Solved on my own.' },
+    { val: 5, label: 'Easy', desc: 'Could explain it to someone. Long interval.' },
+  ];
+
+  const todayLabel = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-      {/* Overview Banner */}
-      <div
-        className="card"
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          background: 'linear-gradient(135deg, #161b22 0%, #1a222d 100%)',
-        }}
-      >
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+      <header style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16 }}>
         <div>
-          <h2 style={{ fontSize: '18px', fontWeight: 600 }}>Spaced Repetition Revision Queue</h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '13px', marginTop: '4px' }}>
-            Strengthen long-term algorithm recall by revisiting problems when they are due.
-          </p>
+          <div className="eyebrow">{todayLabel}</div>
+          <h1 className="page-title" style={{ marginTop: 4 }}>Today</h1>
         </div>
-
-        <div style={{ display: 'flex', gap: '16px' }}>
-          <div style={{ textAlign: 'center' }}>
-            <span style={{ fontSize: '20px', fontWeight: 700, color: 'var(--accent-red)' }}>
-              {overdue.length}
-            </span>
-            <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Overdue</div>
-          </div>
-          <div style={{ textAlign: 'center' }}>
-            <span style={{ fontSize: '20px', fontWeight: 700, color: 'var(--accent-yellow)' }}>
-              {dueToday.length}
-            </span>
-            <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Due Today</div>
-          </div>
-          <div style={{ textAlign: 'center' }}>
-            <span style={{ fontSize: '20px', fontWeight: 700, color: 'var(--accent-blue)' }}>
-              {upcoming.length}
-            </span>
-            <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Upcoming</div>
-          </div>
+        <div style={{ display: 'flex', gap: 24 }}>
+          <Stat value={overdue.length} label="overdue" color={overdue.length ? 'var(--danger)' : undefined} />
+          <Stat value={dueToday.length} label="due today" color={dueToday.length ? 'var(--accent)' : undefined} />
+          <Stat value={upcoming.length} label="upcoming" />
         </div>
-      </div>
+      </header>
 
-      {/* Review Modal / Drawer */}
       {reviewingProblem && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(0,0,0,0.7)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 1000,
-            padding: '20px',
-          }}
-        >
-          <div
-            className="card"
-            style={{
-              width: '540px',
-              maxWidth: '100%',
-              backgroundColor: 'var(--bg-secondary)',
-              border: '1px solid var(--border-color)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '16px',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 600 }}>
-                Review: #{reviewingProblem.id} {reviewingProblem.title}
-              </h3>
-              <button onClick={() => setReviewingProblem(null)} style={{ padding: '2px 8px' }}>
-                ✕
+        <div className="modal-backdrop" onClick={() => setReviewingProblem(null)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()} style={{ width: 460 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
+              <div>
+                <div className="eyebrow">Review</div>
+                <div style={{ fontSize: 15, fontWeight: 600, marginTop: 2 }}>
+                  <span className="faint mono" style={{ fontWeight: 400 }}>{reviewingProblem.id}</span>{' '}
+                  {reviewingProblem.title}
+                </div>
+              </div>
+              <button className="icon" onClick={() => setReviewingProblem(null)} aria-label="Close">
+                <IconX />
               </button>
             </div>
 
-            <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-              How well were you able to recall and reproduce the optimal approach?
-            </p>
+            <p className="muted">Solve it again from scratch, then rate how it went.</p>
 
-            {/* Confidence Selector 1 to 5 */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {[
-                { val: 1, label: '1 — Could not solve independently', desc: 'Reset interval to 1 day' },
-                { val: 2, label: '2 — Needed substantial hints', desc: 'Short interval (1-2 days)' },
-                { val: 3, label: '3 — Solved with some help or uncertainty', desc: 'Moderate interval step' },
-                { val: 4, label: '4 — Solved independently', desc: 'Standard spaced interval' },
-                { val: 5, label: '5 — Can explain & reproduce confidently', desc: 'Accelerated interval' },
-              ].map((opt) => (
-                <label
-                  key={opt.val}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    padding: '8px 12px',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1px solid',
-                    borderColor: rating === opt.val ? 'var(--accent-blue)' : 'var(--border-color)',
-                    backgroundColor: rating === opt.val ? 'rgba(88, 166, 255, 0.1)' : 'transparent',
-                    cursor: 'pointer',
-                  }}
+            <div className="segmented" style={{ width: '100%' }}>
+              {RATINGS.map((r) => (
+                <button
+                  key={r.val}
+                  aria-pressed={rating === r.val}
+                  onClick={() => setRating(r.val)}
+                  style={{ flex: 1, padding: '8px 0' }}
                 >
-                  <input
-                    type="radio"
-                    name="confidence"
-                    value={opt.val}
-                    checked={rating === opt.val}
-                    onChange={() => setRating(opt.val)}
-                    style={{ width: 'auto' }}
-                  />
-                  <div>
-                    <div style={{ fontSize: '13px', fontWeight: 500 }}>{opt.label}</div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{opt.desc}</div>
-                  </div>
-                </label>
+                  {r.label}
+                </button>
               ))}
             </div>
+            <div className="faint" style={{ fontSize: 12, minHeight: 18 }}>
+              {RATINGS.find((r) => r.val === rating)?.desc}
+            </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '10px' }}>
-              <button onClick={() => setReviewingProblem(null)}>Cancel</button>
-              <button
-                className="primary"
-                onClick={handleCompleteReview}
-                disabled={isSubmitting}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
+              <a
+                href={`https://leetcode.com/problems/${reviewingProblem.slug}/`}
+                target="_blank"
+                rel="noreferrer"
+                className="muted"
+                style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 4 }}
               >
-                {isSubmitting ? 'Saving...' : 'Complete Review & Reschedule'}
-              </button>
+                Open on LeetCode <IconExternal size={12} />
+              </a>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button className="ghost" onClick={() => setReviewingProblem(null)}>Cancel</button>
+                <button className="primary" onClick={handleCompleteReview} disabled={isSubmitting}>
+                  {isSubmitting ? 'Saving…' : 'Save review'}
+                </button>
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* Overdue Section */}
-      {overdue.length > 0 && (
-        <div>
-          <h3 style={{ fontSize: '15px', color: 'var(--accent-red)', marginBottom: '12px', fontWeight: 600 }}>
-            🚨 Overdue for Review ({overdue.length})
-          </h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {overdue.map((p) => (
-              <RevisionCard
-                key={p.id}
-                problem={p}
-                onReview={() => handleStartReview(p)}
-                onOpen={() => onOpenProblem(p.id)}
-              />
+      {overdue.length + dueToday.length === 0 ? (
+        <section>
+          <div
+            style={{
+              padding: '36px 0',
+              textAlign: 'center',
+              border: '1px dashed var(--line-strong)',
+              borderRadius: 'var(--radius-lg)',
+            }}
+          >
+            <div style={{ fontWeight: 600 }}>Nothing to review today</div>
+            <div className="faint" style={{ marginTop: 4 }}>
+              {upcoming.length
+                ? `Next review ${relativeDue(sortedUpcoming[0].nextReviewDate)}.`
+                : 'Solve a problem on LeetCode and it will show up here when it is due.'}
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section>
+          <SectionHeader title="To review" count={overdue.length + dueToday.length} />
+          <div className="rows">
+            {toReview.map((p) => (
+              <RevisionRow key={p.id} problem={p} onReview={() => handleStartReview(p)} onOpen={() => onOpenProblem(p.id)} />
             ))}
           </div>
-        </div>
+        </section>
       )}
 
-      {/* Due Today Section */}
-      <div>
-        <h3 style={{ fontSize: '15px', color: 'var(--accent-yellow)', marginBottom: '12px', fontWeight: 600 }}>
-          📅 Due Today ({dueToday.length})
-        </h3>
-        {dueToday.length === 0 ? (
-          <div className="card" style={{ padding: '20px', textAlign: 'center', color: 'var(--text-secondary)' }}>
-            ✓ No reviews due today! You are all caught up.
-          </div>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {dueToday.map((p) => (
-              <RevisionCard
-                key={p.id}
-                problem={p}
-                onReview={() => handleStartReview(p)}
-                onOpen={() => onOpenProblem(p.id)}
-              />
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Upcoming Section */}
       {upcoming.length > 0 && (
-        <div>
-          <h3 style={{ fontSize: '15px', color: 'var(--text-secondary)', marginBottom: '12px', fontWeight: 600 }}>
-            ⏳ Upcoming Reviews ({upcoming.length})
-          </h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {upcoming.slice(0, 10).map((p) => (
-              <RevisionCard
-                key={p.id}
-                problem={p}
-                onReview={() => handleStartReview(p)}
-                onOpen={() => onOpenProblem(p.id)}
-              />
+        <section>
+          <SectionHeader title="Coming up" count={upcoming.length} />
+          <div className="rows">
+            {sortedUpcoming.slice(0, 12).map((p) => (
+              <RevisionRow key={p.id} problem={p} onOpen={() => onOpenProblem(p.id)} />
             ))}
           </div>
-        </div>
+        </section>
       )}
     </div>
   );
 };
 
-interface CardProps {
+function relativeDue(dateStr: string): string {
+  const d = getReviewUrgency(dateStr).daysDifference;
+  if (d === 0) return 'today';
+  if (d === 1) return 'tomorrow';
+  if (d === -1) return 'yesterday';
+  return d < 0 ? `${-d} days overdue` : `in ${d} days`;
+}
+
+const Stat: React.FC<{ value: number; label: string; color?: string }> = ({ value, label, color }) => (
+  <div style={{ textAlign: 'right' }}>
+    <div className="num" style={{ fontSize: 20, fontWeight: 600, lineHeight: 1.1, color: color || 'var(--text)' }}>
+      {value}
+    </div>
+    <div className="faint" style={{ fontSize: 11.5 }}>{label}</div>
+  </div>
+);
+
+const SectionHeader: React.FC<{ title: string; count: number }> = ({ title, count }) => (
+  <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, padding: '0 10px 6px', borderBottom: '1px solid var(--line)' }}>
+    <span className="section-title">{title}</span>
+    <span className="faint num" style={{ fontSize: 12 }}>{count}</span>
+  </div>
+);
+
+interface RowProps {
   problem: ProblemSummaryEntry;
-  onReview: () => void;
+  onReview?: () => void;
   onOpen: () => void;
 }
 
-const RevisionCard: React.FC<CardProps> = ({ problem, onReview, onOpen }) => {
+const RevisionRow: React.FC<RowProps> = ({ problem, onReview, onOpen }) => {
   const urgency = getReviewUrgency(problem.nextReviewDate);
-
-  let badgeClass = 'badge-medium';
-  if (problem.difficulty === 'Easy') badgeClass = 'badge-easy';
-  else if (problem.difficulty === 'Hard') badgeClass = 'badge-hard';
+  const diffClass =
+    problem.difficulty === 'Easy' ? 'badge-easy' : problem.difficulty === 'Hard' ? 'badge-hard' : 'badge-medium';
 
   return (
-    <div
-      className="card"
-      style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        padding: '12px 16px',
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', fontSize: '13px' }}>
-          #{problem.id}
-        </span>
-        <span className={`badge ${badgeClass}`}>{problem.difficulty}</span>
-        <span
-          style={{ fontWeight: 600, cursor: 'pointer', color: 'var(--text-primary)' }}
-          onClick={onOpen}
-        >
-          {problem.title}
-        </span>
-        <div style={{ display: 'flex', gap: '4px' }}>
-          {problem.languages.map((l) => (
-            <span key={l} className="badge badge-lang">{l}</span>
-          ))}
-        </div>
-      </div>
-
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-        <div style={{ textAlign: 'right', fontSize: '12px' }}>
-          <div style={{ color: urgency.isOverdue ? 'var(--accent-red)' : 'var(--text-secondary)' }}>
-            Due: {problem.nextReviewDate}
-          </div>
-          <div style={{ color: 'var(--text-muted)', fontSize: '11px' }}>
-            Confidence: {problem.confidenceRating || 3}/5
-          </div>
-        </div>
-
-        <button className="primary" onClick={onReview} style={{ fontSize: '12px', padding: '5px 12px' }}>
-          Review Now
-        </button>
-      </div>
+    <div className="row clickable" onClick={onOpen}>
+      <span className="faint mono num" style={{ width: 44, fontSize: 12 }}>{problem.id}</span>
+      <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 500 }}>
+        {problem.title}
+      </span>
+      <span className={`badge ${diffClass}`} style={{ width: 70 }}>{problem.difficulty}</span>
+      <span
+        className="num"
+        style={{
+          width: 110,
+          textAlign: 'right',
+          fontSize: 12,
+          color: urgency.isOverdue ? 'var(--danger)' : urgency.isDueToday ? 'var(--accent)' : 'var(--text-3)',
+        }}
+      >
+        {relativeDue(problem.nextReviewDate)}
+      </span>
+      <span style={{ width: 72, textAlign: 'right' }}>
+        {onReview && (
+          <button
+            className="sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              onReview();
+            }}
+          >
+            Review
+          </button>
+        )}
+      </span>
     </div>
   );
 };

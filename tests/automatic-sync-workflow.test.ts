@@ -273,7 +273,7 @@ describe('Automatic LeetCode-to-GitHub Sync Workflow & Regression Suite', () => 
     // Floating badge should display extraction failure message
     const badge = document.getElementById('lc-sync-floating-badge');
     expect(badge?.textContent).toContain('Extraction failed');
-    expect(badge?.textContent).toContain('Import Manually');
+    expect(badge?.textContent).toContain('Add manually');
 
     observer.stop();
   });
@@ -293,7 +293,7 @@ describe('Automatic LeetCode-to-GitHub Sync Workflow & Regression Suite', () => 
 
     const badge = document.getElementById('lc-sync-floating-badge');
     expect(badge?.textContent).toContain('GitHub repository not configured');
-    expect(badge?.textContent).toContain('Open Settings');
+    expect(badge?.textContent).toContain('Settings');
 
     observer.stop();
   });
@@ -314,8 +314,8 @@ describe('Automatic LeetCode-to-GitHub Sync Workflow & Regression Suite', () => 
     observer.handleSyncFeedback(feedback);
 
     const badge = document.getElementById('lc-sync-floating-badge');
-    expect(badge?.textContent).toContain('Synced: Binary Tree Inorder Traversal → GitHub');
-    expect(badge?.textContent).toContain('View Commit');
+    expect(badge?.textContent).toContain('Synced Binary Tree Inorder Traversal');
+    expect(badge?.textContent).toContain('Commit');
 
     observer.stop();
   });
@@ -501,7 +501,7 @@ describe('Automatic LeetCode-to-GitHub Sync Workflow & Regression Suite', () => 
     await vi.advanceTimersByTimeAsync(50);
 
     const badge = document.getElementById('lc-sync-floating-badge');
-    expect(badge?.textContent).toContain('Syncing Delete Duplicate Emails...');
+    expect(badge?.textContent).toContain('Syncing Delete Duplicate Emails');
 
     // Advance past the 40s content-side timeout (worker budget is 25s)
     await vi.advanceTimersByTimeAsync(41000);
@@ -592,7 +592,7 @@ describe('Automatic LeetCode-to-GitHub Sync Workflow & Regression Suite', () => 
     expect(sessionStorage.getItem('lc_sync_pending_submission')).toBeNull();
 
     const badge = document.getElementById('lc-sync-floating-badge');
-    expect(badge?.textContent).toContain('Synced: Delete Duplicate Emails → GitHub');
+    expect(badge?.textContent).toContain('Synced Delete Duplicate Emails');
 
     observer.stop();
     sessionStorage.clear();

@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ProblemSummaryEntry } from '../../../core/types/sync-index';
 import { getReviewUrgency } from '../../../core/revision/scheduler';
+import { getLanguageConfig } from '../../../core/utils/languages';
+import { IconPlus, IconSearch } from '../../common/icons';
 
 interface Props {
   problems: ProblemSummaryEntry[];
@@ -8,166 +10,182 @@ interface Props {
   onOpenManualImport: () => void;
 }
 
+type Diff = 'all' | 'Easy' | 'Medium' | 'Hard';
+type SortKey = 'id' | 'recent' | 'due';
+
 export const ProblemList: React.FC<Props> = ({ problems, onOpenProblem, onOpenManualImport }) => {
   const [search, setSearch] = useState('');
-  const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
-  const [selectedLanguage, setSelectedLanguage] = useState<string>('all');
+  const [difficulty, setDifficulty] = useState<Diff>('all');
+  const [language, setLanguage] = useState<string>('all');
+  const [sort, setSort] = useState<SortKey>('recent');
 
-  // Collect unique languages
-  const allLanguages = Array.from(new Set(problems.flatMap((p) => p.languages || [])));
+  const allLanguages = useMemo(
+    () => Array.from(new Set(problems.flatMap((p) => p.languages || []))).sort(),
+    [problems]
+  );
 
-  // Filter problems
-  const filtered = problems.filter((p) => {
-    const matchSearch =
-      !search ||
-      p.title.toLowerCase().includes(search.toLowerCase()) ||
-      p.id.includes(search) ||
-      (p.tags || []).some((t) => t.toLowerCase().includes(search.toLowerCase()));
-
-    const matchDiff = selectedDifficulty === 'all' || p.difficulty.toLowerCase() === selectedDifficulty.toLowerCase();
-    const matchLang = selectedLanguage === 'all' || (p.languages || []).includes(selectedLanguage as any);
-
-    return matchSearch && matchDiff && matchLang;
-  });
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = problems.filter((p) => {
+      const matchSearch =
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.id.includes(q) ||
+        (p.tags || []).some((t) => t.toLowerCase().includes(q));
+      const matchDiff = difficulty === 'all' || p.difficulty === difficulty;
+      const matchLang = language === 'all' || (p.languages || []).includes(language as any);
+      return matchSearch && matchDiff && matchLang;
+    });
+    return list.sort((a, b) => {
+      if (sort === 'id') return (parseInt(a.id, 10) || 0) - (parseInt(b.id, 10) || 0);
+      if (sort === 'due') return (a.nextReviewDate || '').localeCompare(b.nextReviewDate || '');
+      return (b.lastSyncedAt || '').localeCompare(a.lastSyncedAt || '');
+    });
+  }, [problems, search, difficulty, language, sort]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      {/* Search and Filters Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-        <div style={{ display: 'flex', gap: '10px', flex: 1 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <header style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <div>
+          <div className="eyebrow">Library</div>
+          <h1 className="page-title" style={{ marginTop: 4 }}>
+            Problems <span className="faint num" style={{ fontWeight: 400 }}>{problems.length}</span>
+          </h1>
+        </div>
+        <button onClick={onOpenManualImport}>
+          <IconPlus size={14} /> Add solution
+        </button>
+      </header>
+
+      {/* Filters */}
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+        <div style={{ position: 'relative', flex: '1 1 260px', maxWidth: 340 }}>
+          <IconSearch
+            size={14}
+            style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-3)' }}
+          />
           <input
             type="text"
-            placeholder="Search problems by name, #ID, or topic tag..."
+            placeholder="Search title, number or topic"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            style={{ maxWidth: '360px' }}
+            style={{ paddingLeft: 28 }}
           />
-
-          <select
-            value={selectedDifficulty}
-            onChange={(e) => setSelectedDifficulty(e.target.value)}
-            style={{ width: '130px' }}
-          >
-            <option value="all">All Difficulties</option>
-            <option value="Easy">Easy</option>
-            <option value="Medium">Medium</option>
-            <option value="Hard">Hard</option>
-          </select>
-
-          <select
-            value={selectedLanguage}
-            onChange={(e) => setSelectedLanguage(e.target.value)}
-            style={{ width: '130px' }}
-          >
-            <option value="all">All Languages</option>
-            {allLanguages.map((l) => (
-              <option key={l} value={l}>
-                {l}
-              </option>
-            ))}
-          </select>
         </div>
 
-        <button className="primary" onClick={onOpenManualImport}>
-          + Import Solution
-        </button>
+        <div className="segmented">
+          {(['all', 'Easy', 'Medium', 'Hard'] as Diff[]).map((d) => (
+            <button key={d} aria-pressed={difficulty === d} onClick={() => setDifficulty(d)} className="sm">
+              {d === 'all' ? 'All' : d}
+            </button>
+          ))}
+        </div>
+
+        <select value={language} onChange={(e) => setLanguage(e.target.value)} style={{ width: 'auto' }}>
+          <option value="all">All languages</option>
+          {allLanguages.map((l) => (
+            <option key={l} value={l}>
+              {getLanguageConfig(l as any).name}
+            </option>
+          ))}
+        </select>
+
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value as SortKey)}
+          style={{ width: 'auto', marginLeft: 'auto' }}
+        >
+          <option value="recent">Recently solved</option>
+          <option value="id">Number</option>
+          <option value="due">Next review</option>
+        </select>
       </div>
 
-      {/* Problem Table */}
       {filtered.length === 0 ? (
-        <div className="card" style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)' }}>
+        <div
+          className="faint"
+          style={{ padding: '40px 0', textAlign: 'center', border: '1px dashed var(--line-strong)', borderRadius: 8 }}
+        >
           {problems.length === 0
-            ? 'No problems tracked yet. Solve a problem on LeetCode or use the Import button above.'
-            : 'No problems match your current filters.'}
+            ? 'No problems yet. Solve one on LeetCode, or add a solution manually.'
+            : 'No problems match these filters.'}
         </div>
       ) : (
-        <div
-          className="card"
-          style={{
-            padding: 0,
-            overflow: 'hidden',
-          }}
-        >
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-secondary)' }}>
-                <th style={{ padding: '10px 14px', width: '70px' }}>#ID</th>
-                <th style={{ padding: '10px 14px' }}>Problem Title</th>
-                <th style={{ padding: '10px 14px', width: '110px' }}>Difficulty</th>
-                <th style={{ padding: '10px 14px' }}>Languages</th>
-                <th style={{ padding: '10px 14px', width: '100px' }}>Confidence</th>
-                <th style={{ padding: '10px 14px', width: '120px' }}>Next Revision</th>
-                <th style={{ padding: '10px 14px', textAlign: 'right', width: '130px' }}>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((p) => {
-                const urgency = getReviewUrgency(p.nextReviewDate);
-                let badgeClass = 'badge-medium';
-                if (p.difficulty === 'Easy') badgeClass = 'badge-easy';
-                else if (p.difficulty === 'Hard') badgeClass = 'badge-hard';
-
-                return (
-                  <tr
-                    key={p.id}
+        <table className="data">
+          <thead>
+            <tr>
+              <th style={{ width: 60 }}>#</th>
+              <th>Title</th>
+              <th style={{ width: 90 }}>Difficulty</th>
+              <th>Languages</th>
+              <th style={{ width: 90 }}>Confidence</th>
+              <th style={{ width: 110, textAlign: 'right' }}>Next review</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((p) => {
+              const urgency = getReviewUrgency(p.nextReviewDate);
+              const diffClass =
+                p.difficulty === 'Easy' ? 'badge-easy' : p.difficulty === 'Hard' ? 'badge-hard' : 'badge-medium';
+              return (
+                <tr key={p.id} onClick={() => onOpenProblem(p.id)}>
+                  <td className="faint mono num" style={{ fontSize: 12 }}>{p.id}</td>
+                  <td>
+                    <div style={{ fontWeight: 500 }}>{p.title}</div>
+                    {(p.tags || []).length > 0 && (
+                      <div className="faint" style={{ fontSize: 11.5, marginTop: 1 }}>
+                        {p.tags.slice(0, 3).join(' · ')}
+                      </div>
+                    )}
+                  </td>
+                  <td>
+                    <span className={`badge ${diffClass}`}>{p.difficulty}</span>
+                  </td>
+                  <td className="muted" style={{ fontSize: 12 }}>
+                    {(p.languages || []).map((l) => getLanguageConfig(l as any).name).join(', ')}
+                  </td>
+                  <td>
+                    <ConfidenceDots value={p.confidenceRating} />
+                  </td>
+                  <td
+                    className="num"
                     style={{
-                      borderBottom: '1px solid var(--border-subtle)',
-                      transition: 'background-color 0.1s',
+                      textAlign: 'right',
+                      fontSize: 12,
+                      color: urgency.isOverdue
+                        ? 'var(--danger)'
+                        : urgency.isDueToday
+                        ? 'var(--accent)'
+                        : 'var(--text-3)',
                     }}
                   >
-                    <td style={{ padding: '10px 14px', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
-                      #{p.id}
-                    </td>
-                    <td style={{ padding: '10px 14px' }}>
-                      <span
-                        style={{ fontWeight: 600, color: 'var(--text-primary)', cursor: 'pointer' }}
-                        onClick={() => onOpenProblem(p.id)}
-                      >
-                        {p.title}
-                      </span>
-                    </td>
-                    <td style={{ padding: '10px 14px' }}>
-                      <span className={`badge ${badgeClass}`}>{p.difficulty}</span>
-                    </td>
-                    <td style={{ padding: '10px 14px' }}>
-                      <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
-                        {(p.languages || []).map((l) => (
-                          <span key={l} className="badge badge-lang">{l}</span>
-                        ))}
-                      </div>
-                    </td>
-                    <td style={{ padding: '10px 14px', color: 'var(--text-secondary)' }}>
-                      {p.confidenceRating ? `${p.confidenceRating}/5` : '-'}
-                    </td>
-                    <td style={{ padding: '10px 14px' }}>
-                      <span
-                        style={{
-                          color: urgency.isOverdue
-                            ? 'var(--accent-red)'
-                            : urgency.isDueToday
-                            ? 'var(--accent-yellow)'
-                            : 'var(--text-secondary)',
-                          fontSize: '12px',
-                        }}
-                      >
-                        {p.nextReviewDate || '-'}
-                      </span>
-                    </td>
-                    <td style={{ padding: '10px 14px', textAlign: 'right' }}>
-                      <button
-                        onClick={() => onOpenProblem(p.id)}
-                        style={{ fontSize: '11px', padding: '4px 8px' }}
-                      >
-                        Notes & Code
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                    {p.nextReviewDate || '-'}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       )}
     </div>
+  );
+};
+
+const ConfidenceDots: React.FC<{ value?: number }> = ({ value }) => {
+  const v = Math.max(0, Math.min(5, value || 0));
+  return (
+    <span style={{ display: 'inline-flex', gap: 3 }} title={v ? `Confidence ${v}/5` : 'Not rated'}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <span
+          key={i}
+          style={{
+            width: 6,
+            height: 6,
+            borderRadius: 3,
+            background: i < v ? 'var(--accent)' : 'var(--bg-active)',
+          }}
+        />
+      ))}
+    </span>
   );
 };

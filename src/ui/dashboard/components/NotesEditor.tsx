@@ -96,7 +96,7 @@ export const NotesEditor: React.FC<Props> = ({ problemId, onClose, onUpdated }) 
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(0,0,0,0.7)',
+        backgroundColor: 'rgba(0, 0, 0, 0.55)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -132,9 +132,9 @@ export const NotesEditor: React.FC<Props> = ({ problemId, onClose, onUpdated }) 
 
           <div style={{ display: 'flex', gap: '10px' }}>
             <button className="primary" onClick={handleSaveNotes} disabled={isSaving}>
-              {isSaving ? 'Saving...' : '💾 Save & Commit Notes'}
+              {isSaving ? 'Saving…' : 'Save and commit'}
             </button>
-            <button onClick={onClose}>✕ Close</button>
+            <button className="ghost" onClick={onClose}>Close</button>
           </div>
         </div>
 
@@ -143,7 +143,7 @@ export const NotesEditor: React.FC<Props> = ({ problemId, onClose, onUpdated }) 
             style={{
               padding: '8px 12px',
               borderRadius: 'var(--radius-md)',
-              backgroundColor: 'rgba(88, 166, 255, 0.1)',
+              backgroundColor: 'var(--accent-soft)',
               border: '1px solid var(--accent-blue)',
               color: 'var(--accent-blue)',
               fontSize: '13px',

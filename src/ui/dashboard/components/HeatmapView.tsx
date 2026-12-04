@@ -44,37 +44,45 @@ export const HeatmapView: React.FC<Props> = ({ syncIndex }) => {
   }
 
   const getColor = (count: number) => {
-    if (count === 0) return '#161b22';
-    if (count === 1) return '#0e4429';
-    if (count <= 3) return '#006d32';
-    if (count <= 5) return '#26a641';
-    return '#39d353';
+    if (count === 0) return 'var(--heat-0)';
+    if (count === 1) return 'var(--heat-1)';
+    if (count <= 3) return 'var(--heat-2)';
+    if (count <= 5) return 'var(--heat-3)';
+    return 'var(--heat-4)';
   };
 
+  const activeDays = days.filter((d) => d.count > 0).length;
+  const monthLabels = weeks.map((w, i) => {
+    const first = new Date(w[0].date + 'T12:00:00');
+    const prev = i > 0 ? new Date(weeks[i - 1][0].date + 'T12:00:00') : null;
+    return !prev || prev.getMonth() !== first.getMonth()
+      ? first.toLocaleDateString(undefined, { month: 'short' })
+      : '';
+  });
+
   return (
-    <div className="card">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-        <h3 style={{ fontSize: '15px', fontWeight: 600 }}>Sync Activity Heatmap (Past 52 Weeks)</h3>
-        <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-          {submissions.length} Total Synchronizations Recorded
+    <section>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
+        <span className="section-title">Activity</span>
+        <span className="faint" style={{ fontSize: 12 }}>
+          <span className="num">{activeDays}</span> active days in the last year
         </span>
       </div>
 
-      <div style={{ overflowX: 'auto', paddingBottom: '8px' }}>
-        <div style={{ display: 'flex', gap: '3px' }}>
+      <div style={{ overflowX: 'auto', paddingBottom: 4 }}>
+        <div style={{ display: 'flex', gap: 3, marginBottom: 4, fontSize: 10.5 }} className="faint">
+          {monthLabels.map((m, i) => (
+            <div key={i} style={{ width: 11, overflow: 'visible', whiteSpace: 'nowrap' }}>{m}</div>
+          ))}
+        </div>
+        <div style={{ display: 'flex', gap: 3 }}>
           {weeks.map((week, wIndex) => (
-            <div key={wIndex} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+            <div key={wIndex} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
               {week.map((day) => (
                 <div
                   key={day.date}
-                  title={`${day.date}: ${day.count} synchronization${day.count === 1 ? '' : 's'}`}
-                  style={{
-                    width: '11px',
-                    height: '11px',
-                    borderRadius: '2px',
-                    backgroundColor: getColor(day.count),
-                    border: '1px solid rgba(255, 255, 255, 0.05)',
-                  }}
+                  title={`${day.date}: ${day.count} submission${day.count === 1 ? '' : 's'}`}
+                  style={{ width: 11, height: 11, borderRadius: 2, background: getColor(day.count) }}
                 />
               ))}
             </div>
@@ -82,15 +90,16 @@ export const HeatmapView: React.FC<Props> = ({ syncIndex }) => {
         </div>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '6px', marginTop: '10px', fontSize: '11px', color: 'var(--text-muted)' }}>
-        <span>Less</span>
-        <div style={{ width: '10px', height: '10px', backgroundColor: '#161b22', borderRadius: '2px' }} />
-        <div style={{ width: '10px', height: '10px', backgroundColor: '#0e4429', borderRadius: '2px' }} />
-        <div style={{ width: '10px', height: '10px', backgroundColor: '#006d32', borderRadius: '2px' }} />
-        <div style={{ width: '10px', height: '10px', backgroundColor: '#26a641', borderRadius: '2px' }} />
-        <div style={{ width: '10px', height: '10px', backgroundColor: '#39d353', borderRadius: '2px' }} />
-        <span>More</span>
+      <div
+        className="faint"
+        style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 4, marginTop: 8, fontSize: 11 }}
+      >
+        <span style={{ marginRight: 2 }}>Less</span>
+        {[0, 1, 2, 4, 6].map((n) => (
+          <div key={n} style={{ width: 10, height: 10, borderRadius: 2, background: getColor(n) }} />
+        ))}
+        <span style={{ marginLeft: 2 }}>More</span>
       </div>
-    </div>
+    </section>
   );
 };

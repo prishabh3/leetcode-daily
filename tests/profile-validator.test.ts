@@ -6,7 +6,6 @@ import {
   getLeetCodeStatsCardUrl,
   getLeetCodeHeatmapUrl,
   isProviderUserNotFoundError,
-  shouldEmbedLeetCodeStatsCard,
   verifyLeetCodeUsername,
 } from '../src/core/leetcode/profile-validator';
 
@@ -187,15 +186,6 @@ describe('LeetCode Profile Validator', () => {
       expect(isProviderUserNotFoundError('<text id="username-text">User Not Found</text>')).toBe(true);
       expect(isProviderUserNotFoundError('<text id="username-text">tourist</text>')).toBe(false);
       expect(isProviderUserNotFoundError('')).toBe(true);
-    });
-
-    it('shouldEmbedLeetCodeStatsCard only returns true for VALID state', () => {
-      expect(shouldEmbedLeetCodeStatsCard({ state: 'VALID', valid: true })).toBe(true);
-      expect(shouldEmbedLeetCodeStatsCard({ state: 'INVALID_USERNAME', valid: false })).toBe(false);
-      expect(shouldEmbedLeetCodeStatsCard({ state: 'UNVERIFIED', valid: false })).toBe(false);
-      expect(shouldEmbedLeetCodeStatsCard({ state: 'PROVIDER_UNAVAILABLE', valid: false })).toBe(false);
-      expect(shouldEmbedLeetCodeStatsCard(null)).toBe(false);
-      expect(shouldEmbedLeetCodeStatsCard(undefined)).toBe(false);
     });
   });
 });

@@ -46,16 +46,6 @@ export function isProviderUserNotFoundError(svgContent: string): boolean {
 }
 
 /**
- * Determines if external statistics card should be embedded in the README.
- * Strictly requires the state to be 'VALID' (not User Not Found, not mock numbers, not unverified).
- */
-export function shouldEmbedLeetCodeStatsCard(
-  verification: LeetCodeVerificationResult | undefined | null
-): boolean {
-  return Boolean(verification && verification.state === 'VALID' && verification.valid);
-}
-
-/**
  * Extracts a normalized, validated LeetCode username from user input.
  * Accepts:
  *  - "username"

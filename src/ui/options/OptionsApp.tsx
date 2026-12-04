@@ -156,7 +156,7 @@ export const OptionsApp: React.FC = () => {
     };
     setSettings(updatedSettings);
     await storage.saveSettings(updatedSettings);
-    setSaveStatus('Settings saved successfully.');
+    setSaveStatus('Saved');
     setTimeout(() => setSaveStatus(null), 3000);
   };
 
@@ -242,7 +242,7 @@ export const OptionsApp: React.FC = () => {
     await storage.clear();
     setSettings(DEFAULT_SETTINGS);
     setResetConfirm(false);
-    setSaveStatus('All local settings and cache have been reset.');
+    setSaveStatus('Local data reset');
     setTimeout(() => setSaveStatus(null), 4000);
   };
 
@@ -254,689 +254,454 @@ export const OptionsApp: React.FC = () => {
     settings.github.defaultPathPrefix
   );
 
+  const setGithub = (patch: Partial<AppSettings['github']>) =>
+    setSettings({ ...settings, github: { ...settings.github, ...patch } });
+  const setPrefs = (patch: Partial<AppSettings['preferences']>) =>
+    setSettings({ ...settings, preferences: { ...settings.preferences, ...patch } });
+
+  const sections = [
+    { id: 'leetcode', label: 'LeetCode' },
+    { id: 'github', label: 'GitHub' },
+    { id: 'commits', label: 'Commits' },
+    { id: 'routine', label: 'Daily routine' },
+    { id: 'data', label: 'Data' },
+  ];
+
+  const connected = Boolean(settings.leetcodeVerified && settings.leetcodeProfileUsername);
+  const parsedHandle = extractLeetCodeUsername(settings.leetcodeProfileUsername);
+  const stats = settings.leetcodeAccountStats;
+  const last = settings.lastSyncInfo;
+
   return (
-    <div style={{ maxWidth: '780px', margin: '40px auto', padding: '0 20px' }}>
-      {/* Title */}
-      <div style={{ marginBottom: '28px', borderBottom: '1px solid var(--border-color)', paddingBottom: '16px' }}>
-        <h1 style={{ fontSize: '24px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <img src="icons/icon48.png" alt="LC-Sync" width="30" height="30" style={{ borderRadius: '6px' }} />
-          <span>LC-Sync Settings & GitHub Integration</span>
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', marginTop: '6px' }}>
-          Configure your personal GitHub repository for automated DSA solution synchronization and progress tracking.
-        </p>
-      </div>
-
-      {saveStatus && (
-        <div
-          style={{
-            padding: '10px 14px',
-            marginBottom: '20px',
-            borderRadius: 'var(--radius-md)',
-            backgroundColor: 'rgba(35, 134, 54, 0.15)',
-            border: '1px solid var(--accent-green)',
-            color: '#3fb950',
-          }}
-        >
-          ✓ {saveStatus}
+    <div style={{ display: 'flex', justifyContent: 'center', gap: 48, padding: '40px 32px 0' }}>
+      {/* Section nav */}
+      <aside style={{ width: 160, flexShrink: 0, position: 'sticky', top: 40, alignSelf: 'flex-start' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
+          <img src="icons/icon32.png" alt="" width={20} height={20} style={{ borderRadius: 5 }} />
+          <span style={{ fontWeight: 600 }}>Settings</span>
         </div>
-      )}
-
-      <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-        {/* 1. LeetCode Account Verification Card (Start) */}
-        <div className="card" style={{ borderLeft: '4px solid #ffa116' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <h2 style={{ fontSize: '16px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span>1. LeetCode Account Verification</span>
-            </h2>
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <select
-                value={settings.leetcodeSite || 'us'}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    leetcodeSite: e.target.value as 'us' | 'cn',
-                  })
-                }
-                style={{ fontSize: '12px', padding: '4px 8px' }}
-              >
-                <option value="us">LeetCode Global (leetcode.com)</option>
-                <option value="cn">LeetCode CN (leetcode.cn)</option>
-              </select>
-            </div>
-          </div>
-
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '14px' }}>
-            Verify your LeetCode account at the start to link live statistics, submission heatmaps, and automatic problem synchronization.
-          </p>
-
-          {/* Active Connection Status Badge */}
-          {settings.leetcodeVerified && settings.leetcodeProfileUsername ? (
-            <div
-              style={{
-                padding: '12px 14px',
-                borderRadius: 'var(--radius-md)',
-                backgroundColor: 'rgba(35, 134, 54, 0.1)',
-                border: '1px solid var(--accent-green)',
-                marginBottom: '14px',
-              }}
+        <nav style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+          {sections.map((sec) => (
+            <a
+              key={sec.id}
+              href={`#${sec.id}`}
+              className="muted"
+              style={{ textDecoration: 'none', padding: '5px 8px', borderRadius: 6, fontSize: 13 }}
+              onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--bg-hover)')}
+              onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ color: 'var(--accent-green)', fontWeight: 600, fontSize: '13px' }}>
-                    ✓ Connected & Verified
-                  </span>
-                  <strong style={{ color: 'var(--accent-blue)', fontSize: '13px' }}>
-                    @{settings.leetcodeProfileUsername}
-                  </strong>
-                  <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-                    ({settings.leetcodeSite === 'cn' ? 'leetcode.cn' : 'leetcode.com'})
-                  </span>
-                </div>
-                <div style={{ display: 'flex', gap: '6px' }}>
-                  <button
-                    type="button"
-                    onClick={() => checkLeetCodeSession(false)}
-                    disabled={isDetectingSession}
-                    style={{ fontSize: '11px', padding: '3px 8px' }}
-                  >
-                    {isDetectingSession ? 'Refreshing...' : '🔄 Refresh Stats'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleDisconnectLeetCode}
-                    style={{ fontSize: '11px', padding: '3px 8px', backgroundColor: 'transparent', borderColor: 'var(--border-color)' }}
-                  >
-                    🔌 Disconnect
-                  </button>
-                </div>
-              </div>
+              {sec.label}
+            </a>
+          ))}
+        </nav>
+      </aside>
 
-              {settings.leetcodeAccountStats ? (
-                <div style={{ fontSize: '12px', color: 'var(--text-primary)', marginTop: '4px' }}>
-                  <strong>{settings.leetcodeAccountStats.totalSolved}</strong> total solved:
-                  <span style={{ color: '#238636', marginLeft: '6px' }}>🟢 {settings.leetcodeAccountStats.easySolved} Easy</span>
-                  <span style={{ color: '#d29922', marginLeft: '6px' }}>🟡 {settings.leetcodeAccountStats.mediumSolved} Medium</span>
-                  <span style={{ color: '#da3633', marginLeft: '6px' }}>🔴 {settings.leetcodeAccountStats.hardSolved} Hard</span>
-                  {settings.leetcodeAccountStats.ranking && (
-                    <span style={{ color: 'var(--text-secondary)', marginLeft: '8px' }}>
-                      • Ranking: #{settings.leetcodeAccountStats.ranking}
-                    </span>
+      <form onSubmit={handleSave} style={{ width: 640, maxWidth: '100%', paddingBottom: 100 }}>
+        {/* LeetCode */}
+        <Section id="leetcode" title="LeetCode" description="Your account is used for stats in the README and to look up topic tags.">
+          <Field label="Site">
+            <select
+              value={settings.leetcodeSite || 'us'}
+              onChange={(e) => setSettings({ ...settings, leetcodeSite: e.target.value as 'us' | 'cn' })}
+              style={{ width: 'auto' }}
+            >
+              <option value="us">leetcode.com</option>
+              <option value="cn">leetcode.cn</option>
+            </select>
+          </Field>
+
+          <Field label="Account">
+            {connected ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <span style={{ width: 7, height: 7, borderRadius: 4, background: 'var(--success)' }} />
+                    <strong>@{settings.leetcodeProfileUsername}</strong>
+                  </div>
+                  {stats && (
+                    <div className="faint num" style={{ fontSize: 12, marginTop: 2, paddingLeft: 15 }}>
+                      {stats.totalSolved} solved · {stats.easySolved} easy · {stats.mediumSolved} medium · {stats.hardSolved} hard
+                      {stats.ranking ? ` · rank ${Number(stats.ranking).toLocaleString()}` : ''}
+                    </div>
                   )}
                 </div>
-              ) : (
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-                  Session verified. Solved count will be refreshed on next sync.
-                </div>
-              )}
-            </div>
-          ) : (
-            <div
-              style={{
-                padding: '12px 14px',
-                borderRadius: 'var(--radius-md)',
-                backgroundColor: 'var(--bg-secondary)',
-                border: '1px solid var(--border-color)',
-                marginBottom: '14px',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
-                  <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '2px' }}>
-                    Not Connected to LeetCode
-                  </div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-                    Sign in to your account to link live statistics without entering passwords.
-                  </div>
-                </div>
-                <div style={{ display: 'flex', gap: '8px' }}>
-                  <button
-                    type="button"
-                    onClick={handleConnectLeetCode}
-                    style={{ backgroundColor: 'var(--accent-blue)', color: '#fff', border: 'none', fontWeight: 600 }}
-                  >
-                    {waitingForLogin ? '⏳ Waiting for login…' : '🔗 Connect LeetCode'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => checkLeetCodeSession(false)}
-                    disabled={isDetectingSession}
-                  >
-                    {isDetectingSession ? 'Detecting...' : '⚡ Check Session'}
-                  </button>
-                </div>
+                <button type="button" className="sm" onClick={() => checkLeetCodeSession(false)} disabled={isDetectingSession}>
+                  {isDetectingSession ? 'Refreshing…' : 'Refresh'}
+                </button>
+                <button type="button" className="sm ghost" onClick={handleDisconnectLeetCode}>
+                  Disconnect
+                </button>
               </div>
-            </div>
-          )}
+            ) : (
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                <button type="button" className="primary sm" onClick={handleConnectLeetCode}>
+                  {waitingForLogin ? 'Waiting for sign-in…' : 'Sign in with LeetCode'}
+                </button>
+                <button type="button" className="sm" onClick={() => checkLeetCodeSession(false)} disabled={isDetectingSession}>
+                  {isDetectingSession ? 'Checking…' : "I'm already signed in"}
+                </button>
+              </div>
+            )}
+          </Field>
 
-          {/* Account Mismatch Warning */}
           {settings.leetcodeConnection?.username &&
             settings.leetcodeProfileUsername &&
             settings.leetcodeConnection.username.toLowerCase() !== settings.leetcodeProfileUsername.toLowerCase() && (
-              <div
-                style={{
-                  padding: '8px 12px',
-                  borderRadius: 'var(--radius-md)',
-                  backgroundColor: 'rgba(210, 153, 34, 0.1)',
-                  border: '1px solid var(--accent-yellow)',
-                  fontSize: '12px',
-                  color: 'var(--accent-yellow)',
-                  marginBottom: '10px',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                }}
-              >
-                <span>
-                  ⚠️ <strong>Account Mismatch:</strong> Manual profile "@
-                  {settings.leetcodeProfileUsername}" differs from active browser session "@
-                  {settings.leetcodeConnection.username}".
+              <div className="notice" style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'var(--warning)', marginBottom: 12 }}>
+                <span style={{ flex: 1 }}>
+                  Profile @{settings.leetcodeProfileUsername} doesn't match the signed-in account @
+                  {settings.leetcodeConnection.username}.
                 </span>
                 <button
                   type="button"
-                  onClick={() => {
+                  className="sm"
+                  onClick={() =>
                     setSettings((prev) => ({
                       ...prev,
                       leetcodeProfileUsername: settings.leetcodeConnection!.username,
                       leetcodeVerified: true,
                       leetcodeAccountStats: settings.leetcodeConnection!.stats,
-                    }));
-                  }}
-                  style={{ fontSize: '11px', padding: '2px 8px' }}
+                    }))
+                  }
                 >
-                  Use Signed-in Account
+                  Use signed-in account
                 </button>
               </div>
             )}
 
-          {/* Fallback Manual Profile URL Input */}
-          <div style={{ marginTop: '10px' }}>
-            <label style={{ fontSize: '12px', fontWeight: 500, display: 'block', marginBottom: '4px' }}>
-              LeetCode Profile URL or Username
-            </label>
-            <div style={{ display: 'flex', gap: '8px', marginBottom: '6px' }}>
+          <Field label="Username" hint="Or paste your profile URL.">
+            <div style={{ display: 'flex', gap: 8 }}>
               <input
                 type="text"
-                placeholder="e.g. tourist or https://leetcode.com/u/tourist/"
+                placeholder="username"
                 value={settings.leetcodeProfileUsername || ''}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    leetcodeProfileUsername: e.target.value,
-                  })
-                }
-                style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: '12px' }}
+                onChange={(e) => setSettings({ ...settings, leetcodeProfileUsername: e.target.value })}
+                className="mono"
               />
               <button
                 type="button"
                 onClick={handleVerifyLeetCodeProfile}
                 disabled={lcVerification.checking || !settings.leetcodeProfileUsername?.trim()}
-                style={{ flexShrink: 0, fontSize: '12px' }}
               >
-                {lcVerification.checking ? 'Verifying...' : '🔍 Verify Account'}
+                {lcVerification.checking ? 'Checking…' : 'Verify'}
               </button>
             </div>
-
-            {settings.leetcodeProfileUsername &&
-              extractLeetCodeUsername(settings.leetcodeProfileUsername) &&
-              extractLeetCodeUsername(settings.leetcodeProfileUsername) !== settings.leetcodeProfileUsername.trim() && (
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '4px' }}>
-                  Parsed handle: <strong style={{ color: 'var(--accent-blue)' }}>{extractLeetCodeUsername(settings.leetcodeProfileUsername)}</strong>
-                </div>
-              )}
-          </div>
-
-          {lcVerification.result && (
-            <div
-              style={{
-                fontSize: '12px',
-                fontWeight: 500,
-                color: lcVerification.isError ? 'var(--accent-red)' : 'var(--accent-green)',
-                marginTop: '6px',
-              }}
-            >
-              {lcVerification.result}
-            </div>
-          )}
-
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '10px', lineHeight: '1.4' }}>
-            🔒 <strong>Security & Permissions:</strong> LC-Sync never asks for your password or stores session cookies. It relies on standard browser credentials to query your public problem-solving progress directly from LeetCode.
-          </div>
-        </div>
-
-        {/* GitHub Authentication Card */}
-        <div className="card">
-          <h2 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '8px' }}>
-            2. GitHub Authentication
-          </h2>
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-            LC-Sync connects directly to GitHub from your browser. We recommend using a{' '}
-            <strong style={{ color: 'var(--text-primary)' }}>Fine-Grained Personal Access Token (PAT)</strong> scoped
-            exclusively to your solutions repository with <code style={{ color: 'var(--accent-blue)' }}>Contents: Read and write</code> permissions.
-            Your token is stored safely only in your browser’s local storage and is never transmitted to any third party.
+            {parsedHandle && parsedHandle !== settings.leetcodeProfileUsername?.trim() && (
+              <div className="faint" style={{ fontSize: 12, marginTop: 4 }}>
+                Will use <span className="mono">{parsedHandle}</span>
+              </div>
+            )}
+            {lcVerification.result && (
+              <div
+                style={{
+                  fontSize: 12,
+                  marginTop: 6,
+                  color: lcVerification.isError ? 'var(--danger)' : 'var(--success)',
+                }}
+              >
+                {lcVerification.result.replace(/^[✓✗]\s*/, '')}
+              </div>
+            )}
+          </Field>
+          <p className="faint" style={{ fontSize: 12 }}>
+            LC-Sync never asks for your password. It reads your public profile using the browser session you already have.
           </p>
+        </Section>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <label style={{ fontSize: '13px', fontWeight: 500 }}>GitHub Personal Access Token (PAT)</label>
-            <div style={{ display: 'flex', gap: '8px' }}>
+        {/* GitHub */}
+        <Section
+          id="github"
+          title="GitHub"
+          description={
+            <>
+              Use a fine-grained token limited to your solutions repo with <span className="mono">Contents: read and write</span>.
+              It's stored only in this browser.
+            </>
+          }
+        >
+          <Field label="Access token">
+            <div style={{ display: 'flex', gap: 8 }}>
               <input
                 type={showToken ? 'text' : 'password'}
-                placeholder="github_pat_... or ghp_..."
+                placeholder="github_pat_…"
                 value={settings.github.token}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    github: { ...settings.github, token: e.target.value },
-                  })
-                }
-                style={{ fontFamily: 'var(--font-mono)' }}
+                onChange={(e) => setGithub({ token: e.target.value })}
+                className="mono"
               />
-              <button
-                type="button"
-                onClick={() => setShowToken(!showToken)}
-                style={{ width: '80px', flexShrink: 0 }}
-              >
+              <button type="button" onClick={() => setShowToken(!showToken)} style={{ width: 64 }}>
                 {showToken ? 'Hide' : 'Show'}
               </button>
             </div>
-          </div>
-        </div>
+          </Field>
 
-        {/* Repository Configuration Card */}
-        <div className="card">
-          <h2 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '8px' }}>
-            3. Destination Repository
-          </h2>
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-            Specify the repository where your LeetCode solutions, notes, and dashboards will be stored.
-          </p>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
-            <div>
-              <label style={{ fontSize: '13px', fontWeight: 500, display: 'block', marginBottom: '6px' }}>
-                GitHub Username / Owner
-              </label>
+          <Field label="Repository">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <input
                 type="text"
-                placeholder="e.g. octocat"
+                placeholder="owner"
                 value={settings.github.owner}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    github: { ...settings.github, owner: e.target.value },
-                  })
-                }
+                onChange={(e) => setGithub({ owner: e.target.value })}
+                className="mono"
               />
-            </div>
-
-            <div>
-              <label style={{ fontSize: '13px', fontWeight: 500, display: 'block', marginBottom: '6px' }}>
-                Repository Name
-              </label>
+              <span className="faint">/</span>
               <input
                 type="text"
-                placeholder="e.g. leetcode-daily"
+                placeholder="leetcode-daily"
                 value={settings.github.repo}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    github: { ...settings.github, repo: e.target.value },
-                  })
-                }
+                onChange={(e) => setGithub({ repo: e.target.value })}
+                className="mono"
               />
             </div>
-          </div>
+          </Field>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
-            <div>
-              <label style={{ fontSize: '13px', fontWeight: 500, display: 'block', marginBottom: '6px' }}>
-                Branch Name
-              </label>
-              <input
-                type="text"
-                placeholder="main"
-                value={settings.github.branch}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    github: { ...settings.github, branch: e.target.value },
-                  })
-                }
-              />
-            </div>
+          <Field label="Branch">
+            <input
+              type="text"
+              placeholder="main"
+              value={settings.github.branch}
+              onChange={(e) => setGithub({ branch: e.target.value })}
+              className="mono"
+              style={{ width: 200 }}
+            />
+          </Field>
 
-            <div>
-              <label style={{ fontSize: '13px', fontWeight: 500, display: 'block', marginBottom: '6px' }}>
-                Directory Prefix
-              </label>
-              <input
-                type="text"
-                placeholder="problems"
-                value={settings.github.defaultPathPrefix}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    github: { ...settings.github, defaultPathPrefix: e.target.value },
-                  })
-                }
-              />
-            </div>
-          </div>
+          <Field label="Folder" hint={<>Files go to <span className="mono">{samplePath}</span></>}>
+            <input
+              type="text"
+              placeholder="solutions"
+              value={settings.github.defaultPathPrefix}
+              onChange={(e) => setGithub({ defaultPathPrefix: e.target.value })}
+              className="mono"
+              style={{ width: 200 }}
+            />
+          </Field>
 
-          {/* Path Preview */}
-          <div
-            style={{
-              backgroundColor: 'var(--bg-primary)',
-              padding: '10px 14px',
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--border-color)',
-              fontSize: '12px',
-              color: 'var(--text-secondary)',
-            }}
-          >
-            Target solution file path preview:{' '}
-            <code style={{ color: 'var(--accent-blue)', fontFamily: 'var(--font-mono)' }}>
-              {samplePath}
-            </code>
-          </div>
-
-          {/* Last Synchronization Status */}
-          {settings.lastSyncInfo && (
-            <div
-              style={{
-                marginTop: '16px',
-                padding: '10px 14px',
-                borderRadius: 'var(--radius-md)',
-                backgroundColor:
-                  settings.lastSyncInfo.status === 'synced'
-                    ? 'rgba(35, 134, 54, 0.1)'
-                    : settings.lastSyncInfo.status === 'duplicate'
-                    ? 'rgba(88, 166, 255, 0.1)'
-                    : 'rgba(218, 54, 51, 0.1)',
-                border: '1px solid',
-                borderColor:
-                  settings.lastSyncInfo.status === 'synced'
-                    ? 'var(--accent-green)'
-                    : settings.lastSyncInfo.status === 'duplicate'
-                    ? 'var(--accent-blue)'
-                    : 'var(--accent-red)',
-                fontSize: '12px',
-              }}
-            >
-              <strong>Last Synchronization:</strong>{' '}
-              {settings.lastSyncInfo.status === 'synced' && (
-                <span style={{ color: 'var(--accent-green)' }}>
-                  ✓ Successfully synced {settings.lastSyncInfo.problemTitle || 'solution'} (commit:{' '}
-                  <code>{settings.lastSyncInfo.commitSha?.slice(0, 7) || 'latest'}</code>) at{' '}
-                  {new Date(settings.lastSyncInfo.timestamp).toLocaleString()}
-                </span>
-              )}
-              {settings.lastSyncInfo.status === 'duplicate' && (
-                <span style={{ color: 'var(--accent-blue)' }}>
-                  ℹ️ Duplicate detected: {settings.lastSyncInfo.problemTitle || 'solution'} was already
-                  up to date at {new Date(settings.lastSyncInfo.timestamp).toLocaleString()}
-                </span>
-              )}
-              {settings.lastSyncInfo.status === 'failed' && (
-                <span style={{ color: 'var(--accent-red)' }}>
-                  ✗ Failed: {settings.lastSyncInfo.error || 'Unknown error'} at{' '}
-                  {new Date(settings.lastSyncInfo.timestamp).toLocaleString()}
-                </span>
-              )}
-            </div>
-          )}
-
-          {/* Test Connection Button & Result */}
-          <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <button
-              type="button"
-              onClick={handleTestConnection}
-              disabled={isTesting || !settings.github.token || !settings.github.owner || !settings.github.repo}
-            >
-              {isTesting ? 'Testing Connectivity...' : '🔌 Test Connection & Access'}
-            </button>
-
-            {testResult && (
-              <span
-                style={{
-                  fontSize: '13px',
-                  color: testResult.success ? 'var(--accent-green)' : 'var(--accent-red)',
-                  fontWeight: 500,
-                }}
+          <Field label="">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={handleTestConnection}
+                disabled={isTesting || !settings.github.token || !settings.github.owner || !settings.github.repo}
               >
-                {testResult.success ? '✓' : '✗'} {testResult.message}
-              </span>
-            )}
-          </div>
-        </div>
+                {isTesting ? 'Testing…' : 'Test connection'}
+              </button>
+              {testResult && (
+                <span style={{ fontSize: 12.5, color: testResult.success ? 'var(--success)' : 'var(--danger)' }}>
+                  {testResult.message}
+                </span>
+              )}
+            </div>
+          </Field>
 
-        {/* Git Author & Sync Preferences */}
-        <div className="card">
-          <h2 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '16px' }}>
-            4. Git Commit Details & Automation Preferences
-          </h2>
+          {last && (
+            <Field label="Last sync">
+              <div style={{ fontSize: 12.5 }}>
+                <span
+                  style={{
+                    color:
+                      last.status === 'failed' ? 'var(--danger)' : last.status === 'synced' ? 'var(--success)' : 'var(--text-2)',
+                  }}
+                >
+                  {last.status === 'synced' ? 'Synced' : last.status === 'duplicate' ? 'Already up to date' : 'Failed'}
+                </span>
+                {' · '}
+                {last.problemTitle || 'solution'}
+                {last.commitSha && (
+                  <span className="faint mono"> · {last.commitSha.slice(0, 7)}</span>
+                )}
+                <div className="faint" style={{ fontSize: 12 }}>
+                  {new Date(last.timestamp).toLocaleString()}
+                  {last.status === 'failed' && last.error ? ` · ${last.error}` : ''}
+                </div>
+              </div>
+            </Field>
+          )}
+        </Section>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
-            <div>
-              <label style={{ fontSize: '13px', fontWeight: 500, display: 'block', marginBottom: '6px' }}>
-                Git Author Name (Optional)
-              </label>
+        {/* Commits */}
+        <Section id="commits" title="Commits" description="How synced solutions show up in your repository.">
+          <Field label="Author" hint="Optional. Defaults to the token's account.">
+            <div style={{ display: 'flex', gap: 8 }}>
               <input
                 type="text"
-                placeholder="e.g. John Doe"
+                placeholder="Name"
                 value={settings.github.authorName || ''}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    github: { ...settings.github, authorName: e.target.value },
-                  })
-                }
+                onChange={(e) => setGithub({ authorName: e.target.value })}
               />
-            </div>
-
-            <div>
-              <label style={{ fontSize: '13px', fontWeight: 500, display: 'block', marginBottom: '6px' }}>
-                Git Author Email (Optional)
-              </label>
               <input
                 type="text"
-                placeholder="e.g. john@example.com"
+                placeholder="Email"
                 value={settings.github.authorEmail || ''}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    github: { ...settings.github, authorEmail: e.target.value },
-                  })
-                }
+                onChange={(e) => setGithub({ authorEmail: e.target.value })}
               />
             </div>
-          </div>
+          </Field>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-              <input
-                type="checkbox"
-                checked={settings.preferences.generateReadme}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    preferences: { ...settings.preferences, generateReadme: e.target.checked },
-                  })
-                }
-                style={{ width: 'auto' }}
-              />
-              Automatically generate and update destination README.md with problem table
-            </label>
+          <Toggle
+            label="Sync automatically on Accepted"
+            hint="Commit in the background as soon as LeetCode accepts a submission."
+            checked={settings.preferences.autoSyncOnAccepted}
+            onChange={(v) => setPrefs({ autoSyncOnAccepted: v })}
+          />
+          <Toggle
+            label="Review before syncing"
+            hint="Open a review screen first so you can add notes and complexity."
+            checked={settings.preferences.reviewBeforeSync}
+            onChange={(v) => setPrefs({ reviewBeforeSync: v })}
+          />
+          <Toggle
+            label="Update README"
+            checked={settings.preferences.generateReadme}
+            onChange={(v) => setPrefs({ generateReadme: v })}
+          />
+          <Toggle
+            label="Update progress graphic"
+            hint="assets/progress.svg"
+            checked={settings.preferences.generateProgressSvg}
+            onChange={(v) => setPrefs({ generateProgressSvg: v })}
+          />
+        </Section>
 
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-              <input
-                type="checkbox"
-                checked={settings.preferences.generateProgressSvg}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    preferences: { ...settings.preferences, generateProgressSvg: e.target.checked },
-                  })
-                }
-                style={{ width: 'auto' }}
-              />
-              Automatically render deterministic progress.svg graphic in repository
-            </label>
-
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-              <input
-                type="checkbox"
-                checked={settings.preferences.autoSyncOnAccepted}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    preferences: { ...settings.preferences, autoSyncOnAccepted: e.target.checked },
-                  })
-                }
-                style={{ width: 'auto' }}
-              />
-              <span>
-                <strong>Automatic sync on Accepted</strong> (Upload directly to GitHub in the background without prompts)
-              </span>
-            </label>
-
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-              <input
-                type="checkbox"
-                checked={settings.preferences.reviewBeforeSync}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    preferences: { ...settings.preferences, reviewBeforeSync: e.target.checked },
-                  })
-                }
-                style={{ width: 'auto' }}
-              />
-              Review before syncing (Require manual review and confirmation before each commit)
-            </label>
-          </div>
-        </div>
-
-        {/* Daily Routine: goal, streak, reminder */}
-        <div className="card">
-          <h3 style={{ fontSize: '15px', fontWeight: 600, marginBottom: '6px' }}>🔥 Daily Routine</h3>
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '14px' }}>
-            Set a daily goal to build a streak, and get a reminder when the goal isn't met yet or revisions are due.
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13px' }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              Daily goal:
+        {/* Daily routine */}
+        <Section id="routine" title="Daily routine" description="A daily goal builds your streak. The reminder only fires when there's something to do.">
+          <Field label="Daily goal">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <input
                 type="number"
                 min={1}
                 max={20}
                 value={settings.preferences.dailyGoal ?? 1}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    preferences: {
-                      ...settings.preferences,
-                      dailyGoal: Math.max(1, Math.min(20, Number(e.target.value) || 1)),
-                    },
-                  })
-                }
-                style={{ width: '70px' }}
+                onChange={(e) => setPrefs({ dailyGoal: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })}
+                className="num"
+                style={{ width: 72 }}
               />
-              problem(s) per day
-            </label>
+              <span className="muted">problems per day</span>
+            </div>
+          </Field>
 
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-              <input
-                type="checkbox"
-                checked={settings.preferences.reminderEnabled ?? true}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    preferences: { ...settings.preferences, reminderEnabled: e.target.checked },
-                  })
-                }
-                style={{ width: 'auto' }}
-              />
-              Daily reminder notification at
-              <select
-                value={settings.preferences.reminderHour ?? 20}
-                disabled={!(settings.preferences.reminderEnabled ?? true)}
-                onChange={(e) =>
-                  setSettings({
-                    ...settings,
-                    preferences: { ...settings.preferences, reminderHour: Number(e.target.value) },
-                  })
-                }
-                style={{ width: 'auto' }}
-              >
-                {Array.from({ length: 24 }, (_, h) => (
-                  <option key={h} value={h}>
-                    {String(h).padStart(2, '0')}:00
-                  </option>
-                ))}
-              </select>
-            </label>
-            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-              The reminder is skipped on days when your goal is met and no revisions are due.
-            </span>
-          </div>
-        </div>
+          <Toggle
+            label="Daily reminder"
+            hint="Skipped when today's goal is met and nothing is due."
+            checked={settings.preferences.reminderEnabled ?? true}
+            onChange={(v) => setPrefs({ reminderEnabled: v })}
+          />
+          <Field label="Remind me at">
+            <select
+              value={settings.preferences.reminderHour ?? 20}
+              disabled={!(settings.preferences.reminderEnabled ?? true)}
+              onChange={(e) => setPrefs({ reminderHour: Number(e.target.value) })}
+              style={{ width: 'auto' }}
+              className="num"
+            >
+              {Array.from({ length: 24 }, (_, h) => (
+                <option key={h} value={h}>
+                  {String(h).padStart(2, '0')}:00
+                </option>
+              ))}
+            </select>
+          </Field>
+        </Section>
 
-        {/* Save Bar */}
-        <div style={{ display: 'flex', justifyContent: 'flex-start', gap: '12px' }}>
-          <button type="submit" className="primary" style={{ padding: '8px 24px', fontSize: '14px' }}>
-            Save Settings
-          </button>
-        </div>
+        {/* Data */}
+        <Section id="data" title="Data">
+          <Field label="Import history" hint="Backfill past accepted submissions from your LeetCode account.">
+            <button
+              type="button"
+              onClick={() => {
+                const url =
+                  typeof chrome !== 'undefined' && chrome.runtime?.getURL
+                    ? chrome.runtime.getURL('dashboard.html#/historical-import')
+                    : 'dashboard.html#/historical-import';
+                window.open(url, '_blank');
+              }}
+            >
+              Open importer
+            </button>
+          </Field>
+          <Field label="Reset" hint="Clears settings, token, queue and cache in this browser. Your GitHub repo is not touched.">
+            <button type="button" className="danger" onClick={handleReset}>
+              {resetConfirm ? 'Click again to confirm' : 'Reset local data'}
+            </button>
+          </Field>
+        </Section>
 
-        {/* Historical Submissions Import */}
-        <div className="card" style={{ marginTop: '20px', borderColor: 'var(--accent-blue)', backgroundColor: 'rgba(88, 166, 255, 0.05)' }}>
-          <h3 style={{ fontSize: '15px', fontWeight: 600, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            📥 Import Historical LeetCode Submissions
-          </h3>
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '14px' }}>
-            Backfill your previous solutions and attempts from your LeetCode account into your GitHub repository with atomic batch commits.
-          </p>
-          <button
-            type="button"
-            className="primary"
-            onClick={() => {
-              const url = typeof chrome !== 'undefined' && chrome.runtime?.getURL
-                ? chrome.runtime.getURL('dashboard.html#/historical-import')
-                : 'dashboard.html#/historical-import';
-              window.open(url, '_blank');
-            }}
-            style={{ padding: '7px 18px', fontSize: '13px' }}
-          >
-            Launch Historical Import Wizard →
-          </button>
-        </div>
-
-        {/* Danger Zone */}
+        {/* Sticky save bar */}
         <div
-          className="card"
           style={{
-            borderColor: 'rgba(218, 54, 51, 0.4)',
-            backgroundColor: 'rgba(218, 54, 51, 0.05)',
-            marginTop: '20px',
+            position: 'fixed',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'var(--bg)',
+            borderTop: '1px solid var(--line)',
+            padding: '12px 32px',
+            display: 'flex',
+            justifyContent: 'center',
           }}
         >
-          <h3 style={{ fontSize: '15px', color: '#f85149', fontWeight: 600, marginBottom: '6px' }}>
-            Danger Zone
-          </h3>
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '14px' }}>
-            Reset local settings, stored token, queue, and cached index. This does not delete any files from your GitHub repository.
-          </p>
-
-          <button
-            type="button"
-            className="danger"
-            onClick={handleReset}
-          >
-            {resetConfirm ? '⚠️ Are you sure? Click to permanently reset' : 'Reset All Local Data'}
-          </button>
+          <div style={{ width: 640 + 160 + 48, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 12 }}>
+            {saveStatus && <span style={{ color: 'var(--success)', fontSize: 12.5 }}>{saveStatus}</span>}
+            <button type="submit" className="primary" style={{ padding: '6px 18px' }}>
+              Save changes
+            </button>
+          </div>
         </div>
       </form>
     </div>
   );
 };
+
+const Section: React.FC<{ id: string; title: string; description?: React.ReactNode; children: React.ReactNode }> = ({
+  id,
+  title,
+  description,
+  children,
+}) => (
+  <section id={id} style={{ paddingBottom: 28, marginBottom: 28, borderBottom: '1px solid var(--line)', scrollMarginTop: 40 }}>
+    <h2 style={{ fontSize: 15, fontWeight: 600 }}>{title}</h2>
+    {description && (
+      <p className="muted" style={{ fontSize: 12.5, marginTop: 4, maxWidth: 520 }}>
+        {description}
+      </p>
+    )}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 18 }}>{children}</div>
+  </section>
+);
+
+const Field: React.FC<{ label: string; hint?: React.ReactNode; children: React.ReactNode }> = ({ label, hint, children }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: 16, alignItems: 'start' }}>
+    <div style={{ paddingTop: 6 }}>
+      <div style={{ fontSize: 12.5, fontWeight: 500 }}>{label}</div>
+    </div>
+    <div>
+      {children}
+      {hint && (
+        <div className="faint" style={{ fontSize: 12, marginTop: 4 }}>
+          {hint}
+        </div>
+      )}
+    </div>
+  </div>
+);
+
+const Toggle: React.FC<{ label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }> = ({
+  label,
+  hint,
+  checked,
+  onChange,
+}) => (
+  <label style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: 16, cursor: 'pointer' }}>
+    <span />
+    <span style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} style={{ marginTop: 3 }} />
+      <span>
+        <span style={{ fontSize: 13 }}>{label}</span>
+        {hint && (
+          <span className="faint" style={{ display: 'block', fontSize: 12 }}>
+            {hint}
+          </span>
+        )}
+      </span>
+    </span>
+  </label>
+);

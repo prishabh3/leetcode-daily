@@ -11,6 +11,16 @@ import { ManualImportModal } from './components/ManualImportModal';
 import { SyncQueueStatus } from './components/SyncQueueStatus';
 import { AnalyticsView } from './components/AnalyticsView';
 import { HistoricalImportWizard } from './components/HistoricalImportWizard';
+import { getReviewUrgency } from '../../core/revision/scheduler';
+import {
+  IconCalendar,
+  IconList,
+  IconChart,
+  IconUpload,
+  IconDownload,
+  IconSettings,
+  IconGitHub,
+} from '../common/icons';
 
 type Tab = 'revision' | 'catalog' | 'queue' | 'analytics';
 
@@ -66,6 +76,10 @@ export const DashboardApp: React.FC = () => {
         setActiveTab('catalog');
       } else if (hash.includes('revision')) {
         setActiveTab('revision');
+      } else if (hash.includes('queue')) {
+        setActiveTab('queue');
+      } else if (hash.includes('analytics') || hash.includes('progress')) {
+        setActiveTab('analytics');
       }
     });
   }, []);
@@ -91,168 +105,161 @@ export const DashboardApp: React.FC = () => {
   };
 
   if (loading) {
-    return <div style={{ padding: '40px', textAlign: 'center' }}>Loading LC-Sync Dashboard...</div>;
+    return <div style={{ padding: 40 }} className="faint">Loading…</div>;
   }
 
   const problemArray = Object.values(syncIndex.problems || {});
+  const failedCount = syncQueue.filter((q) => q.status === 'Failed' || q.status === 'Needs Attention').length;
+  const dueCount = problemArray.filter((p) => {
+    const u = getReviewUrgency(p.nextReviewDate);
+    return u.isOverdue || u.isDueToday;
+  }).length;
+
+  const nav: Array<{ id: Tab; label: string; icon: React.ReactNode; count?: number; alert?: boolean }> = [
+    { id: 'revision', label: 'Today', icon: <IconCalendar />, count: dueCount || undefined },
+    { id: 'catalog', label: 'Problems', icon: <IconList />, count: problemArray.length },
+    { id: 'analytics', label: 'Progress', icon: <IconChart /> },
+    { id: 'queue', label: 'Sync', icon: <IconUpload />, count: failedCount || undefined, alert: failedCount > 0 },
+  ];
+
+  const isConfigured = Boolean(settings.github.owner && settings.github.repo);
 
   return (
-    <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '24px 20px', minHeight: '100vh', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      {/* Top Header */}
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-color)', paddingBottom: '16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <h1 style={{ fontSize: '22px', fontWeight: 700, letterSpacing: '-0.5px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="icons/icon48.png" alt="LC-Sync" width="28" height="28" style={{ borderRadius: '6px' }} />
-            <span>LC-Sync</span>
-          </h1>
-          <span style={{ color: 'var(--text-muted)' }}>|</span>
-          <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-            Personal DSA Learning & Spaced Repetition Platform
-          </span>
+    <div style={{ display: 'flex', minHeight: '100vh' }}>
+      {/* Sidebar */}
+      <aside
+        style={{
+          width: 216,
+          flexShrink: 0,
+          borderRight: '1px solid var(--line)',
+          padding: '16px 10px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 18,
+          position: 'sticky',
+          top: 0,
+          height: '100vh',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 8px' }}>
+          <img src="icons/icon32.png" alt="" width={20} height={20} style={{ borderRadius: 5 }} />
+          <span style={{ fontWeight: 600, letterSpacing: '-0.01em' }}>LC-Sync</span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          {settings.github.owner && settings.github.repo ? (
+        <nav style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+          {nav.map((item) => {
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setActiveTab(item.id)}
+                className="ghost"
+                style={{
+                  justifyContent: 'flex-start',
+                  gap: 10,
+                  padding: '6px 8px',
+                  fontSize: 13,
+                  background: active ? 'var(--bg-active)' : undefined,
+                  color: active ? 'var(--text)' : undefined,
+                }}
+              >
+                <span style={{ color: active ? 'var(--accent)' : 'var(--text-3)', display: 'flex' }}>{item.icon}</span>
+                <span style={{ flex: 1, textAlign: 'left' }}>{item.label}</span>
+                {item.count !== undefined && (
+                  <span
+                    className="num"
+                    style={{ fontSize: 11.5, color: item.alert ? 'var(--danger)' : 'var(--text-3)' }}
+                  >
+                    {item.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <button
+            className="ghost"
+            onClick={() => setShowHistoricalImport(true)}
+            style={{ justifyContent: 'flex-start', gap: 10, padding: '6px 8px' }}
+          >
+            <IconDownload style={{ color: 'var(--text-3)' }} />
+            Import history
+          </button>
+          <button
+            className="ghost"
+            onClick={openSettings}
+            style={{ justifyContent: 'flex-start', gap: 10, padding: '6px 8px' }}
+          >
+            <IconSettings style={{ color: 'var(--text-3)' }} />
+            Settings
+          </button>
+          <div
+            style={{ padding: '10px 8px 0', marginTop: 8, borderTop: '1px solid var(--line)', fontSize: 11.5 }}
+          >
+            {isConfigured ? (
+              <a
+                href={`https://github.com/${settings.github.owner}/${settings.github.repo}`}
+                target="_blank"
+                rel="noreferrer"
+                className="faint mono"
+                style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6, overflow: 'hidden' }}
+                title="Open repository on GitHub"
+              >
+                <IconGitHub size={13} />
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {settings.github.owner}/{settings.github.repo}
+                </span>
+              </a>
+            ) : (
+              <a href="#" onClick={(e) => (e.preventDefault(), openSettings())} style={{ color: 'var(--accent)' }}>
+                Set up GitHub repo
+              </a>
+            )}
+          </div>
+        </div>
+      </aside>
+
+      {/* Main */}
+      <main style={{ flex: 1, minWidth: 0, padding: '28px 40px 60px' }}>
+        <div style={{ maxWidth: 960, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 20 }}>
+          {draft && (
             <div
-              style={{
-                fontSize: '12px',
-                fontFamily: 'var(--font-mono)',
-                backgroundColor: 'var(--bg-secondary)',
-                border: '1px solid var(--border-color)',
-                padding: '4px 10px',
-                borderRadius: 'var(--radius-md)',
-                color: 'var(--accent-blue)',
-              }}
+              className="notice"
+              style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--text)' }}
             >
-              repo: {settings.github.owner}/{settings.github.repo}
+              <span style={{ width: 6, height: 6, borderRadius: 3, background: 'var(--accent)' }} />
+              <span style={{ flex: 1 }}>
+                Accepted submission waiting: <strong>{draft.problemTitle}</strong>{' '}
+                <span className="badge badge-lang">{draft.language}</span>
+              </span>
+              <button className="primary sm" onClick={handleReviewDetected}>
+                Review and sync
+              </button>
             </div>
-          ) : (
-            <button
-              onClick={openSettings}
-              style={{ fontSize: '12px', color: 'var(--accent-yellow)', borderColor: 'var(--accent-yellow)' }}
-            >
-              ⚠️ Set up GitHub Repo
-            </button>
           )}
 
-          <button
-            className="primary"
-            onClick={() => setShowHistoricalImport(true)}
-            style={{ padding: '6px 14px', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}
-          >
-            <span>📥</span>
-            <span>Import Historical Submissions</span>
-          </button>
+          {activeTab === 'revision' && (
+            <RevisionQueueView
+              problems={problemArray}
+              onRefresh={loadAllData}
+              onOpenProblem={(id) => setSelectedProblemId(id)}
+            />
+          )}
 
-          <button onClick={openSettings} style={{ padding: '6px 12px', fontSize: '13px' }}>
-            ⚙️ Settings
-          </button>
+          {activeTab === 'catalog' && (
+            <ProblemList
+              problems={problemArray}
+              onOpenProblem={(id) => setSelectedProblemId(id)}
+              onOpenManualImport={handleOpenExplicitManualImport}
+            />
+          )}
+
+          {activeTab === 'analytics' && <AnalyticsView syncIndex={syncIndex} onRefresh={loadAllData} />}
+
+          {activeTab === 'queue' && <SyncQueueStatus queue={syncQueue} onRefresh={loadAllData} />}
         </div>
-      </header>
-
-      {/* Detected Draft Alert Banner */}
-      {draft && (
-        <div
-          style={{
-            backgroundColor: 'rgba(35, 134, 54, 0.1)',
-            border: '1px solid var(--accent-green)',
-            borderRadius: 'var(--radius-lg)',
-            padding: '12px 18px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span className="badge badge-easy">Detected Submission</span>
-            <strong>{draft.problemTitle}</strong>
-            <span className="badge badge-lang">{draft.language}</span>
-          </div>
-
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <button
-              className="primary"
-              style={{ fontSize: '12px', padding: '5px 12px' }}
-              onClick={handleReviewDetected}
-            >
-              Review & Sync Now →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Tabs Navigation */}
-      <nav style={{ display: 'flex', gap: '8px', borderBottom: '1px solid var(--border-color)', paddingBottom: '8px' }}>
-        <button
-          onClick={() => setActiveTab('revision')}
-          style={{
-            borderColor: activeTab === 'revision' ? 'var(--accent-blue)' : 'transparent',
-            backgroundColor: activeTab === 'revision' ? 'var(--bg-secondary)' : 'transparent',
-            color: activeTab === 'revision' ? 'var(--text-primary)' : 'var(--text-secondary)',
-          }}
-        >
-          📅 Daily Revision Queue
-        </button>
-
-        <button
-          onClick={() => setActiveTab('catalog')}
-          style={{
-            borderColor: activeTab === 'catalog' ? 'var(--accent-blue)' : 'transparent',
-            backgroundColor: activeTab === 'catalog' ? 'var(--bg-secondary)' : 'transparent',
-            color: activeTab === 'catalog' ? 'var(--text-primary)' : 'var(--text-secondary)',
-          }}
-        >
-          📚 Problem Catalog & Notes ({problemArray.length})
-        </button>
-
-        <button
-          onClick={() => setActiveTab('analytics')}
-          style={{
-            borderColor: activeTab === 'analytics' ? 'var(--accent-blue)' : 'transparent',
-            backgroundColor: activeTab === 'analytics' ? 'var(--bg-secondary)' : 'transparent',
-            color: activeTab === 'analytics' ? 'var(--text-primary)' : 'var(--text-secondary)',
-          }}
-        >
-          📊 Progress & Analytics
-        </button>
-
-        <button
-          onClick={() => setActiveTab('queue')}
-          style={{
-            borderColor: activeTab === 'queue' ? 'var(--accent-blue)' : 'transparent',
-            backgroundColor: activeTab === 'queue' ? 'var(--bg-secondary)' : 'transparent',
-            color: activeTab === 'queue' ? 'var(--text-primary)' : 'var(--text-secondary)',
-          }}
-        >
-          ⚡ Sync Queue ({syncQueue.length})
-        </button>
-      </nav>
-
-      {/* Main Tab Content */}
-      <main style={{ flex: 1 }}>
-        {activeTab === 'revision' && (
-          <RevisionQueueView
-            problems={problemArray}
-            onRefresh={loadAllData}
-            onOpenProblem={(id) => setSelectedProblemId(id)}
-          />
-        )}
-
-        {activeTab === 'catalog' && (
-          <ProblemList
-            problems={problemArray}
-            onOpenProblem={(id) => setSelectedProblemId(id)}
-            onOpenManualImport={handleOpenExplicitManualImport}
-          />
-        )}
-
-        {activeTab === 'analytics' && (
-          <AnalyticsView syncIndex={syncIndex} onRefresh={loadAllData} />
-        )}
-
-        {activeTab === 'queue' && (
-          <SyncQueueStatus queue={syncQueue} onRefresh={loadAllData} />
-        )}
       </main>
 
       {/* Notes Editor Modal */}

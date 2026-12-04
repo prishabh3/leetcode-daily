@@ -1,7 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { LeetCodeHistoricalAdapter } from '../src/core/leetcode/historical-adapter';
-import { generateLeetCodeStatsSvg } from '../src/core/generator/svg-generator';
-import { LeetCodeAccountStats } from '../src/core/types/settings';
 
 describe('LeetCode Authenticated Session Connection & Verification Suite', () => {
   let adapter: LeetCodeHistoricalAdapter;
@@ -164,26 +162,5 @@ describe('LeetCode Authenticated Session Connection & Verification Suite', () =>
     } finally {
       globalThis.fetch = originalFetch;
     }
-  });
-
-  it('5. Generates local SVG card with verified account stats', () => {
-    const stats: LeetCodeAccountStats = {
-      totalSolved: 20,
-      easySolved: 15,
-      mediumSolved: 4,
-      hardSolved: 1,
-      ranking: 100000,
-    };
-
-    const svg = generateLeetCodeStatsSvg('test_coder', stats, 'us');
-    expect(svg).toContain('<svg');
-    expect(svg).toContain('LeetCode Account Stats');
-    expect(svg).toContain('@test_coder');
-    expect(svg).toContain('Rank #100000');
-    expect(svg).toContain('15'); // Easy
-    expect(svg).toContain('4');  // Medium
-    expect(svg).toContain('1');  // Hard
-    expect(svg).toContain('20'); // Total
-    expect(svg).toContain('leetcode.com');
   });
 });

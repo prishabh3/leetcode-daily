@@ -273,21 +273,3 @@ export function detectSubmissionVerdict(): VerdictDetails {
     submissionId,
   };
 }
-
-/**
- * Legacy compatibility wrapper
- */
-export function checkSubmissionAccepted(): {
-  isAccepted: boolean;
-  runtime?: string;
-  memory?: string;
-  submissionId?: string;
-} {
-  const v = detectSubmissionVerdict();
-  return {
-    isAccepted: v.isAccepted,
-    runtime: v.runtime,
-    memory: v.memory,
-    submissionId: v.submissionId,
-  };
-}
