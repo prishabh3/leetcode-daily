@@ -31,11 +31,11 @@
   "reviewHistory": [
     {
       "date": "2026-12-05",
-      "rating": 3,
-      "recalled": true,
       "intervalDays": 2,
       "kind": "solve",
-      "recordedAt": "2026-12-05T06:23:12.229Z"
+      "rating": 3,
+      "recalled": true,
+      "recordedAt": "2026-12-05T06:23:22.650Z"
     }
   ],
   "nextReviewDate": "2026-12-07",
