@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-04T19:59:39.950Z",
-  "totalProblems": 116,
-  "totalSubmissions": 129,
+  "lastUpdated": "2026-12-05T06:23:12.225Z",
+  "totalProblems": 117,
+  "totalSubmissions": 130,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1547,6 +1547,19 @@
       "filePath": "solutions/0009-palindrome-number/cpp/solution.cpp",
       "solvedAt": "2026-12-04T19:56:52.640Z",
       "solveSeconds": 29
+    },
+    "resulting-string-after-adjacent-removals-375a2d455b80": {
+      "problemId": "3561",
+      "slug": "resulting-string-after-adjacent-removals",
+      "title": "Resulting String After Adjacent Removals",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "375a2d455b80aa87ceec19f3dfed2434ca8e6efc1f8b7b9f36622a64d38eddda",
+      "syncedAt": "2026-12-05T06:23:12.225Z",
+      "filePath": "solutions/3561-resulting-string-after-adjacent-removals/cpp/solution.cpp",
+      "solvedAt": "2026-12-05T06:23:10.899Z",
+      "solveSeconds": 43
     }
   },
   "problems": {
@@ -2223,6 +2236,26 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-06",
       "tags": [],
+      "patterns": []
+    },
+    "3561": {
+      "id": "3561",
+      "title": "Resulting String After Adjacent Removals",
+      "slug": "resulting-string-after-adjacent-removals",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-05T06:23:12.225Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-07",
+      "lastReviewedAt": "2026-12-05T06:23:12.225Z",
+      "tags": [
+        "String",
+        "Stack",
+        "Simulation"
+      ],
       "patterns": []
     },
     "3576": {

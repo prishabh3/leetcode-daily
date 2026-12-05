@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "3561",
+  "title": "Resulting String After Adjacent Removals",
+  "slug": "resulting-string-after-adjacent-removals",
+  "url": "https://leetcode.com/problems/resulting-string-after-adjacent-removals/?envType=daily-question&envId=2026-12-05",
+  "difficulty": "Medium",
+  "tags": [
+    "String",
+    "Stack",
+    "Simulation"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-05T06:23:12.228Z",
+  "lastSyncedAt": "2026-12-05T06:23:12.225Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3561-resulting-string-after-adjacent-removals/cpp/solution.cpp",
+      "contentHash": "375a2d455b80aa87ceec19f3dfed2434ca8e6efc1f8b7b9f36622a64d38eddda",
+      "syncedAt": "2026-12-05T06:23:12.225Z",
+      "solveSeconds": 43,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-05",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-05T06:23:12.229Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-07",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
