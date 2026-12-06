@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "id": "2097",
+  "title": "Valid Arrangement of Pairs",
+  "slug": "valid-arrangement-of-pairs",
+  "url": "https://leetcode.com/problems/valid-arrangement-of-pairs/?envType=daily-question&envId=2026-12-06",
+  "difficulty": "Easy",
+  "tags": [
+    "Array",
+    "Depth-First Search",
+    "Graph Theory",
+    "Eulerian Circuit",
+    "Eulerian Path",
+    "Semi-Eulerian Graph"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-06T06:43:31.999Z",
+  "lastSyncedAt": "2026-12-06T06:43:31.994Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2097-valid-arrangement-of-pairs/cpp/solution.cpp",
+      "contentHash": "f0c36bf723a8704289dbcc43dfd02ecc9d5212b4e163c8656c377306835417b5",
+      "syncedAt": "2026-12-06T06:43:31.994Z",
+      "solveSeconds": 201,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-06",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-06T06:43:31.999Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-08",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796451792)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796539411)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796451792)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796539411)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,29 +24,29 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-117-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-118-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **🔥 Current Streak**: **11 days** • 🏆 Longest: **19** • 🎯 Daily goal: **1** problem/day
-- **Distinct Problems Tracked**: **117**
-- **Total Accepted Submissions**: **130**
-- **Repository Solutions & Historical Versions**: **130** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **🔥 Current Streak**: **12 days** • 🏆 Longest: **19** • 🎯 Daily goal: **1** problem/day
+- **Distinct Problems Tracked**: **118**
+- **Total Accepted Submissions**: **131**
+- **Repository Solutions & Historical Versions**: **131** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
-| 🟢 Easy | **11** |
+| 🟢 Easy | **12** |
 | 🟡 Medium | **104** |
 | 🔴 Hard | **2** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `110` |
+| C++ | `111` |
 | SQL | `4` |
 | Python 3 | `3` |
 
 ### 🏷️ Topic Tags
-`Math (1)` • `String (1)` • `Stack (1)` • `Simulation (1)`
+`Math (1)` • `Array (1)` • `Depth-First Search (1)` • `Graph Theory (1)` • `Eulerian Circuit (1)` • `Eulerian Path (1)` • `Semi-Eulerian Graph (1)` • `String (1)` • `Stack (1)` • `Simulation (1)`
 
 ---
 
@@ -58,6 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [2097. Valid Arrangement of Pairs](./solutions/2097-valid-arrangement-of-pairs) | Easy | C++ | [solution.cpp](./solutions/2097-valid-arrangement-of-pairs/cpp/solution.cpp) |
 | [3561. Resulting String After Adjacent Removals](./solutions/3561-resulting-string-after-adjacent-removals) | Medium | C++ | [solution.cpp](./solutions/3561-resulting-string-after-adjacent-removals/cpp/solution.cpp) |
 | [0009. Palindrome Number](./solutions/0009-palindrome-number) | Easy | C++ | [solution.cpp](./solutions/0009-palindrome-number/cpp/solution.cpp) |
 | [4264. First Matching Character From Both Ends](./solutions/4264-first-matching-character-from-both-ends) | Medium | C++ | [solution.cpp](./solutions/4264-first-matching-character-from-both-ends/cpp/solution.cpp) |
@@ -65,10 +66,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [1308. Smallest String With Swaps](./solutions/1308-smallest-string-with-swaps) | Medium | C++ | [solution.cpp](./solutions/1308-smallest-string-with-swaps/cpp/solution.cpp) |
 | [1307. Ugly Number III](./solutions/1307-ugly-number-iii) | Medium | C++ | [solution.cpp](./solutions/1307-ugly-number-iii/cpp/solution.cpp) |
 | [1459. Apply Discount Every n Orders](./solutions/1459-apply-discount-every-n-orders) | Medium | C++ | [solution.cpp](./solutions/1459-apply-discount-every-n-orders/cpp/solution.cpp) |
-| [4423. Maximum Billboard Revenue](./solutions/4423-maximum-billboard-revenue) | Medium | C++ | [solution.cpp](./solutions/4423-maximum-billboard-revenue/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (117)</strong></summary>
+<summary><strong>View All Tracked Problems (118)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -122,6 +122,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 1791 | [Richest Customer Wealth](./solutions/1791-richest-customer-wealth) | Medium | [`C++`](./solutions/1791-richest-customer-wealth/cpp) | - | [Notes](./solutions/1791-richest-customer-wealth/notes.md) | 2026-10-25 | `2026-10-25` |
 | 1882 | [Process Tasks Using Servers](./solutions/1882-process-tasks-using-servers) | Medium | [`C++`](./solutions/1882-process-tasks-using-servers/cpp) | - | [Notes](./solutions/1882-process-tasks-using-servers/notes.md) | 2026-11-07 | `2026-11-09` |
 | 2012 | [Process Tasks Using Servers](./solutions/2012-process-tasks-using-servers) | Medium | [`C++`](./solutions/2012-process-tasks-using-servers/cpp) | - | [Notes](./solutions/2012-process-tasks-using-servers/notes.md) | 2026-11-17 | `2026-11-17` |
+| 2097 | [Valid Arrangement of Pairs](./solutions/2097-valid-arrangement-of-pairs) | Easy | [`C++`](./solutions/2097-valid-arrangement-of-pairs/cpp) | Array, Depth-First Search, Graph Theory | [Notes](./solutions/2097-valid-arrangement-of-pairs/notes.md) | 2026-12-06 | `2026-12-08` |
 | 2198 | [Process Restricted Friend Requests](./solutions/2198-process-restricted-friend-requests) | Medium | [`C++`](./solutions/2198-process-restricted-friend-requests/cpp) | - | [Notes](./solutions/2198-process-restricted-friend-requests/notes.md) | 2026-12-04 | `2026-12-05` |
 | 2210 | [Find Target Indices After Sorting Array](./solutions/2210-find-target-indices-after-sorting-array) | Medium | [`C++`](./solutions/2210-find-target-indices-after-sorting-array/cpp) | - | [Notes](./solutions/2210-find-target-indices-after-sorting-array/notes.md) | 2026-10-25 | `2026-10-25` |
 | 2243 | [Check if All A's Appears Before All B's](./solutions/2243-check-if-all-as-appears-before-all-bs) | Medium | [`C++`](./solutions/2243-check-if-all-as-appears-before-all-bs/cpp) | - | [Notes](./solutions/2243-check-if-all-as-appears-before-all-bs/notes.md) | 2026-12-04 | `2026-12-05` |
@@ -194,7 +195,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-05T06:23:12.225Z`_
+_Last synchronized via LC-Sync: `2026-12-06T06:43:31.994Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout

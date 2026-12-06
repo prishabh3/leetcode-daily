@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-05T06:28:24.850Z",
-  "totalProblems": 117,
-  "totalSubmissions": 130,
+  "lastUpdated": "2026-12-06T06:43:31.994Z",
+  "totalProblems": 118,
+  "totalSubmissions": 131,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1560,6 +1560,19 @@
       "filePath": "solutions/3561-resulting-string-after-adjacent-removals/cpp/solution.cpp",
       "solvedAt": "2026-12-05T06:23:10.899Z",
       "solveSeconds": 43
+    },
+    "valid-arrangement-of-pairs-f0c36bf723a8": {
+      "problemId": "2097",
+      "slug": "valid-arrangement-of-pairs",
+      "title": "Valid Arrangement of Pairs",
+      "difficulty": "Easy",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "f0c36bf723a8704289dbcc43dfd02ecc9d5212b4e163c8656c377306835417b5",
+      "syncedAt": "2026-12-06T06:43:31.994Z",
+      "filePath": "solutions/2097-valid-arrangement-of-pairs/cpp/solution.cpp",
+      "solvedAt": "2026-12-06T06:43:30.574Z",
+      "solveSeconds": 201
     }
   },
   "problems": {
@@ -1936,6 +1949,29 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-17",
       "tags": [],
+      "patterns": []
+    },
+    "2097": {
+      "id": "2097",
+      "title": "Valid Arrangement of Pairs",
+      "slug": "valid-arrangement-of-pairs",
+      "difficulty": "Easy",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-06T06:43:31.994Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-08",
+      "lastReviewedAt": "2026-12-06T06:43:31.994Z",
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Graph Theory",
+        "Eulerian Circuit",
+        "Eulerian Path",
+        "Semi-Eulerian Graph"
+      ],
       "patterns": []
     },
     "2198": {
