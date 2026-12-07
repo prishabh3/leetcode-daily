@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "2086",
+  "title": "Minimum Number of Food Buckets to Feed the Hamsters",
+  "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
+  "url": "https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/?envType=daily-question&envId=2026-12-07",
+  "difficulty": "Medium",
+  "tags": [
+    "String",
+    "Dynamic Programming",
+    "Greedy"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-07T03:43:13.001Z",
+  "lastSyncedAt": "2026-12-07T03:43:12.993Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/cpp/solution.cpp",
+      "contentHash": "d1b2d89039642795b01b78225aaeba22570d553a13609addbc631aeb984b681e",
+      "syncedAt": "2026-12-07T03:43:12.993Z",
+      "solveSeconds": 54,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-07",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-07T03:43:13.002Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-09",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
