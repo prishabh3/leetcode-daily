@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-07T03:43:12.993Z",
-  "totalProblems": 119,
-  "totalSubmissions": 132,
+  "lastUpdated": "2026-12-08T02:55:00.084Z",
+  "totalProblems": 120,
+  "totalSubmissions": 133,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1586,6 +1586,19 @@
       "filePath": "solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/cpp/solution.cpp",
       "solvedAt": "2026-12-07T03:43:11.703Z",
       "solveSeconds": 54
+    },
+    "minimum-average-difference-24f5d1d26b91": {
+      "problemId": "2256",
+      "slug": "minimum-average-difference",
+      "title": "Minimum Average Difference",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "24f5d1d26b91020e91947e9d7c8fb93a996bf27f6b20457a9099244b7fdb77ef",
+      "syncedAt": "2026-12-08T02:55:00.084Z",
+      "filePath": "solutions/2256-minimum-average-difference/cpp/solution.cpp",
+      "solvedAt": "2026-12-08T02:54:58.277Z",
+      "solveSeconds": 41
     }
   },
   "problems": {
@@ -2050,6 +2063,25 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-12-05",
       "tags": [],
+      "patterns": []
+    },
+    "2256": {
+      "id": "2256",
+      "title": "Minimum Average Difference",
+      "slug": "minimum-average-difference",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-08T02:55:00.084Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-10",
+      "lastReviewedAt": "2026-12-08T02:55:00.084Z",
+      "tags": [
+        "Array",
+        "Prefix Sum"
+      ],
       "patterns": []
     },
     "2361": {

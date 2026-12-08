@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "id": "2256",
+  "title": "Minimum Average Difference",
+  "slug": "minimum-average-difference",
+  "url": "https://leetcode.com/problems/minimum-average-difference/?envType=daily-question&envId=2026-12-08",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-08T02:55:00.088Z",
+  "lastSyncedAt": "2026-12-08T02:55:00.084Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2256-minimum-average-difference/cpp/solution.cpp",
+      "contentHash": "24f5d1d26b91020e91947e9d7c8fb93a996bf27f6b20457a9099244b7fdb77ef",
+      "syncedAt": "2026-12-08T02:55:00.084Z",
+      "solveSeconds": 41,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-08",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-08T02:55:00.089Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-10",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
