@@ -3,8 +3,8 @@
   "id": "2301",
   "title": "Match Substring After Replacement",
   "slug": "match-substring-after-replacement",
-  "url": "https://leetcode.com/problems/match-substring-after-replacement/?envType=daily-question&envId=2026-12-09",
-  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/match-substring-after-replacement/submissions/2212788419/?envType=daily-question&envId=2026-12-09",
+  "difficulty": "Hard",
   "tags": [
     "Array",
     "Hash Table",
@@ -13,15 +13,15 @@
   ],
   "patterns": [],
   "firstTrackedAt": "2026-12-09T03:37:35.791Z",
-  "lastSyncedAt": "2026-12-09T03:37:35.789Z",
+  "lastSyncedAt": "2026-12-09T13:53:36.414Z",
   "solutions": {
     "cpp/solution": {
       "language": "cpp",
       "approachName": "solution",
       "filePath": "solutions/2301-match-substring-after-replacement/cpp/solution.cpp",
-      "contentHash": "1b24f9ac4e594b3d3cce8ddcfb321882758087592a2ccb84dff2e731f3fe7c09",
-      "syncedAt": "2026-12-09T03:37:35.789Z",
-      "solveSeconds": 27,
+      "submissionId": "2212788419",
+      "contentHash": "42452674c530a8e3a7f0fcdc07b5484c3311dc3209f78bc956ea4f1c054dc42c",
+      "syncedAt": "2026-12-09T13:53:36.414Z",
       "complexity": {
         "time": "O(?)",
         "space": "O(?)"

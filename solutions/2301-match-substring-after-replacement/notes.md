@@ -1,8 +1,8 @@
 # Match Substring After Replacement
 
 - **Problem ID**: 2301
-- **Difficulty**: Medium
-- **LeetCode URL**: [Match Substring After Replacement](https://leetcode.com/problems/match-substring-after-replacement/?envType=daily-question&envId=2026-12-09)
+- **Difficulty**: Hard
+- **LeetCode URL**: [Match Substring After Replacement](https://leetcode.com/problems/match-substring-after-replacement/submissions/2212788419/?envType=daily-question&envId=2026-12-09)
 - **Tags**: Array, Hash Table, String, String Matching
 - **Patterns**: None
 

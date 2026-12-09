@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796787455)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796824416)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796787455)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796824416)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -28,15 +28,15 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 - **🔥 Current Streak**: **15 days** • 🏆 Longest: **19** • 🎯 Daily goal: **1** problem/day
 - **Distinct Problems Tracked**: **121**
-- **Total Accepted Submissions**: **134**
-- **Repository Solutions & Historical Versions**: **134** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **Total Accepted Submissions**: **135**
+- **Repository Solutions & Historical Versions**: **135** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
 | 🟢 Easy | **12** |
-| 🟡 Medium | **107** |
-| 🔴 Hard | **2** |
+| 🟡 Medium | **106** |
+| 🔴 Hard | **3** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
@@ -58,7 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
-| [2301. Match Substring After Replacement](./solutions/2301-match-substring-after-replacement) | Medium | C++ | [solution.cpp](./solutions/2301-match-substring-after-replacement/cpp/solution.cpp) |
+| [2301. Match Substring After Replacement](./solutions/2301-match-substring-after-replacement) | Hard | C++ | [solution.cpp](./solutions/2301-match-substring-after-replacement/cpp/solution.cpp) |
 | [2256. Minimum Average Difference](./solutions/2256-minimum-average-difference) | Medium | C++ | [solution.cpp](./solutions/2256-minimum-average-difference/cpp/solution.cpp) |
 | [2086. Minimum Number of Food Buckets to Feed the Hamsters](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) | Medium | C++ | [solution.cpp](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/cpp/solution.cpp) |
 | [2097. Valid Arrangement of Pairs](./solutions/2097-valid-arrangement-of-pairs) | Easy | C++ | [solution.cpp](./solutions/2097-valid-arrangement-of-pairs/cpp/solution.cpp) |
@@ -128,7 +128,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 2210 | [Find Target Indices After Sorting Array](./solutions/2210-find-target-indices-after-sorting-array) | Medium | [`C++`](./solutions/2210-find-target-indices-after-sorting-array/cpp) | - | [Notes](./solutions/2210-find-target-indices-after-sorting-array/notes.md) | 2026-10-25 | `2026-10-25` |
 | 2243 | [Check if All A's Appears Before All B's](./solutions/2243-check-if-all-as-appears-before-all-bs) | Medium | [`C++`](./solutions/2243-check-if-all-as-appears-before-all-bs/cpp) | - | [Notes](./solutions/2243-check-if-all-as-appears-before-all-bs/notes.md) | 2026-12-04 | `2026-12-05` |
 | 2256 | [Minimum Average Difference](./solutions/2256-minimum-average-difference) | Medium | [`C++`](./solutions/2256-minimum-average-difference/cpp) | Array, Prefix Sum | [Notes](./solutions/2256-minimum-average-difference/notes.md) | 2026-12-08 | `2026-12-10` |
-| 2301 | [Match Substring After Replacement](./solutions/2301-match-substring-after-replacement) | Medium | [`C++`](./solutions/2301-match-substring-after-replacement/cpp) | Array, Hash Table, String | [Notes](./solutions/2301-match-substring-after-replacement/notes.md) | 2026-12-09 | `2026-12-11` |
+| 2301 | [Match Substring After Replacement](./solutions/2301-match-substring-after-replacement) | Hard | [`C++`](./solutions/2301-match-substring-after-replacement/cpp) | Array, Hash Table, String | [Notes](./solutions/2301-match-substring-after-replacement/notes.md) | 2026-12-09 | `2026-12-11` |
 | 2361 | [Calculate Digit Sum of a String](./solutions/2361-calculate-digit-sum-of-a-string) | Medium | [`C++`](./solutions/2361-calculate-digit-sum-of-a-string/cpp) | - | [Notes](./solutions/2361-calculate-digit-sum-of-a-string/notes.md) | 2026-11-17 | `2026-11-17` |
 | 2392 | [Successful Pairs of Spells and Potions](./solutions/2392-successful-pairs-of-spells-and-potions) | Medium | [`Python 3`](./solutions/2392-successful-pairs-of-spells-and-potions/python3) | - | [Notes](./solutions/2392-successful-pairs-of-spells-and-potions/notes.md) | 2026-10-25 | `2026-10-25` |
 | 2418 | [Minimum Sum of Squared Difference](./solutions/2418-minimum-sum-of-squared-difference) | Medium | [`C++`](./solutions/2418-minimum-sum-of-squared-difference/cpp) | - | [Notes](./solutions/2418-minimum-sum-of-squared-difference/notes.md) | 2026-10-25 | `2026-10-25` |
@@ -198,7 +198,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-09T03:37:35.789Z`_
+_Last synchronized via LC-Sync: `2026-12-09T13:53:36.414Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-09T03:37:35.789Z",
+  "lastUpdated": "2026-12-09T13:53:36.414Z",
   "totalProblems": 121,
-  "totalSubmissions": 134,
+  "totalSubmissions": 135,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1271,6 +1271,19 @@
       "filePath": "solutions/0009-palindrome-number/cpp/solution.cpp",
       "solvedAt": "2026-12-04T19:56:52.000Z"
     },
+    "2212788419": {
+      "problemId": "2301",
+      "slug": "match-substring-after-replacement",
+      "title": "Match Substring After Replacement",
+      "difficulty": "Hard",
+      "language": "cpp",
+      "approachName": "solution",
+      "submissionId": "2212788419",
+      "contentHash": "42452674c530a8e3a7f0fcdc07b5484c3311dc3209f78bc956ea4f1c054dc42c",
+      "syncedAt": "2026-12-09T13:53:36.414Z",
+      "filePath": "solutions/2301-match-substring-after-replacement/cpp/solution.cpp",
+      "solvedAt": "2026-12-09T13:53:35.143Z"
+    },
     "rank-scores-a592f06bef0a": {
       "problemId": "0178",
       "slug": "rank-scores",
@@ -2101,12 +2114,12 @@
       "id": "2301",
       "title": "Match Substring After Replacement",
       "slug": "match-substring-after-replacement",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "languages": [
         "cpp"
       ],
       "approachesCount": 1,
-      "lastSyncedAt": "2026-12-09T03:37:35.789Z",
+      "lastSyncedAt": "2026-12-09T13:53:36.414Z",
       "confidenceRating": 3,
       "nextReviewDate": "2026-12-11",
       "lastReviewedAt": "2026-12-09T03:37:35.789Z",
