@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-08T02:55:00.084Z",
-  "totalProblems": 120,
-  "totalSubmissions": 133,
+  "lastUpdated": "2026-12-09T03:37:35.789Z",
+  "totalProblems": 121,
+  "totalSubmissions": 134,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1599,6 +1599,19 @@
       "filePath": "solutions/2256-minimum-average-difference/cpp/solution.cpp",
       "solvedAt": "2026-12-08T02:54:58.277Z",
       "solveSeconds": 41
+    },
+    "match-substring-after-replacement-1b24f9ac4e59": {
+      "problemId": "2301",
+      "slug": "match-substring-after-replacement",
+      "title": "Match Substring After Replacement",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "1b24f9ac4e594b3d3cce8ddcfb321882758087592a2ccb84dff2e731f3fe7c09",
+      "syncedAt": "2026-12-09T03:37:35.789Z",
+      "filePath": "solutions/2301-match-substring-after-replacement/cpp/solution.cpp",
+      "solvedAt": "2026-12-09T03:37:34.578Z",
+      "solveSeconds": 27
     }
   },
   "problems": {
@@ -2081,6 +2094,27 @@
       "tags": [
         "Array",
         "Prefix Sum"
+      ],
+      "patterns": []
+    },
+    "2301": {
+      "id": "2301",
+      "title": "Match Substring After Replacement",
+      "slug": "match-substring-after-replacement",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-09T03:37:35.789Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-11",
+      "lastReviewedAt": "2026-12-09T03:37:35.789Z",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "String Matching"
       ],
       "patterns": []
     },

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "2301",
+  "title": "Match Substring After Replacement",
+  "slug": "match-substring-after-replacement",
+  "url": "https://leetcode.com/problems/match-substring-after-replacement/?envType=daily-question&envId=2026-12-09",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "String",
+    "String Matching"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-09T03:37:35.791Z",
+  "lastSyncedAt": "2026-12-09T03:37:35.789Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2301-match-substring-after-replacement/cpp/solution.cpp",
+      "contentHash": "1b24f9ac4e594b3d3cce8ddcfb321882758087592a2ccb84dff2e731f3fe7c09",
+      "syncedAt": "2026-12-09T03:37:35.789Z",
+      "solveSeconds": 27,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-09",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-09T03:37:35.791Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-11",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
