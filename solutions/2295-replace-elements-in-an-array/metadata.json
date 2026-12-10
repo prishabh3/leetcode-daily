@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "2295",
+  "title": "Replace Elements in an Array",
+  "slug": "replace-elements-in-an-array",
+  "url": "https://leetcode.com/problems/replace-elements-in-an-array/?envType=daily-question&envId=2026-12-10",
+  "difficulty": "Easy",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Simulation"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-10T04:36:38.661Z",
+  "lastSyncedAt": "2026-12-10T04:36:38.659Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2295-replace-elements-in-an-array/cpp/solution.cpp",
+      "contentHash": "b8ed38d0db19b2359ebc3979c7f96ef215106e1255a84a41f7d882cdec7bb18c",
+      "syncedAt": "2026-12-10T04:36:38.659Z",
+      "solveSeconds": 24,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-10",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-10T04:36:38.661Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-12",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
