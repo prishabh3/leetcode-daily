@@ -1,5 +1,4 @@
-// Try replacing s[i] for each index i
-        for (int i = 0; i < n; ++i) {
+for (int i = 0; i < n; ++i) {
             int left_end = (i == 0) ? -1 : pref[i - 
             1];
             int right_start = (i == n - 1) ? m : suff

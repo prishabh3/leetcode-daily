@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796963222)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796963247)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796963222)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796963247)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -28,8 +28,8 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 - **🔥 Current Streak**: **17 days** • 🏆 Longest: **19** • 🎯 Daily goal: **1** problem/day
 - **Distinct Problems Tracked**: **123**
-- **Total Accepted Submissions**: **137**
-- **Repository Solutions & Historical Versions**: **137** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **Total Accepted Submissions**: **138**
+- **Repository Solutions & Historical Versions**: **138** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
@@ -200,7 +200,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-11T04:27:02.576Z`_
+_Last synchronized via LC-Sync: `2026-12-11T04:27:27.761Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
