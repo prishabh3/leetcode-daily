@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "id": "3983",
+  "title": "Subsequence After One Replacement",
+  "slug": "subsequence-after-one-replacement",
+  "url": "https://leetcode.com/problems/subsequence-after-one-replacement/?envType=daily-question&envId=2026-12-11",
+  "difficulty": "Medium",
+  "tags": [
+    "Two Pointers",
+    "String"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-11T04:27:02.579Z",
+  "lastSyncedAt": "2026-12-11T04:27:02.576Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3983-subsequence-after-one-replacement/cpp/solution.cpp",
+      "contentHash": "da19f42bde9a620911f7e2a6d591684ec2ee3a46552c782a61247e5096667b16",
+      "syncedAt": "2026-12-11T04:27:02.576Z",
+      "solveSeconds": 25,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-11",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-11T04:27:02.579Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-13",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
