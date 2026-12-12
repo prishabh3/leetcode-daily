@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "id": "3732",
+  "title": "Maximum Product of Three Elements After One Replacement",
+  "slug": "maximum-product-of-three-elements-after-one-replacement",
+  "url": "https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/?envType=daily-question&envId=2026-12-12",
+  "difficulty": "Easy",
+  "tags": [],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-12T05:04:04.650Z",
+  "lastSyncedAt": "2026-12-12T05:04:04.648Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3732-maximum-product-of-three-elements-after-one-replacement/cpp/solution.cpp",
+      "contentHash": "a37a0e12a7e40f078733c7cabf2135d0d57270536260bb43267b14088c93453a",
+      "syncedAt": "2026-12-12T05:04:04.648Z",
+      "solveSeconds": 44,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-12",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-12T05:04:04.650Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-14",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1796963247)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1797051844)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1796963247)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1797051844)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,24 +24,24 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-123-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-124-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **🔥 Current Streak**: **17 days** • 🏆 Longest: **19** • 🎯 Daily goal: **1** problem/day
-- **Distinct Problems Tracked**: **123**
-- **Total Accepted Submissions**: **138**
-- **Repository Solutions & Historical Versions**: **138** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **🔥 Current Streak**: **18 days** • 🏆 Longest: **19** • 🎯 Daily goal: **1** problem/day
+- **Distinct Problems Tracked**: **124**
+- **Total Accepted Submissions**: **139**
+- **Repository Solutions & Historical Versions**: **139** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
-| 🟢 Easy | **13** |
+| 🟢 Easy | **14** |
 | 🟡 Medium | **107** |
 | 🔴 Hard | **3** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `116` |
+| C++ | `117` |
 | SQL | `4` |
 | Python 3 | `3` |
 
@@ -58,6 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [3732. Maximum Product of Three Elements After One Replacement](./solutions/3732-maximum-product-of-three-elements-after-one-replacement) | Easy | C++ | [solution.cpp](./solutions/3732-maximum-product-of-three-elements-after-one-replacement/cpp/solution.cpp) |
 | [3983. Subsequence After One Replacement](./solutions/3983-subsequence-after-one-replacement) | Medium | C++ | [solution.cpp](./solutions/3983-subsequence-after-one-replacement/cpp/solution.cpp) |
 | [2295. Replace Elements in an Array](./solutions/2295-replace-elements-in-an-array) | Easy | C++ | [solution.cpp](./solutions/2295-replace-elements-in-an-array/cpp/solution.cpp) |
 | [2301. Match Substring After Replacement](./solutions/2301-match-substring-after-replacement) | Hard | C++ | [solution.cpp](./solutions/2301-match-substring-after-replacement/cpp/solution.cpp) |
@@ -65,10 +66,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [2086. Minimum Number of Food Buckets to Feed the Hamsters](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) | Medium | C++ | [solution.cpp](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/cpp/solution.cpp) |
 | [2097. Valid Arrangement of Pairs](./solutions/2097-valid-arrangement-of-pairs) | Easy | C++ | [solution.cpp](./solutions/2097-valid-arrangement-of-pairs/cpp/solution.cpp) |
 | [3561. Resulting String After Adjacent Removals](./solutions/3561-resulting-string-after-adjacent-removals) | Medium | C++ | [solution.cpp](./solutions/3561-resulting-string-after-adjacent-removals/cpp/solution.cpp) |
-| [0009. Palindrome Number](./solutions/0009-palindrome-number) | Easy | C++ | [solution.cpp](./solutions/0009-palindrome-number/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (123)</strong></summary>
+<summary><strong>View All Tracked Problems (124)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -157,6 +157,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 3693 | [Climbing Stairs II](./solutions/3693-climbing-stairs-ii) | Medium | [`C++`](./solutions/3693-climbing-stairs-ii/cpp) | - | [Notes](./solutions/3693-climbing-stairs-ii/notes.md) | 2026-11-10 | `2026-11-12` |
 | 3702 | [Maximum Subarray With Equal Products](./solutions/3702-maximum-subarray-with-equal-products) | Medium | [`C++`](./solutions/3702-maximum-subarray-with-equal-products/cpp) | - | [Notes](./solutions/3702-maximum-subarray-with-equal-products/notes.md) | 2026-12-04 | `2026-12-05` |
 | 3717 | [Minimum Operations to Make Elements Within K Subarrays Equal](./solutions/3717-minimum-operations-to-make-elements-within-k-subarrays-equal) | Medium | [`C++`](./solutions/3717-minimum-operations-to-make-elements-within-k-subarrays-equal/cpp) | - | [Notes](./solutions/3717-minimum-operations-to-make-elements-within-k-subarrays-equal/notes.md) | 2026-11-17 | `2026-11-17` |
+| 3732 | [Maximum Product of Three Elements After One Replacement](./solutions/3732-maximum-product-of-three-elements-after-one-replacement) | Easy | [`C++`](./solutions/3732-maximum-product-of-three-elements-after-one-replacement/cpp) | - | [Notes](./solutions/3732-maximum-product-of-three-elements-after-one-replacement/notes.md) | 2026-12-12 | `2026-12-14` |
 | 3736 | [Minimum Moves to Equal Array Elements III](./solutions/3736-minimum-moves-to-equal-array-elements-iii) | Easy | [`C++`](./solutions/3736-minimum-moves-to-equal-array-elements-iii/cpp) | - | [Notes](./solutions/3736-minimum-moves-to-equal-array-elements-iii/notes.md) | 2026-11-03 | `2026-11-05` |
 | 3742 | [Maximum Number of Items From Sale I](./solutions/3742-maximum-number-of-items-from-sale-i) | Medium | [`C++`](./solutions/3742-maximum-number-of-items-from-sale-i/cpp) | - | [Notes](./solutions/3742-maximum-number-of-items-from-sale-i/notes.md) | 2026-12-04 | `2026-12-05` |
 | 3745 | [Maximum Number of Items From Sale II](./solutions/3745-maximum-number-of-items-from-sale-ii) | Medium | [`C++`](./solutions/3745-maximum-number-of-items-from-sale-ii/cpp) | - | [Notes](./solutions/3745-maximum-number-of-items-from-sale-ii/notes.md) | 2026-12-04 | `2026-12-05` |
@@ -200,7 +201,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-11T04:27:27.761Z`_
+_Last synchronized via LC-Sync: `2026-12-12T05:04:04.648Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
