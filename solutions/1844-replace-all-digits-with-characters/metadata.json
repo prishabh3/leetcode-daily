@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "1844",
+  "title": "Replace All Digits with Characters",
+  "slug": "replace-all-digits-with-characters",
+  "url": "https://leetcode.com/problems/replace-all-digits-with-characters/?envType=daily-question&envId=2026-12-13",
+  "difficulty": "Easy",
+  "tags": [
+    "String"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-13T06:42:54.266Z",
+  "lastSyncedAt": "2026-12-13T06:42:54.264Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/1844-replace-all-digits-with-characters/cpp/solution.cpp",
+      "contentHash": "6370fd0b4231b5c0c8f267b7e498bf28ab09f0b2ae9547f4a3d9c902b223954b",
+      "syncedAt": "2026-12-13T06:42:54.264Z",
+      "solveSeconds": 52,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-13",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-13T06:42:54.266Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-15",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1797051844)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1797144174)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1797051844)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1797144174)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,29 +24,29 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-124-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-125-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **🔥 Current Streak**: **18 days** • 🏆 Longest: **19** • 🎯 Daily goal: **1** problem/day
-- **Distinct Problems Tracked**: **124**
-- **Total Accepted Submissions**: **139**
-- **Repository Solutions & Historical Versions**: **139** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **🔥 Current Streak**: **19 days** • 🏆 Longest: **19** • 🎯 Daily goal: **1** problem/day
+- **Distinct Problems Tracked**: **125**
+- **Total Accepted Submissions**: **140**
+- **Repository Solutions & Historical Versions**: **140** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
-| 🟢 Easy | **14** |
+| 🟢 Easy | **15** |
 | 🟡 Medium | **107** |
 | 🔴 Hard | **3** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `117` |
+| C++ | `118` |
 | SQL | `4` |
 | Python 3 | `3` |
 
 ### 🏷️ Topic Tags
-`String (4)` • `Array (4)` • `Hash Table (2)` • `Simulation (2)` • `Math (1)` • `Dynamic Programming (1)` • `Greedy (1)` • `Depth-First Search (1)` • `Graph Theory (1)` • `Eulerian Circuit (1)` • `Eulerian Path (1)` • `Semi-Eulerian Graph (1)` • `Prefix Sum (1)` • `String Matching (1)` • `Stack (1)`
+`String (5)` • `Array (4)` • `Hash Table (2)` • `Simulation (2)` • `Math (1)` • `Dynamic Programming (1)` • `Greedy (1)` • `Depth-First Search (1)` • `Graph Theory (1)` • `Eulerian Circuit (1)` • `Eulerian Path (1)` • `Semi-Eulerian Graph (1)` • `Prefix Sum (1)` • `String Matching (1)` • `Stack (1)`
 
 ---
 
@@ -58,6 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [1844. Replace All Digits with Characters](./solutions/1844-replace-all-digits-with-characters) | Easy | C++ | [solution.cpp](./solutions/1844-replace-all-digits-with-characters/cpp/solution.cpp) |
 | [3732. Maximum Product of Three Elements After One Replacement](./solutions/3732-maximum-product-of-three-elements-after-one-replacement) | Easy | C++ | [solution.cpp](./solutions/3732-maximum-product-of-three-elements-after-one-replacement/cpp/solution.cpp) |
 | [3983. Subsequence After One Replacement](./solutions/3983-subsequence-after-one-replacement) | Medium | C++ | [solution.cpp](./solutions/3983-subsequence-after-one-replacement/cpp/solution.cpp) |
 | [2295. Replace Elements in an Array](./solutions/2295-replace-elements-in-an-array) | Easy | C++ | [solution.cpp](./solutions/2295-replace-elements-in-an-array/cpp/solution.cpp) |
@@ -65,10 +66,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [2256. Minimum Average Difference](./solutions/2256-minimum-average-difference) | Medium | C++ | [solution.cpp](./solutions/2256-minimum-average-difference/cpp/solution.cpp) |
 | [2086. Minimum Number of Food Buckets to Feed the Hamsters](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) | Medium | C++ | [solution.cpp](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/cpp/solution.cpp) |
 | [2097. Valid Arrangement of Pairs](./solutions/2097-valid-arrangement-of-pairs) | Easy | C++ | [solution.cpp](./solutions/2097-valid-arrangement-of-pairs/cpp/solution.cpp) |
-| [3561. Resulting String After Adjacent Removals](./solutions/3561-resulting-string-after-adjacent-removals) | Medium | C++ | [solution.cpp](./solutions/3561-resulting-string-after-adjacent-removals/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (124)</strong></summary>
+<summary><strong>View All Tracked Problems (125)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -120,6 +120,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 1710 | [Find Servers That Handled Most Number of Requests](./solutions/1710-find-servers-that-handled-most-number-of-requests) | Medium | [`C++`](./solutions/1710-find-servers-that-handled-most-number-of-requests/cpp) | - | [Notes](./solutions/1710-find-servers-that-handled-most-number-of-requests/notes.md) | 2026-11-17 | `2026-11-17` |
 | 1737 | [Maximum Nesting Depth of the Parentheses](./solutions/1737-maximum-nesting-depth-of-the-parentheses) | Medium | [`C++`](./solutions/1737-maximum-nesting-depth-of-the-parentheses/cpp) | - | [Notes](./solutions/1737-maximum-nesting-depth-of-the-parentheses/notes.md) | 2026-10-25 | `2026-10-25` |
 | 1791 | [Richest Customer Wealth](./solutions/1791-richest-customer-wealth) | Medium | [`C++`](./solutions/1791-richest-customer-wealth/cpp) | - | [Notes](./solutions/1791-richest-customer-wealth/notes.md) | 2026-10-25 | `2026-10-25` |
+| 1844 | [Replace All Digits with Characters](./solutions/1844-replace-all-digits-with-characters) | Easy | [`C++`](./solutions/1844-replace-all-digits-with-characters/cpp) | String | [Notes](./solutions/1844-replace-all-digits-with-characters/notes.md) | 2026-12-13 | `2026-12-15` |
 | 1882 | [Process Tasks Using Servers](./solutions/1882-process-tasks-using-servers) | Medium | [`C++`](./solutions/1882-process-tasks-using-servers/cpp) | - | [Notes](./solutions/1882-process-tasks-using-servers/notes.md) | 2026-11-07 | `2026-11-09` |
 | 2012 | [Process Tasks Using Servers](./solutions/2012-process-tasks-using-servers) | Medium | [`C++`](./solutions/2012-process-tasks-using-servers/cpp) | - | [Notes](./solutions/2012-process-tasks-using-servers/notes.md) | 2026-11-17 | `2026-11-17` |
 | 2086 | [Minimum Number of Food Buckets to Feed the Hamsters](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) | Medium | [`C++`](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/cpp) | String, Dynamic Programming, Greedy | [Notes](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/notes.md) | 2026-12-07 | `2026-12-09` |
@@ -201,7 +202,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-12T05:04:04.648Z`_
+_Last synchronized via LC-Sync: `2026-12-13T06:42:54.264Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
