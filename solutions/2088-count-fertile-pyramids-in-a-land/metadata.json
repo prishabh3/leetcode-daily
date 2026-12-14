@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "2088",
+  "title": "Count Fertile Pyramids in a Land",
+  "slug": "count-fertile-pyramids-in-a-land",
+  "url": "https://leetcode.com/problems/count-fertile-pyramids-in-a-land/?envType=daily-question&envId=2026-12-14",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-14T18:44:37.513Z",
+  "lastSyncedAt": "2026-12-14T18:44:37.511Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2088-count-fertile-pyramids-in-a-land/cpp/solution.cpp",
+      "contentHash": "0ad9b3b48ed8dfd073dddde9d206bc97fd25cd9d40f5826e190f416ef38d64e3",
+      "syncedAt": "2026-12-14T18:44:37.511Z",
+      "solveSeconds": 38,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-15",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-14T18:44:37.513Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-17",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

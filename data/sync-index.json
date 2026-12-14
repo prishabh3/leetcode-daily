@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-13T06:42:54.264Z",
-  "totalProblems": 125,
-  "totalSubmissions": 140,
+  "lastUpdated": "2026-12-14T18:44:37.511Z",
+  "totalProblems": 126,
+  "totalSubmissions": 141,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1689,6 +1689,19 @@
       "filePath": "solutions/1844-replace-all-digits-with-characters/cpp/solution.cpp",
       "solvedAt": "2026-12-13T06:42:53.395Z",
       "solveSeconds": 52
+    },
+    "count-fertile-pyramids-in-a-land-0ad9b3b48ed8": {
+      "problemId": "2088",
+      "slug": "count-fertile-pyramids-in-a-land",
+      "title": "Count Fertile Pyramids in a Land",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "0ad9b3b48ed8dfd073dddde9d206bc97fd25cd9d40f5826e190f416ef38d64e3",
+      "syncedAt": "2026-12-14T18:44:37.511Z",
+      "filePath": "solutions/2088-count-fertile-pyramids-in-a-land/cpp/solution.cpp",
+      "solvedAt": "2026-12-14T03:58:24.172Z",
+      "solveSeconds": 38
     }
   },
   "problems": {
@@ -2102,6 +2115,26 @@
         "String",
         "Dynamic Programming",
         "Greedy"
+      ],
+      "patterns": []
+    },
+    "2088": {
+      "id": "2088",
+      "title": "Count Fertile Pyramids in a Land",
+      "slug": "count-fertile-pyramids-in-a-land",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-14T18:44:37.511Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-17",
+      "lastReviewedAt": "2026-12-14T18:44:37.511Z",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Matrix"
       ],
       "patterns": []
     },
