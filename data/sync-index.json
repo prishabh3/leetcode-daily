@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-14T18:44:37.511Z",
-  "totalProblems": 126,
-  "totalSubmissions": 141,
+  "lastUpdated": "2026-12-15T04:12:20.863Z",
+  "totalProblems": 127,
+  "totalSubmissions": 142,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1702,6 +1702,19 @@
       "filePath": "solutions/2088-count-fertile-pyramids-in-a-land/cpp/solution.cpp",
       "solvedAt": "2026-12-14T03:58:24.172Z",
       "solveSeconds": 38
+    },
+    "find-all-groups-of-farmland-42cfaf98feba": {
+      "problemId": "1992",
+      "slug": "find-all-groups-of-farmland",
+      "title": "Find All Groups of Farmland",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "42cfaf98feba036e599e539f655f0757f9b81d53aa2286b3f1b7aed4b8ed3fbd",
+      "syncedAt": "2026-12-15T04:12:20.863Z",
+      "filePath": "solutions/1992-find-all-groups-of-farmland/cpp/solution.cpp",
+      "solvedAt": "2026-12-15T04:12:19.396Z",
+      "solveSeconds": 34
     }
   },
   "problems": {
@@ -2081,6 +2094,27 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-09",
       "tags": [],
+      "patterns": []
+    },
+    "1992": {
+      "id": "1992",
+      "title": "Find All Groups of Farmland",
+      "slug": "find-all-groups-of-farmland",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-15T04:12:20.863Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-17",
+      "lastReviewedAt": "2026-12-15T04:12:20.863Z",
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Matrix"
+      ],
       "patterns": []
     },
     "2012": {
