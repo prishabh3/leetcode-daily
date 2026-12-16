@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-15T04:12:20.863Z",
-  "totalProblems": 127,
-  "totalSubmissions": 142,
+  "lastUpdated": "2026-12-16T03:40:08.835Z",
+  "totalProblems": 128,
+  "totalSubmissions": 143,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1715,6 +1715,19 @@
       "filePath": "solutions/1992-find-all-groups-of-farmland/cpp/solution.cpp",
       "solvedAt": "2026-12-15T04:12:19.396Z",
       "solveSeconds": 34
+    },
+    "longest-non-decreasing-subarray-after-replacing-at-most-one-element-4aeccaa21377": {
+      "problemId": "3738",
+      "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+      "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "4aeccaa2137779392434bc77196333df7191b90e07b02f5be256de2b43502b85",
+      "syncedAt": "2026-12-16T03:40:08.835Z",
+      "filePath": "solutions/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element/cpp/solution.cpp",
+      "solvedAt": "2026-12-16T03:40:07.146Z",
+      "solveSeconds": 35
     }
   },
   "problems": {
@@ -2739,6 +2752,25 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-05",
       "tags": [],
+      "patterns": []
+    },
+    "3738": {
+      "id": "3738",
+      "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+      "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-16T03:40:08.835Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-18",
+      "lastReviewedAt": "2026-12-16T03:40:08.835Z",
+      "tags": [
+        "Array",
+        "Dynamic Programming"
+      ],
       "patterns": []
     },
     "3742": {

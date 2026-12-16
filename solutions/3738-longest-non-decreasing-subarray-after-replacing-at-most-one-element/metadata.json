@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "id": "3738",
+  "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+  "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+  "url": "https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/?envType=daily-question&envId=2026-12-16",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-16T03:40:08.844Z",
+  "lastSyncedAt": "2026-12-16T03:40:08.835Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element/cpp/solution.cpp",
+      "contentHash": "4aeccaa2137779392434bc77196333df7191b90e07b02f5be256de2b43502b85",
+      "syncedAt": "2026-12-16T03:40:08.835Z",
+      "solveSeconds": 35,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-16",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-16T03:40:08.844Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-18",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
