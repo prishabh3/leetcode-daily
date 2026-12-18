@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "3500",
+  "title": "Minimum Cost to Divide Array Into Subarrays",
+  "slug": "minimum-cost-to-divide-array-into-subarrays",
+  "url": "https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/?envType=daily-question&envId=2026-12-18",
+  "difficulty": "Hard",
+  "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Prefix Sum",
+    "Li Chao Tree"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-18T15:53:54.249Z",
+  "lastSyncedAt": "2026-12-18T15:53:54.245Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3500-minimum-cost-to-divide-array-into-subarrays/cpp/solution.cpp",
+      "contentHash": "b10ff5f2200b2ae787b13ddffbaac6629503b72a75dafa1365234215eb4f85b0",
+      "syncedAt": "2026-12-18T15:53:54.245Z",
+      "solveSeconds": 43,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-18",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-18T15:53:54.249Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-20",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
