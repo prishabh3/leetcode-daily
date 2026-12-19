@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-18T15:53:54.245Z",
-  "totalProblems": 129,
-  "totalSubmissions": 144,
+  "lastUpdated": "2026-12-19T10:00:16.075Z",
+  "totalProblems": 130,
+  "totalSubmissions": 145,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1741,6 +1741,19 @@
       "filePath": "solutions/3500-minimum-cost-to-divide-array-into-subarrays/cpp/solution.cpp",
       "solvedAt": "2026-12-18T15:53:52.720Z",
       "solveSeconds": 43
+    },
+    "check-if-string-is-a-prefix-of-array-3a3f4020842e": {
+      "problemId": "1961",
+      "slug": "check-if-string-is-a-prefix-of-array",
+      "title": "Check If String Is a Prefix of Array",
+      "difficulty": "Easy",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "3a3f4020842e96cce0dfcc05733c84069aeb251a78dce585c6608ec29dbc3180",
+      "syncedAt": "2026-12-19T10:00:16.075Z",
+      "filePath": "solutions/1961-check-if-string-is-a-prefix-of-array/cpp/solution.cpp",
+      "solvedAt": "2026-12-19T03:39:51.844Z",
+      "solveSeconds": 58
     }
   },
   "problems": {
@@ -2120,6 +2133,26 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-09",
       "tags": [],
+      "patterns": []
+    },
+    "1961": {
+      "id": "1961",
+      "title": "Check If String Is a Prefix of Array",
+      "slug": "check-if-string-is-a-prefix-of-array",
+      "difficulty": "Easy",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-19T10:00:16.075Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-21",
+      "lastReviewedAt": "2026-12-19T10:00:16.075Z",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "String"
+      ],
       "patterns": []
     },
     "1992": {

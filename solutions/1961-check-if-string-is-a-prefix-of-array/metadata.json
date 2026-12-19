@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "1961",
+  "title": "Check If String Is a Prefix of Array",
+  "slug": "check-if-string-is-a-prefix-of-array",
+  "url": "https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/?envType=daily-question&envId=2026-12-19",
+  "difficulty": "Easy",
+  "tags": [
+    "Array",
+    "Two Pointers",
+    "String"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-19T10:00:16.078Z",
+  "lastSyncedAt": "2026-12-19T10:00:16.075Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/1961-check-if-string-is-a-prefix-of-array/cpp/solution.cpp",
+      "contentHash": "3a3f4020842e96cce0dfcc05733c84069aeb251a78dce585c6608ec29dbc3180",
+      "syncedAt": "2026-12-19T10:00:16.075Z",
+      "solveSeconds": 58,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-19",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-19T10:00:16.078Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-21",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

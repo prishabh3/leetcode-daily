@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1797609234)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1797674416)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1797609234)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1797674416)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,29 +24,29 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-129-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-130-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **🔥 Current Streak**: **1 day** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
-- **Distinct Problems Tracked**: **129**
-- **Total Accepted Submissions**: **144**
-- **Repository Solutions & Historical Versions**: **144** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **🔥 Current Streak**: **2 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
+- **Distinct Problems Tracked**: **130**
+- **Total Accepted Submissions**: **145**
+- **Repository Solutions & Historical Versions**: **145** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
-| 🟢 Easy | **15** |
+| 🟢 Easy | **16** |
 | 🟡 Medium | **110** |
 | 🔴 Hard | **4** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `122` |
+| C++ | `123` |
 | SQL | `4` |
 | Python 3 | `3` |
 
 ### 🏷️ Topic Tags
-`Array (8)` • `String (5)` • `Dynamic Programming (4)` • `Depth-First Search (2)` • `Matrix (2)` • `Prefix Sum (2)` • `Hash Table (2)` • `Simulation (2)` • `Math (1)` • `Breadth-First Search (1)` • `Greedy (1)` • `Graph Theory (1)` • `Eulerian Circuit (1)` • `Eulerian Path (1)` • `Semi-Eulerian Graph (1)`
+`Array (9)` • `String (6)` • `Dynamic Programming (4)` • `Two Pointers (2)` • `Depth-First Search (2)` • `Matrix (2)` • `Prefix Sum (2)` • `Hash Table (2)` • `Simulation (2)` • `Math (1)` • `Breadth-First Search (1)` • `Greedy (1)` • `Graph Theory (1)` • `Eulerian Circuit (1)` • `Eulerian Path (1)`
 
 ---
 
@@ -58,6 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [1961. Check If String Is a Prefix of Array](./solutions/1961-check-if-string-is-a-prefix-of-array) | Easy | C++ | [solution.cpp](./solutions/1961-check-if-string-is-a-prefix-of-array/cpp/solution.cpp) |
 | [3500. Minimum Cost to Divide Array Into Subarrays](./solutions/3500-minimum-cost-to-divide-array-into-subarrays) | Hard | C++ | [solution.cpp](./solutions/3500-minimum-cost-to-divide-array-into-subarrays/cpp/solution.cpp) |
 | [3738. Longest Non-Decreasing Subarray After Replacing at Most One Element](./solutions/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) | Medium | C++ | [solution.cpp](./solutions/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element/cpp/solution.cpp) |
 | [1992. Find All Groups of Farmland](./solutions/1992-find-all-groups-of-farmland) | Medium | C++ | [solution.cpp](./solutions/1992-find-all-groups-of-farmland/cpp/solution.cpp) |
@@ -65,10 +66,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [1844. Replace All Digits with Characters](./solutions/1844-replace-all-digits-with-characters) | Easy | C++ | [solution.cpp](./solutions/1844-replace-all-digits-with-characters/cpp/solution.cpp) |
 | [3732. Maximum Product of Three Elements After One Replacement](./solutions/3732-maximum-product-of-three-elements-after-one-replacement) | Easy | C++ | [solution.cpp](./solutions/3732-maximum-product-of-three-elements-after-one-replacement/cpp/solution.cpp) |
 | [3983. Subsequence After One Replacement](./solutions/3983-subsequence-after-one-replacement) | Medium | C++ | [solution.cpp](./solutions/3983-subsequence-after-one-replacement/cpp/solution.cpp) |
-| [2295. Replace Elements in an Array](./solutions/2295-replace-elements-in-an-array) | Easy | C++ | [solution.cpp](./solutions/2295-replace-elements-in-an-array/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (129)</strong></summary>
+<summary><strong>View All Tracked Problems (130)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -122,6 +122,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 1791 | [Richest Customer Wealth](./solutions/1791-richest-customer-wealth) | Medium | [`C++`](./solutions/1791-richest-customer-wealth/cpp) | - | [Notes](./solutions/1791-richest-customer-wealth/notes.md) | 2026-10-25 | `2026-10-25` |
 | 1844 | [Replace All Digits with Characters](./solutions/1844-replace-all-digits-with-characters) | Easy | [`C++`](./solutions/1844-replace-all-digits-with-characters/cpp) | String | [Notes](./solutions/1844-replace-all-digits-with-characters/notes.md) | 2026-12-13 | `2026-12-15` |
 | 1882 | [Process Tasks Using Servers](./solutions/1882-process-tasks-using-servers) | Medium | [`C++`](./solutions/1882-process-tasks-using-servers/cpp) | - | [Notes](./solutions/1882-process-tasks-using-servers/notes.md) | 2026-11-07 | `2026-11-09` |
+| 1961 | [Check If String Is a Prefix of Array](./solutions/1961-check-if-string-is-a-prefix-of-array) | Easy | [`C++`](./solutions/1961-check-if-string-is-a-prefix-of-array/cpp) | Array, Two Pointers, String | [Notes](./solutions/1961-check-if-string-is-a-prefix-of-array/notes.md) | 2026-12-19 | `2026-12-21` |
 | 1992 | [Find All Groups of Farmland](./solutions/1992-find-all-groups-of-farmland) | Medium | [`C++`](./solutions/1992-find-all-groups-of-farmland/cpp) | Array, Depth-First Search, Breadth-First Search | [Notes](./solutions/1992-find-all-groups-of-farmland/notes.md) | 2026-12-15 | `2026-12-17` |
 | 2012 | [Process Tasks Using Servers](./solutions/2012-process-tasks-using-servers) | Medium | [`C++`](./solutions/2012-process-tasks-using-servers/cpp) | - | [Notes](./solutions/2012-process-tasks-using-servers/notes.md) | 2026-11-17 | `2026-11-17` |
 | 2086 | [Minimum Number of Food Buckets to Feed the Hamsters](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) | Medium | [`C++`](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/cpp) | String, Dynamic Programming, Greedy | [Notes](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/notes.md) | 2026-12-07 | `2026-12-09` |
@@ -206,7 +207,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-18T15:53:54.245Z`_
+_Last synchronized via LC-Sync: `2026-12-19T10:00:16.075Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
