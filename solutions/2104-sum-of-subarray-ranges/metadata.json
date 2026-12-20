@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "2104",
+  "title": "Sum of Subarray Ranges",
+  "slug": "sum-of-subarray-ranges",
+  "url": "https://leetcode.com/problems/sum-of-subarray-ranges/?envType=daily-question&envId=2026-12-20",
+  "difficulty": "Easy",
+  "tags": [
+    "Array",
+    "Stack",
+    "Monotonic Stack"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-20T04:44:21.452Z",
+  "lastSyncedAt": "2026-12-20T04:44:21.448Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2104-sum-of-subarray-ranges/cpp/solution.cpp",
+      "contentHash": "158244fa8d61b3b8e57184423be20802d75e4814ec51f938ec3dbbba633d9bc6",
+      "syncedAt": "2026-12-20T04:44:21.448Z",
+      "solveSeconds": 40,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-20",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-20T04:44:21.452Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-22",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

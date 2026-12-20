@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-19T10:00:16.075Z",
-  "totalProblems": 130,
-  "totalSubmissions": 145,
+  "lastUpdated": "2026-12-20T04:44:21.448Z",
+  "totalProblems": 131,
+  "totalSubmissions": 146,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1754,6 +1754,19 @@
       "filePath": "solutions/1961-check-if-string-is-a-prefix-of-array/cpp/solution.cpp",
       "solvedAt": "2026-12-19T03:39:51.844Z",
       "solveSeconds": 58
+    },
+    "sum-of-subarray-ranges-158244fa8d61": {
+      "problemId": "2104",
+      "slug": "sum-of-subarray-ranges",
+      "title": "Sum of Subarray Ranges",
+      "difficulty": "Easy",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "158244fa8d61b3b8e57184423be20802d75e4814ec51f938ec3dbbba633d9bc6",
+      "syncedAt": "2026-12-20T04:44:21.448Z",
+      "filePath": "solutions/2104-sum-of-subarray-ranges/cpp/solution.cpp",
+      "solvedAt": "2026-12-20T04:44:19.928Z",
+      "solveSeconds": 40
     }
   },
   "problems": {
@@ -2251,6 +2264,26 @@
         "Eulerian Circuit",
         "Eulerian Path",
         "Semi-Eulerian Graph"
+      ],
+      "patterns": []
+    },
+    "2104": {
+      "id": "2104",
+      "title": "Sum of Subarray Ranges",
+      "slug": "sum-of-subarray-ranges",
+      "difficulty": "Easy",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-20T04:44:21.448Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-22",
+      "lastReviewedAt": "2026-12-20T04:44:21.448Z",
+      "tags": [
+        "Array",
+        "Stack",
+        "Monotonic Stack"
       ],
       "patterns": []
     },
