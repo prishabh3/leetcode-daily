@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "id": "2060",
+  "title": "Check if an Original String Exists Given Two Encoded Strings",
+  "slug": "check-if-an-original-string-exists-given-two-encoded-strings",
+  "url": "https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/?envType=daily-question&envId=2026-12-21",
+  "difficulty": "Easy",
+  "tags": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-21T14:36:57.250Z",
+  "lastSyncedAt": "2026-12-21T14:36:57.247Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings/cpp/solution.cpp",
+      "contentHash": "4ac4088a62777f919d5e31399297cdcf140cea1fcccb638eb0458cbe3841b265",
+      "syncedAt": "2026-12-21T14:36:57.247Z",
+      "solveSeconds": 2169,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-21",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-21T14:36:57.250Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-23",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
