@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "id": "3545",
+  "title": "Minimum Deletions for At Most K Distinct Characters",
+  "slug": "minimum-deletions-for-at-most-k-distinct-characters",
+  "url": "https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/?envType=daily-question&envId=2026-12-22",
+  "difficulty": "Easy",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Greedy",
+    "Sorting",
+    "Counting"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-22T14:39:20.101Z",
+  "lastSyncedAt": "2026-12-22T14:39:20.097Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/cpp/solution.cpp",
+      "contentHash": "af5fa44039b2e731b7a4b8d6ddea606c347d7e10d8c067d85fc10b7496d12547",
+      "syncedAt": "2026-12-22T14:39:20.097Z",
+      "solveSeconds": 28,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-22",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-22T14:39:20.102Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-24",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

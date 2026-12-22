@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1797863817)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1797950360)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1797863817)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1797950360)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,29 +24,29 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-132-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-133-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **🔥 Current Streak**: **4 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
-- **Distinct Problems Tracked**: **132**
-- **Total Accepted Submissions**: **147**
-- **Repository Solutions & Historical Versions**: **147** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **🔥 Current Streak**: **5 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
+- **Distinct Problems Tracked**: **133**
+- **Total Accepted Submissions**: **148**
+- **Repository Solutions & Historical Versions**: **148** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
-| 🟢 Easy | **18** |
+| 🟢 Easy | **19** |
 | 🟡 Medium | **110** |
 | 🔴 Hard | **4** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `125` |
+| C++ | `126` |
 | SQL | `4` |
 | Python 3 | `3` |
 
 ### 🏷️ Topic Tags
-`Array (10)` • `String (7)` • `Dynamic Programming (5)` • `Two Pointers (2)` • `Depth-First Search (2)` • `Matrix (2)` • `Stack (2)` • `Prefix Sum (2)` • `Hash Table (2)` • `Simulation (2)` • `Math (1)` • `Breadth-First Search (1)` • `Greedy (1)` • `Graph Theory (1)` • `Eulerian Circuit (1)`
+`Array (10)` • `String (8)` • `Dynamic Programming (5)` • `Hash Table (3)` • `Two Pointers (2)` • `Depth-First Search (2)` • `Matrix (2)` • `Greedy (2)` • `Stack (2)` • `Prefix Sum (2)` • `Simulation (2)` • `Math (1)` • `Breadth-First Search (1)` • `Graph Theory (1)` • `Eulerian Circuit (1)`
 
 ---
 
@@ -58,6 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [3545. Minimum Deletions for At Most K Distinct Characters](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters) | Easy | C++ | [solution.cpp](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/cpp/solution.cpp) |
 | [2060. Check if an Original String Exists Given Two Encoded Strings](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings) | Easy | C++ | [solution.cpp](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings/cpp/solution.cpp) |
 | [2104. Sum of Subarray Ranges](./solutions/2104-sum-of-subarray-ranges) | Easy | C++ | [solution.cpp](./solutions/2104-sum-of-subarray-ranges/cpp/solution.cpp) |
 | [1961. Check If String Is a Prefix of Array](./solutions/1961-check-if-string-is-a-prefix-of-array) | Easy | C++ | [solution.cpp](./solutions/1961-check-if-string-is-a-prefix-of-array/cpp/solution.cpp) |
@@ -65,10 +66,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [3738. Longest Non-Decreasing Subarray After Replacing at Most One Element](./solutions/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) | Medium | C++ | [solution.cpp](./solutions/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element/cpp/solution.cpp) |
 | [1992. Find All Groups of Farmland](./solutions/1992-find-all-groups-of-farmland) | Medium | C++ | [solution.cpp](./solutions/1992-find-all-groups-of-farmland/cpp/solution.cpp) |
 | [2088. Count Fertile Pyramids in a Land](./solutions/2088-count-fertile-pyramids-in-a-land) | Medium | C++ | [solution.cpp](./solutions/2088-count-fertile-pyramids-in-a-land/cpp/solution.cpp) |
-| [1844. Replace All Digits with Characters](./solutions/1844-replace-all-digits-with-characters) | Easy | C++ | [solution.cpp](./solutions/1844-replace-all-digits-with-characters/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (132)</strong></summary>
+<summary><strong>View All Tracked Problems (133)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -154,6 +154,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 3372 | [Longest Strictly Increasing or Strictly Decreasing Subarray](./solutions/3372-longest-strictly-increasing-or-strictly-decreasing-subarray) | Medium | [`C++`](./solutions/3372-longest-strictly-increasing-or-strictly-decreasing-subarray/cpp) | - | [Notes](./solutions/3372-longest-strictly-increasing-or-strictly-decreasing-subarray/notes.md) | 2026-11-17 | `2026-11-17` |
 | 3500 | [Minimum Cost to Divide Array Into Subarrays](./solutions/3500-minimum-cost-to-divide-array-into-subarrays) | Hard | [`C++`](./solutions/3500-minimum-cost-to-divide-array-into-subarrays/cpp) | Array, Dynamic Programming, Prefix Sum | [Notes](./solutions/3500-minimum-cost-to-divide-array-into-subarrays/notes.md) | 2026-12-18 | `2026-12-20` |
 | 3505 | [Minimum Operations to Make Elements Within K Subarrays Equal](./solutions/3505-minimum-operations-to-make-elements-within-k-subarrays-equal) | Medium | [`C++`](./solutions/3505-minimum-operations-to-make-elements-within-k-subarrays-equal/cpp) | - | [Notes](./solutions/3505-minimum-operations-to-make-elements-within-k-subarrays-equal/notes.md) | 2026-11-04 | `2026-11-06` |
+| 3545 | [Minimum Deletions for At Most K Distinct Characters](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters) | Easy | [`C++`](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/cpp) | Hash Table, String, Greedy | [Notes](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/notes.md) | 2026-12-22 | `2026-12-24` |
 | 3561 | [Resulting String After Adjacent Removals](./solutions/3561-resulting-string-after-adjacent-removals) | Medium | [`C++`](./solutions/3561-resulting-string-after-adjacent-removals/cpp) | String, Stack, Simulation | [Notes](./solutions/3561-resulting-string-after-adjacent-removals/notes.md) | 2026-12-05 | `2026-12-07` |
 | 3576 | [Find Subtree Sizes After Changes](./solutions/3576-find-subtree-sizes-after-changes) | Medium | [`C++`](./solutions/3576-find-subtree-sizes-after-changes/cpp) | - | [Notes](./solutions/3576-find-subtree-sizes-after-changes/notes.md) | 2026-12-04 | `2026-12-05` |
 | 3619 | [Count Islands With Total Value Divisible by K](./solutions/3619-count-islands-with-total-value-divisible-by-k) | Medium | [`C++`](./solutions/3619-count-islands-with-total-value-divisible-by-k/cpp) | - | [Notes](./solutions/3619-count-islands-with-total-value-divisible-by-k/notes.md) | 2026-10-26 | `2026-10-28` |
@@ -209,7 +210,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-21T14:36:57.247Z`_
+_Last synchronized via LC-Sync: `2026-12-22T14:39:20.097Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
