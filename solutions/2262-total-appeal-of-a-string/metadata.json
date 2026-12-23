@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "2262",
+  "title": "Total Appeal of A String",
+  "slug": "total-appeal-of-a-string",
+  "url": "https://leetcode.com/problems/total-appeal-of-a-string/?envType=daily-question&envId=2026-12-23",
+  "difficulty": "Easy",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Dynamic Programming"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-23T08:08:29.346Z",
+  "lastSyncedAt": "2026-12-23T08:08:29.343Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2262-total-appeal-of-a-string/cpp/solution.cpp",
+      "contentHash": "a2cfd494333bb95dd3bca8942bbf529f408e9c7c9b5c8158df60b8e94de6bda9",
+      "syncedAt": "2026-12-23T08:08:29.343Z",
+      "solveSeconds": 33,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-23",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-23T08:08:29.346Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-25",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
