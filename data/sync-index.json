@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-23T08:08:29.343Z",
-  "totalProblems": 134,
-  "totalSubmissions": 149,
+  "lastUpdated": "2026-12-24T06:36:00.144Z",
+  "totalProblems": 135,
+  "totalSubmissions": 150,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1806,6 +1806,19 @@
       "filePath": "solutions/2262-total-appeal-of-a-string/cpp/solution.cpp",
       "solvedAt": "2026-12-23T05:42:41.688Z",
       "solveSeconds": 33
+    },
+    "bulb-switcher-1639632c4406": {
+      "problemId": "0319",
+      "slug": "bulb-switcher",
+      "title": "Bulb Switcher",
+      "difficulty": "Easy",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "1639632c4406048bcb954e461bba356e270135e2e8a229ef6ebca52426514422",
+      "syncedAt": "2026-12-24T06:36:00.144Z",
+      "filePath": "solutions/0319-bulb-switcher/cpp/solution.cpp",
+      "solvedAt": "2026-12-24T06:35:58.808Z",
+      "solveSeconds": 56
     }
   },
   "problems": {
@@ -3906,6 +3919,25 @@
       "nextReviewDate": "2026-12-07",
       "tags": [
         "Math"
+      ],
+      "patterns": []
+    },
+    "0319": {
+      "id": "0319",
+      "title": "Bulb Switcher",
+      "slug": "bulb-switcher",
+      "difficulty": "Easy",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-24T06:36:00.144Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-26",
+      "lastReviewedAt": "2026-12-24T06:36:00.144Z",
+      "tags": [
+        "Math",
+        "Brainteaser"
       ],
       "patterns": []
     }
