@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "0672",
+  "title": "Bulb Switcher II",
+  "slug": "bulb-switcher-ii",
+  "url": "https://leetcode.com/problems/bulb-switcher-ii/?envType=daily-question&envId=2026-12-25",
+  "difficulty": "Medium",
+  "tags": [
+    "Math",
+    "Bit Manipulation",
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-25T06:05:37.086Z",
+  "lastSyncedAt": "2026-12-25T06:05:37.082Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/0672-bulb-switcher-ii/cpp/solution.cpp",
+      "contentHash": "3c4b524418c04d4cc11252b9874b209c204b3d12a42d84ef2da0dd4ac688abf6",
+      "syncedAt": "2026-12-25T06:05:37.082Z",
+      "solveSeconds": 36,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-25",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-25T06:05:37.087Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-27",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
