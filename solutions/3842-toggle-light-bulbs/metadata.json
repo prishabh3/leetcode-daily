@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "3842",
+  "title": "Toggle Light Bulbs",
+  "slug": "toggle-light-bulbs",
+  "url": "https://leetcode.com/problems/toggle-light-bulbs/?envType=daily-question&envId=2026-12-26",
+  "difficulty": "Easy",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Simulation"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-26T16:53:42.256Z",
+  "lastSyncedAt": "2026-12-26T16:53:42.251Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3842-toggle-light-bulbs/cpp/solution.cpp",
+      "contentHash": "ba87a3c392a936d1873373411e5e1b77cf6b4e047b0b65d64426a67db8fa63b1",
+      "syncedAt": "2026-12-26T16:53:42.251Z",
+      "solveSeconds": 39,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-26",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-26T16:53:42.256Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-28",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

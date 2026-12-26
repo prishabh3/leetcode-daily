@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-25T06:05:37.082Z",
-  "totalProblems": 136,
-  "totalSubmissions": 151,
+  "lastUpdated": "2026-12-26T16:53:42.251Z",
+  "totalProblems": 137,
+  "totalSubmissions": 152,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1832,6 +1832,19 @@
       "filePath": "solutions/0672-bulb-switcher-ii/cpp/solution.cpp",
       "solvedAt": "2026-12-25T06:05:35.687Z",
       "solveSeconds": 36
+    },
+    "toggle-light-bulbs-ba87a3c392a9": {
+      "problemId": "3842",
+      "slug": "toggle-light-bulbs",
+      "title": "Toggle Light Bulbs",
+      "difficulty": "Easy",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "ba87a3c392a936d1873373411e5e1b77cf6b4e047b0b65d64426a67db8fa63b1",
+      "syncedAt": "2026-12-26T16:53:42.251Z",
+      "filePath": "solutions/3842-toggle-light-bulbs/cpp/solution.cpp",
+      "solvedAt": "2026-12-26T16:53:40.289Z",
+      "solveSeconds": 39
     }
   },
   "problems": {
@@ -3087,6 +3100,27 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-10-31",
       "tags": [],
+      "patterns": []
+    },
+    "3842": {
+      "id": "3842",
+      "title": "Toggle Light Bulbs",
+      "slug": "toggle-light-bulbs",
+      "difficulty": "Easy",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-26T16:53:42.251Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-28",
+      "lastReviewedAt": "2026-12-26T16:53:42.251Z",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Sorting",
+        "Simulation"
+      ],
       "patterns": []
     },
     "3847": {
