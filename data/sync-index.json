@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-26T16:53:42.251Z",
-  "totalProblems": 137,
-  "totalSubmissions": 152,
+  "lastUpdated": "2026-12-27T03:51:07.147Z",
+  "totalProblems": 138,
+  "totalSubmissions": 153,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1845,6 +1845,19 @@
       "filePath": "solutions/3842-toggle-light-bulbs/cpp/solution.cpp",
       "solvedAt": "2026-12-26T16:53:40.289Z",
       "solveSeconds": 39
+    },
+    "traffic-signal-color-c54e3906c4ad": {
+      "problemId": "3894",
+      "slug": "traffic-signal-color",
+      "title": "Traffic Signal Color",
+      "difficulty": "Easy",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "c54e3906c4add2b2700b53ea76efc5bf39caa72a88b92d97f5b453568d7edc17",
+      "syncedAt": "2026-12-27T03:51:07.147Z",
+      "filePath": "solutions/3894-traffic-signal-color/cpp/solution.cpp",
+      "solvedAt": "2026-12-27T03:51:04.773Z",
+      "solveSeconds": 37
     }
   },
   "problems": {
@@ -3151,6 +3164,26 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-10-30",
       "tags": [],
+      "patterns": []
+    },
+    "3894": {
+      "id": "3894",
+      "title": "Traffic Signal Color",
+      "slug": "traffic-signal-color",
+      "difficulty": "Easy",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-27T03:51:07.147Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-29",
+      "lastReviewedAt": "2026-12-27T03:51:07.147Z",
+      "tags": [
+        "Math",
+        "String",
+        "Simulation"
+      ],
       "patterns": []
     },
     "3938": {

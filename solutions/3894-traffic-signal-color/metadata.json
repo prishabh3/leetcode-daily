@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "3894",
+  "title": "Traffic Signal Color",
+  "slug": "traffic-signal-color",
+  "url": "https://leetcode.com/problems/traffic-signal-color/?envType=daily-question&envId=2026-12-27",
+  "difficulty": "Easy",
+  "tags": [
+    "Math",
+    "String",
+    "Simulation"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-27T03:51:07.151Z",
+  "lastSyncedAt": "2026-12-27T03:51:07.147Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3894-traffic-signal-color/cpp/solution.cpp",
+      "contentHash": "c54e3906c4add2b2700b53ea76efc5bf39caa72a88b92d97f5b453568d7edc17",
+      "syncedAt": "2026-12-27T03:51:07.147Z",
+      "solveSeconds": 37,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-27",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-27T03:51:07.151Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-29",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

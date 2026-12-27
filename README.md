@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798304022)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798343467)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798304022)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798343467)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,29 +24,29 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-137-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-138-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **🔥 Current Streak**: **9 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
-- **Distinct Problems Tracked**: **137**
-- **Total Accepted Submissions**: **152**
-- **Repository Solutions & Historical Versions**: **152** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **🔥 Current Streak**: **10 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
+- **Distinct Problems Tracked**: **138**
+- **Total Accepted Submissions**: **153**
+- **Repository Solutions & Historical Versions**: **153** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
-| 🟢 Easy | **22** |
+| 🟢 Easy | **23** |
 | 🟡 Medium | **111** |
 | 🔴 Hard | **4** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `130` |
+| C++ | `131` |
 | SQL | `4` |
 | Python 3 | `3` |
 
 ### 🏷️ Topic Tags
-`Array (11)` • `String (9)` • `Dynamic Programming (6)` • `Hash Table (5)` • `Math (3)` • `Depth-First Search (3)` • `Simulation (3)` • `Breadth-First Search (2)` • `Two Pointers (2)` • `Matrix (2)` • `Greedy (2)` • `Stack (2)` • `Prefix Sum (2)` • `Sorting (2)` • `Brainteaser (1)`
+`Array (11)` • `String (10)` • `Dynamic Programming (6)` • `Hash Table (5)` • `Math (4)` • `Simulation (4)` • `Depth-First Search (3)` • `Breadth-First Search (2)` • `Two Pointers (2)` • `Matrix (2)` • `Greedy (2)` • `Stack (2)` • `Prefix Sum (2)` • `Sorting (2)` • `Brainteaser (1)`
 
 ---
 
@@ -58,6 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [3894. Traffic Signal Color](./solutions/3894-traffic-signal-color) | Easy | C++ | [solution.cpp](./solutions/3894-traffic-signal-color/cpp/solution.cpp) |
 | [3842. Toggle Light Bulbs](./solutions/3842-toggle-light-bulbs) | Easy | C++ | [solution.cpp](./solutions/3842-toggle-light-bulbs/cpp/solution.cpp) |
 | [0672. Bulb Switcher II](./solutions/0672-bulb-switcher-ii) | Medium | C++ | [solution.cpp](./solutions/0672-bulb-switcher-ii/cpp/solution.cpp) |
 | [0319. Bulb Switcher](./solutions/0319-bulb-switcher) | Easy | C++ | [solution.cpp](./solutions/0319-bulb-switcher/cpp/solution.cpp) |
@@ -65,10 +66,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [3545. Minimum Deletions for At Most K Distinct Characters](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters) | Easy | C++ | [solution.cpp](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/cpp/solution.cpp) |
 | [2060. Check if an Original String Exists Given Two Encoded Strings](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings) | Easy | C++ | [solution.cpp](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings/cpp/solution.cpp) |
 | [2104. Sum of Subarray Ranges](./solutions/2104-sum-of-subarray-ranges) | Easy | C++ | [solution.cpp](./solutions/2104-sum-of-subarray-ranges/cpp/solution.cpp) |
-| [1961. Check If String Is a Prefix of Array](./solutions/1961-check-if-string-is-a-prefix-of-array) | Easy | C++ | [solution.cpp](./solutions/1961-check-if-string-is-a-prefix-of-array/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (137)</strong></summary>
+<summary><strong>View All Tracked Problems (138)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -180,6 +180,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 3842 | [Toggle Light Bulbs](./solutions/3842-toggle-light-bulbs) | Easy | [`C++`](./solutions/3842-toggle-light-bulbs/cpp) | Array, Hash Table, Sorting | [Notes](./solutions/3842-toggle-light-bulbs/notes.md) | 2026-12-26 | `2026-12-28` |
 | 3847 | [Minimum Swaps to Sort by Digit Sum](./solutions/3847-minimum-swaps-to-sort-by-digit-sum) | Medium | [`C++`](./solutions/3847-minimum-swaps-to-sort-by-digit-sum/cpp) | - | [Notes](./solutions/3847-minimum-swaps-to-sort-by-digit-sum/notes.md) | 2026-10-25 | `2026-10-25` |
 | 3882 | [Minimum XOR Path in a Grid](./solutions/3882-minimum-xor-path-in-a-grid) | Medium | [`C++`](./solutions/3882-minimum-xor-path-in-a-grid/cpp) | - | [Notes](./solutions/3882-minimum-xor-path-in-a-grid/notes.md) | 2026-10-28 | `2026-10-30` |
+| 3894 | [Traffic Signal Color](./solutions/3894-traffic-signal-color) | Easy | [`C++`](./solutions/3894-traffic-signal-color/cpp) | Math, String, Simulation | [Notes](./solutions/3894-traffic-signal-color/notes.md) | 2026-12-27 | `2026-12-29` |
 | 3938 | [Twisted Mirror Path Count](./solutions/3938-twisted-mirror-path-count) | Medium | [`C++`](./solutions/3938-twisted-mirror-path-count/cpp) | - | [Notes](./solutions/3938-twisted-mirror-path-count/notes.md) | 2026-11-17 | `2026-11-17` |
 | 3950 | [Maximum K to Sort a Permutation](./solutions/3950-maximum-k-to-sort-a-permutation) | Medium | [`C++`](./solutions/3950-maximum-k-to-sort-a-permutation/cpp) | - | [Notes](./solutions/3950-maximum-k-to-sort-a-permutation/notes.md) | 2026-10-25 | `2026-10-25` |
 | 3963 | [Create Grid With Exactly One Path](./solutions/3963-create-grid-with-exactly-one-path) | Easy | [`C++`](./solutions/3963-create-grid-with-exactly-one-path/cpp) | - | [Notes](./solutions/3963-create-grid-with-exactly-one-path/notes.md) | 2026-10-27 | `2026-10-29` |
@@ -214,7 +215,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-26T16:53:42.251Z`_
+_Last synchronized via LC-Sync: `2026-12-27T03:51:07.147Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
