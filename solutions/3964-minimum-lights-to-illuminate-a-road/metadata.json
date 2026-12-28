@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "id": "3964",
+  "title": "Minimum Lights to Illuminate a Road",
+  "slug": "minimum-lights-to-illuminate-a-road",
+  "url": "https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/?envType=daily-question&envId=2026-12-28",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-28T18:03:54.062Z",
+  "lastSyncedAt": "2026-12-28T18:03:54.059Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/3964-minimum-lights-to-illuminate-a-road/cpp/solution.cpp",
+      "contentHash": "b9646b4b8462412c095ae69a96ca1a305cbd897801f0f7c871575d6db5879a05",
+      "syncedAt": "2026-12-28T18:03:54.059Z",
+      "solveSeconds": 73,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-28",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-28T18:03:54.062Z"
+    }
+  ],
+  "nextReviewDate": "2026-12-30",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

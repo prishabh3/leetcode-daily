@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-27T03:51:07.147Z",
-  "totalProblems": 138,
-  "totalSubmissions": 153,
+  "lastUpdated": "2026-12-28T18:03:54.059Z",
+  "totalProblems": 139,
+  "totalSubmissions": 154,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1858,6 +1858,19 @@
       "filePath": "solutions/3894-traffic-signal-color/cpp/solution.cpp",
       "solvedAt": "2026-12-27T03:51:04.773Z",
       "solveSeconds": 37
+    },
+    "minimum-lights-to-illuminate-a-road-b9646b4b8462": {
+      "problemId": "3964",
+      "slug": "minimum-lights-to-illuminate-a-road",
+      "title": "Minimum Lights to Illuminate a Road",
+      "difficulty": "Medium",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "b9646b4b8462412c095ae69a96ca1a305cbd897801f0f7c871575d6db5879a05",
+      "syncedAt": "2026-12-28T18:03:54.059Z",
+      "filePath": "solutions/3964-minimum-lights-to-illuminate-a-road/cpp/solution.cpp",
+      "solvedAt": "2026-12-28T18:03:52.446Z",
+      "solveSeconds": 73
     }
   },
   "problems": {
@@ -3229,6 +3242,25 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-10-29",
       "tags": [],
+      "patterns": []
+    },
+    "3964": {
+      "id": "3964",
+      "title": "Minimum Lights to Illuminate a Road",
+      "slug": "minimum-lights-to-illuminate-a-road",
+      "difficulty": "Medium",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-28T18:03:54.059Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-30",
+      "lastReviewedAt": "2026-12-28T18:03:54.059Z",
+      "tags": [
+        "Array",
+        "Prefix Sum"
+      ],
       "patterns": []
     },
     "3968": {
