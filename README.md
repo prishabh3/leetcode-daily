@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798481034)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798558246)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798481034)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798558246)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,29 +24,29 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-139-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-140-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **🔥 Current Streak**: **11 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
-- **Distinct Problems Tracked**: **139**
-- **Total Accepted Submissions**: **154**
-- **Repository Solutions & Historical Versions**: **154** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **🔥 Current Streak**: **12 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
+- **Distinct Problems Tracked**: **140**
+- **Total Accepted Submissions**: **155**
+- **Repository Solutions & Historical Versions**: **155** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
 | 🟢 Easy | **23** |
 | 🟡 Medium | **112** |
-| 🔴 Hard | **4** |
+| 🔴 Hard | **5** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `132` |
+| C++ | `133` |
 | SQL | `4` |
 | Python 3 | `3` |
 
 ### 🏷️ Topic Tags
-`Array (12)` • `String (10)` • `Dynamic Programming (6)` • `Hash Table (5)` • `Math (4)` • `Simulation (4)` • `Depth-First Search (3)` • `Prefix Sum (3)` • `Breadth-First Search (2)` • `Two Pointers (2)` • `Matrix (2)` • `Greedy (2)` • `Stack (2)` • `Sorting (2)` • `Brainteaser (1)`
+`Array (13)` • `String (10)` • `Dynamic Programming (7)` • `Hash Table (5)` • `Math (4)` • `Simulation (4)` • `Depth-First Search (3)` • `Prefix Sum (3)` • `Bit Manipulation (2)` • `Breadth-First Search (2)` • `Two Pointers (2)` • `Matrix (2)` • `Greedy (2)` • `Graph Theory (2)` • `Stack (2)`
 
 ---
 
@@ -58,6 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [3530. Maximum Profit from Valid Topological Order in DAG](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag) | Hard | C++ | [solution.cpp](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag/cpp/solution.cpp) |
 | [3964. Minimum Lights to Illuminate a Road](./solutions/3964-minimum-lights-to-illuminate-a-road) | Medium | C++ | [solution.cpp](./solutions/3964-minimum-lights-to-illuminate-a-road/cpp/solution.cpp) |
 | [3894. Traffic Signal Color](./solutions/3894-traffic-signal-color) | Easy | C++ | [solution.cpp](./solutions/3894-traffic-signal-color/cpp/solution.cpp) |
 | [3842. Toggle Light Bulbs](./solutions/3842-toggle-light-bulbs) | Easy | C++ | [solution.cpp](./solutions/3842-toggle-light-bulbs/cpp/solution.cpp) |
@@ -65,10 +66,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [0319. Bulb Switcher](./solutions/0319-bulb-switcher) | Easy | C++ | [solution.cpp](./solutions/0319-bulb-switcher/cpp/solution.cpp) |
 | [2262. Total Appeal of A String](./solutions/2262-total-appeal-of-a-string) | Easy | C++ | [solution.cpp](./solutions/2262-total-appeal-of-a-string/cpp/solution.cpp) |
 | [3545. Minimum Deletions for At Most K Distinct Characters](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters) | Easy | C++ | [solution.cpp](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/cpp/solution.cpp) |
-| [2060. Check if an Original String Exists Given Two Encoded Strings](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings) | Easy | C++ | [solution.cpp](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (139)</strong></summary>
+<summary><strong>View All Tracked Problems (140)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -157,6 +157,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 3372 | [Longest Strictly Increasing or Strictly Decreasing Subarray](./solutions/3372-longest-strictly-increasing-or-strictly-decreasing-subarray) | Medium | [`C++`](./solutions/3372-longest-strictly-increasing-or-strictly-decreasing-subarray/cpp) | - | [Notes](./solutions/3372-longest-strictly-increasing-or-strictly-decreasing-subarray/notes.md) | 2026-11-17 | `2026-11-17` |
 | 3500 | [Minimum Cost to Divide Array Into Subarrays](./solutions/3500-minimum-cost-to-divide-array-into-subarrays) | Hard | [`C++`](./solutions/3500-minimum-cost-to-divide-array-into-subarrays/cpp) | Array, Dynamic Programming, Prefix Sum | [Notes](./solutions/3500-minimum-cost-to-divide-array-into-subarrays/notes.md) | 2026-12-18 | `2026-12-20` |
 | 3505 | [Minimum Operations to Make Elements Within K Subarrays Equal](./solutions/3505-minimum-operations-to-make-elements-within-k-subarrays-equal) | Medium | [`C++`](./solutions/3505-minimum-operations-to-make-elements-within-k-subarrays-equal/cpp) | - | [Notes](./solutions/3505-minimum-operations-to-make-elements-within-k-subarrays-equal/notes.md) | 2026-11-04 | `2026-11-06` |
+| 3530 | [Maximum Profit from Valid Topological Order in DAG](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag) | Hard | [`C++`](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag/cpp) | Array, Dynamic Programming, Bit Manipulation | [Notes](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag/notes.md) | 2026-12-29 | `2026-12-31` |
 | 3545 | [Minimum Deletions for At Most K Distinct Characters](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters) | Easy | [`C++`](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/cpp) | Hash Table, String, Greedy | [Notes](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/notes.md) | 2026-12-22 | `2026-12-24` |
 | 3561 | [Resulting String After Adjacent Removals](./solutions/3561-resulting-string-after-adjacent-removals) | Medium | [`C++`](./solutions/3561-resulting-string-after-adjacent-removals/cpp) | String, Stack, Simulation | [Notes](./solutions/3561-resulting-string-after-adjacent-removals/notes.md) | 2026-12-05 | `2026-12-07` |
 | 3576 | [Find Subtree Sizes After Changes](./solutions/3576-find-subtree-sizes-after-changes) | Medium | [`C++`](./solutions/3576-find-subtree-sizes-after-changes/cpp) | - | [Notes](./solutions/3576-find-subtree-sizes-after-changes/notes.md) | 2026-12-04 | `2026-12-05` |
@@ -216,7 +217,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-28T18:03:54.059Z`_
+_Last synchronized via LC-Sync: `2026-12-29T15:30:46.367Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout

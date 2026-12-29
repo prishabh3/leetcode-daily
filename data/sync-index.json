@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-28T18:03:54.059Z",
-  "totalProblems": 139,
-  "totalSubmissions": 154,
+  "lastUpdated": "2026-12-29T15:30:46.367Z",
+  "totalProblems": 140,
+  "totalSubmissions": 155,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1871,6 +1871,19 @@
       "filePath": "solutions/3964-minimum-lights-to-illuminate-a-road/cpp/solution.cpp",
       "solvedAt": "2026-12-28T18:03:52.446Z",
       "solveSeconds": 73
+    },
+    "maximum-profit-from-valid-topological-order-in-dag-54be328dcd59": {
+      "problemId": "3530",
+      "slug": "maximum-profit-from-valid-topological-order-in-dag",
+      "title": "Maximum Profit from Valid Topological Order in DAG",
+      "difficulty": "Hard",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "54be328dcd59eb0c8210dfc0f5e67ee8b882949c54a9bf75e2907fee9d3ebaed",
+      "syncedAt": "2026-12-29T15:30:46.367Z",
+      "filePath": "solutions/3530-maximum-profit-from-valid-topological-order-in-dag/cpp/solution.cpp",
+      "solvedAt": "2026-12-29T15:30:44.971Z",
+      "solveSeconds": 29
     }
   },
   "problems": {
@@ -2809,6 +2822,29 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-06",
       "tags": [],
+      "patterns": []
+    },
+    "3530": {
+      "id": "3530",
+      "title": "Maximum Profit from Valid Topological Order in DAG",
+      "slug": "maximum-profit-from-valid-topological-order-in-dag",
+      "difficulty": "Hard",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-29T15:30:46.367Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2026-12-31",
+      "lastReviewedAt": "2026-12-29T15:30:46.367Z",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Bit Manipulation",
+        "Graph Theory",
+        "Topological Sort",
+        "Bitmask"
+      ],
       "patterns": []
     },
     "3545": {
