@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-29T15:30:46.367Z",
-  "totalProblems": 140,
-  "totalSubmissions": 155,
+  "lastUpdated": "2026-12-30T00:32:56.940Z",
+  "totalProblems": 141,
+  "totalSubmissions": 156,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1884,6 +1884,19 @@
       "filePath": "solutions/3530-maximum-profit-from-valid-topological-order-in-dag/cpp/solution.cpp",
       "solvedAt": "2026-12-29T15:30:44.971Z",
       "solveSeconds": 29
+    },
+    "kth-distinct-string-in-an-array-39930ac7bb60": {
+      "problemId": "2053",
+      "slug": "kth-distinct-string-in-an-array",
+      "title": "Kth Distinct String in an Array",
+      "difficulty": "Easy",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "39930ac7bb609404e9b9502d2907c25c824f401f8bad9f9e3ad1161b88ff651c",
+      "syncedAt": "2026-12-30T00:32:56.940Z",
+      "filePath": "solutions/2053-kth-distinct-string-in-an-array/cpp/solution.cpp",
+      "solvedAt": "2026-12-30T00:32:55.617Z",
+      "solveSeconds": 32
     }
   },
   "problems": {
@@ -2319,6 +2332,27 @@
       "confidenceRating": 3,
       "nextReviewDate": "2026-11-17",
       "tags": [],
+      "patterns": []
+    },
+    "2053": {
+      "id": "2053",
+      "title": "Kth Distinct String in an Array",
+      "slug": "kth-distinct-string-in-an-array",
+      "difficulty": "Easy",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2026-12-30T00:32:56.940Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2027-01-01",
+      "lastReviewedAt": "2026-12-30T00:32:56.940Z",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Counting"
+      ],
       "patterns": []
     },
     "2060": {

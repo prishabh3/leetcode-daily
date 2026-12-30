@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798558246)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798590776)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798558246)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798590776)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,29 +24,29 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-140-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-141-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **🔥 Current Streak**: **12 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
-- **Distinct Problems Tracked**: **140**
-- **Total Accepted Submissions**: **155**
-- **Repository Solutions & Historical Versions**: **155** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **🔥 Current Streak**: **13 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
+- **Distinct Problems Tracked**: **141**
+- **Total Accepted Submissions**: **156**
+- **Repository Solutions & Historical Versions**: **156** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
-| 🟢 Easy | **23** |
+| 🟢 Easy | **24** |
 | 🟡 Medium | **112** |
 | 🔴 Hard | **5** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `133` |
+| C++ | `134` |
 | SQL | `4` |
 | Python 3 | `3` |
 
 ### 🏷️ Topic Tags
-`Array (13)` • `String (10)` • `Dynamic Programming (7)` • `Hash Table (5)` • `Math (4)` • `Simulation (4)` • `Depth-First Search (3)` • `Prefix Sum (3)` • `Bit Manipulation (2)` • `Breadth-First Search (2)` • `Two Pointers (2)` • `Matrix (2)` • `Greedy (2)` • `Graph Theory (2)` • `Stack (2)`
+`Array (14)` • `String (11)` • `Dynamic Programming (7)` • `Hash Table (6)` • `Math (4)` • `Simulation (4)` • `Depth-First Search (3)` • `Prefix Sum (3)` • `Bit Manipulation (2)` • `Breadth-First Search (2)` • `Two Pointers (2)` • `Matrix (2)` • `Counting (2)` • `Greedy (2)` • `Graph Theory (2)`
 
 ---
 
@@ -58,6 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [2053. Kth Distinct String in an Array](./solutions/2053-kth-distinct-string-in-an-array) | Easy | C++ | [solution.cpp](./solutions/2053-kth-distinct-string-in-an-array/cpp/solution.cpp) |
 | [3530. Maximum Profit from Valid Topological Order in DAG](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag) | Hard | C++ | [solution.cpp](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag/cpp/solution.cpp) |
 | [3964. Minimum Lights to Illuminate a Road](./solutions/3964-minimum-lights-to-illuminate-a-road) | Medium | C++ | [solution.cpp](./solutions/3964-minimum-lights-to-illuminate-a-road/cpp/solution.cpp) |
 | [3894. Traffic Signal Color](./solutions/3894-traffic-signal-color) | Easy | C++ | [solution.cpp](./solutions/3894-traffic-signal-color/cpp/solution.cpp) |
@@ -65,10 +66,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [0672. Bulb Switcher II](./solutions/0672-bulb-switcher-ii) | Medium | C++ | [solution.cpp](./solutions/0672-bulb-switcher-ii/cpp/solution.cpp) |
 | [0319. Bulb Switcher](./solutions/0319-bulb-switcher) | Easy | C++ | [solution.cpp](./solutions/0319-bulb-switcher/cpp/solution.cpp) |
 | [2262. Total Appeal of A String](./solutions/2262-total-appeal-of-a-string) | Easy | C++ | [solution.cpp](./solutions/2262-total-appeal-of-a-string/cpp/solution.cpp) |
-| [3545. Minimum Deletions for At Most K Distinct Characters](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters) | Easy | C++ | [solution.cpp](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (140)</strong></summary>
+<summary><strong>View All Tracked Problems (141)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -127,6 +127,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 1961 | [Check If String Is a Prefix of Array](./solutions/1961-check-if-string-is-a-prefix-of-array) | Easy | [`C++`](./solutions/1961-check-if-string-is-a-prefix-of-array/cpp) | Array, Two Pointers, String | [Notes](./solutions/1961-check-if-string-is-a-prefix-of-array/notes.md) | 2026-12-19 | `2026-12-21` |
 | 1992 | [Find All Groups of Farmland](./solutions/1992-find-all-groups-of-farmland) | Medium | [`C++`](./solutions/1992-find-all-groups-of-farmland/cpp) | Array, Depth-First Search, Breadth-First Search | [Notes](./solutions/1992-find-all-groups-of-farmland/notes.md) | 2026-12-15 | `2026-12-17` |
 | 2012 | [Process Tasks Using Servers](./solutions/2012-process-tasks-using-servers) | Medium | [`C++`](./solutions/2012-process-tasks-using-servers/cpp) | - | [Notes](./solutions/2012-process-tasks-using-servers/notes.md) | 2026-11-17 | `2026-11-17` |
+| 2053 | [Kth Distinct String in an Array](./solutions/2053-kth-distinct-string-in-an-array) | Easy | [`C++`](./solutions/2053-kth-distinct-string-in-an-array/cpp) | Array, Hash Table, String | [Notes](./solutions/2053-kth-distinct-string-in-an-array/notes.md) | 2026-12-30 | `2027-01-01` |
 | 2060 | [Check if an Original String Exists Given Two Encoded Strings](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings) | Easy | [`C++`](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings/cpp) | String, Dynamic Programming | [Notes](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings/notes.md) | 2026-12-21 | `2026-12-23` |
 | 2086 | [Minimum Number of Food Buckets to Feed the Hamsters](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters) | Medium | [`C++`](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/cpp) | String, Dynamic Programming, Greedy | [Notes](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/notes.md) | 2026-12-07 | `2026-12-09` |
 | 2088 | [Count Fertile Pyramids in a Land](./solutions/2088-count-fertile-pyramids-in-a-land) | Medium | [`C++`](./solutions/2088-count-fertile-pyramids-in-a-land/cpp) | Array, Dynamic Programming, Matrix | [Notes](./solutions/2088-count-fertile-pyramids-in-a-land/notes.md) | 2026-12-14 | `2026-12-17` |
@@ -217,7 +218,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-29T15:30:46.367Z`_
+_Last synchronized via LC-Sync: `2026-12-30T00:32:56.940Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout

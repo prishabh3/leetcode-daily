@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "2053",
+  "title": "Kth Distinct String in an Array",
+  "slug": "kth-distinct-string-in-an-array",
+  "url": "https://leetcode.com/problems/kth-distinct-string-in-an-array/?envType=daily-question&envId=2026-12-30",
+  "difficulty": "Easy",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-30T00:32:56.945Z",
+  "lastSyncedAt": "2026-12-30T00:32:56.940Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/2053-kth-distinct-string-in-an-array/cpp/solution.cpp",
+      "contentHash": "39930ac7bb609404e9b9502d2907c25c824f401f8bad9f9e3ad1161b88ff651c",
+      "syncedAt": "2026-12-30T00:32:56.940Z",
+      "solveSeconds": 32,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-30",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-30T00:32:56.946Z"
+    }
+  ],
+  "nextReviewDate": "2027-01-01",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}
