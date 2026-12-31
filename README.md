@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798590776)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798687795)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798590776)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798687795)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -26,16 +26,16 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 [![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-141-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **🔥 Current Streak**: **13 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
+- **🔥 Current Streak**: **14 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
 - **Distinct Problems Tracked**: **141**
-- **Total Accepted Submissions**: **156**
-- **Repository Solutions & Historical Versions**: **156** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **Total Accepted Submissions**: **157**
+- **Repository Solutions & Historical Versions**: **157** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
-| 🟢 Easy | **24** |
-| 🟡 Medium | **112** |
+| 🟢 Easy | **25** |
+| 🟡 Medium | **111** |
 | 🔴 Hard | **5** |
 
 ### 💻 Language Distribution
@@ -46,7 +46,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | Python 3 | `3` |
 
 ### 🏷️ Topic Tags
-`Array (14)` • `String (11)` • `Dynamic Programming (7)` • `Hash Table (6)` • `Math (4)` • `Simulation (4)` • `Depth-First Search (3)` • `Prefix Sum (3)` • `Bit Manipulation (2)` • `Breadth-First Search (2)` • `Two Pointers (2)` • `Matrix (2)` • `Counting (2)` • `Greedy (2)` • `Graph Theory (2)`
+`Array (14)` • `String (11)` • `Dynamic Programming (7)` • `Hash Table (6)` • `Math (4)` • `Simulation (4)` • `Depth-First Search (3)` • `Graph Theory (3)` • `Prefix Sum (3)` • `Bit Manipulation (2)` • `Breadth-First Search (2)` • `Two Pointers (2)` • `Matrix (2)` • `Counting (2)` • `Greedy (2)`
 
 ---
 
@@ -58,6 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [1791. Find Center of Star Graph](./solutions/1791-find-center-of-star-graph) | Easy | C++ | [solution.cpp](./solutions/1791-find-center-of-star-graph/cpp/solution.cpp) |
 | [2053. Kth Distinct String in an Array](./solutions/2053-kth-distinct-string-in-an-array) | Easy | C++ | [solution.cpp](./solutions/2053-kth-distinct-string-in-an-array/cpp/solution.cpp) |
 | [3530. Maximum Profit from Valid Topological Order in DAG](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag) | Hard | C++ | [solution.cpp](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag/cpp/solution.cpp) |
 | [3964. Minimum Lights to Illuminate a Road](./solutions/3964-minimum-lights-to-illuminate-a-road) | Medium | C++ | [solution.cpp](./solutions/3964-minimum-lights-to-illuminate-a-road/cpp/solution.cpp) |
@@ -65,7 +66,6 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [3842. Toggle Light Bulbs](./solutions/3842-toggle-light-bulbs) | Easy | C++ | [solution.cpp](./solutions/3842-toggle-light-bulbs/cpp/solution.cpp) |
 | [0672. Bulb Switcher II](./solutions/0672-bulb-switcher-ii) | Medium | C++ | [solution.cpp](./solutions/0672-bulb-switcher-ii/cpp/solution.cpp) |
 | [0319. Bulb Switcher](./solutions/0319-bulb-switcher) | Easy | C++ | [solution.cpp](./solutions/0319-bulb-switcher/cpp/solution.cpp) |
-| [2262. Total Appeal of A String](./solutions/2262-total-appeal-of-a-string) | Easy | C++ | [solution.cpp](./solutions/2262-total-appeal-of-a-string/cpp/solution.cpp) |
 
 <details>
 <summary><strong>View All Tracked Problems (141)</strong></summary>
@@ -121,7 +121,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 1692 | [Number of Ways to Reorder Array to Get Same BST](./solutions/1692-number-of-ways-to-reorder-array-to-get-same-bst) | Medium | [`C++`](./solutions/1692-number-of-ways-to-reorder-array-to-get-same-bst/cpp) | - | [Notes](./solutions/1692-number-of-ways-to-reorder-array-to-get-same-bst/notes.md) | 2026-10-25 | `2026-10-25` |
 | 1710 | [Find Servers That Handled Most Number of Requests](./solutions/1710-find-servers-that-handled-most-number-of-requests) | Medium | [`C++`](./solutions/1710-find-servers-that-handled-most-number-of-requests/cpp) | - | [Notes](./solutions/1710-find-servers-that-handled-most-number-of-requests/notes.md) | 2026-11-17 | `2026-11-17` |
 | 1737 | [Maximum Nesting Depth of the Parentheses](./solutions/1737-maximum-nesting-depth-of-the-parentheses) | Medium | [`C++`](./solutions/1737-maximum-nesting-depth-of-the-parentheses/cpp) | - | [Notes](./solutions/1737-maximum-nesting-depth-of-the-parentheses/notes.md) | 2026-10-25 | `2026-10-25` |
-| 1791 | [Richest Customer Wealth](./solutions/1791-richest-customer-wealth) | Medium | [`C++`](./solutions/1791-richest-customer-wealth/cpp) | - | [Notes](./solutions/1791-richest-customer-wealth/notes.md) | 2026-10-25 | `2026-10-25` |
+| 1791 | [Find Center of Star Graph](./solutions/1791-find-center-of-star-graph) | Easy | [`C++`](./solutions/1791-find-center-of-star-graph/cpp) | Graph Theory | [Notes](./solutions/1791-find-center-of-star-graph/notes.md) | 2026-12-31 | `2027-01-02` |
 | 1844 | [Replace All Digits with Characters](./solutions/1844-replace-all-digits-with-characters) | Easy | [`C++`](./solutions/1844-replace-all-digits-with-characters/cpp) | String | [Notes](./solutions/1844-replace-all-digits-with-characters/notes.md) | 2026-12-13 | `2026-12-15` |
 | 1882 | [Process Tasks Using Servers](./solutions/1882-process-tasks-using-servers) | Medium | [`C++`](./solutions/1882-process-tasks-using-servers/cpp) | - | [Notes](./solutions/1882-process-tasks-using-servers/notes.md) | 2026-11-07 | `2026-11-09` |
 | 1961 | [Check If String Is a Prefix of Array](./solutions/1961-check-if-string-is-a-prefix-of-array) | Easy | [`C++`](./solutions/1961-check-if-string-is-a-prefix-of-array/cpp) | Array, Two Pointers, String | [Notes](./solutions/1961-check-if-string-is-a-prefix-of-array/notes.md) | 2026-12-19 | `2026-12-21` |
@@ -218,7 +218,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-30T00:32:56.940Z`_
+_Last synchronized via LC-Sync: `2026-12-31T03:29:55.154Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout

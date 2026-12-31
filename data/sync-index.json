@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-30T00:32:56.940Z",
+  "lastUpdated": "2026-12-31T03:29:55.154Z",
   "totalProblems": 141,
-  "totalSubmissions": 156,
+  "totalSubmissions": 157,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1897,6 +1897,19 @@
       "filePath": "solutions/2053-kth-distinct-string-in-an-array/cpp/solution.cpp",
       "solvedAt": "2026-12-30T00:32:55.617Z",
       "solveSeconds": 32
+    },
+    "find-center-of-star-graph-c52020358c14": {
+      "problemId": "1791",
+      "slug": "find-center-of-star-graph",
+      "title": "Find Center of Star Graph",
+      "difficulty": "Easy",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "c52020358c147f7772a78b0aad5d15de89b86c544e73b213ce51ab7dec30dfbb",
+      "syncedAt": "2026-12-31T03:29:55.154Z",
+      "filePath": "solutions/1791-find-center-of-star-graph/cpp/solution.cpp",
+      "solvedAt": "2026-12-31T03:05:56.511Z",
+      "solveSeconds": 32
     }
   },
   "problems": {
@@ -2232,17 +2245,20 @@
     },
     "1791": {
       "id": "1791",
-      "title": "Richest Customer Wealth",
-      "slug": "richest-customer-wealth",
-      "difficulty": "Medium",
+      "title": "Find Center of Star Graph",
+      "slug": "find-center-of-star-graph",
+      "difficulty": "Easy",
       "languages": [
         "cpp"
       ],
       "approachesCount": 1,
-      "lastSyncedAt": "2026-10-25T10:43:42.019Z",
+      "lastSyncedAt": "2026-12-31T03:29:55.154Z",
       "confidenceRating": 3,
-      "nextReviewDate": "2026-10-25",
-      "tags": [],
+      "nextReviewDate": "2027-01-02",
+      "lastReviewedAt": "2026-12-31T03:29:55.154Z",
+      "tags": [
+        "Graph Theory"
+      ],
       "patterns": []
     },
     "1844": {

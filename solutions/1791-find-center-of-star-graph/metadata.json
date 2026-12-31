@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "1791",
+  "title": "Find Center of Star Graph",
+  "slug": "find-center-of-star-graph",
+  "url": "https://leetcode.com/problems/find-center-of-star-graph/?envType=daily-question&envId=2026-12-31",
+  "difficulty": "Easy",
+  "tags": [
+    "Graph Theory"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2026-12-31T03:29:55.166Z",
+  "lastSyncedAt": "2026-12-31T03:29:55.154Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/1791-find-center-of-star-graph/cpp/solution.cpp",
+      "contentHash": "c52020358c147f7772a78b0aad5d15de89b86c544e73b213ce51ab7dec30dfbb",
+      "syncedAt": "2026-12-31T03:29:55.154Z",
+      "solveSeconds": 32,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2026-12-31",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2026-12-31T03:29:55.166Z"
+    }
+  ],
+  "nextReviewDate": "2027-01-02",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

@@ -8,9 +8,9 @@
   <!-- Stacked Progress Bar -->
   <g transform="translate(24, 55)">
     <rect width="380" height="10" rx="5" fill="#21262d" />
-    <rect x="0" y="0" width="65" height="10" rx="5" fill="#238636" />
-    <rect x="65" y="0" width="302" height="10" fill="#d29922" />
-    <rect x="367" y="0" width="13" height="10" rx="5" fill="#da3633" />
+    <rect x="0" y="0" width="67" height="10" rx="5" fill="#238636" />
+    <rect x="67" y="0" width="299" height="10" fill="#d29922" />
+    <rect x="366" y="0" width="13" height="10" rx="5" fill="#da3633" />
   </g>
   
   <!-- Statistics Table -->
@@ -18,13 +18,13 @@
     <!-- Easy -->
     <circle cx="6" cy="6" r="5" fill="#238636" />
     <text x="20" y="10" fill="#c9d1d9" font-size="13">Easy</text>
-    <text x="100" y="10" fill="#f0f6fc" font-size="13" font-weight="600">24</text>
-    <text x="130" y="10" fill="#8b949e" font-size="12">(17%)</text>
+    <text x="100" y="10" fill="#f0f6fc" font-size="13" font-weight="600">25</text>
+    <text x="130" y="10" fill="#8b949e" font-size="12">(18%)</text>
     
     <!-- Medium -->
     <circle cx="6" cy="36" r="5" fill="#d29922" />
     <text x="20" y="40" fill="#c9d1d9" font-size="13">Medium</text>
-    <text x="100" y="40" fill="#f0f6fc" font-size="13" font-weight="600">112</text>
+    <text x="100" y="40" fill="#f0f6fc" font-size="13" font-weight="600">111</text>
     <text x="130" y="40" fill="#8b949e" font-size="12">(79%)</text>
     
     <!-- Hard -->
@@ -37,7 +37,7 @@
     <line x1="220" y1="0" x2="220" y2="76" stroke="#30363d" stroke-width="1" />
     
     <text x="240" y="20" fill="#8b949e" font-size="12">Total Solutions</text>
-    <text x="240" y="40" fill="#58a6ff" font-size="18" font-weight="600">156</text>
+    <text x="240" y="40" fill="#58a6ff" font-size="18" font-weight="600">157</text>
     
     <text x="340" y="20" fill="#8b949e" font-size="12">Reviews Completed</text>
     <text x="340" y="40" fill="#3fb950" font-size="18" font-weight="600">0</text>
