@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "id": "0278",
+  "title": "First Bad Version",
+  "slug": "first-bad-version",
+  "url": "https://leetcode.com/problems/first-bad-version/?envType=daily-question&envId=2027-01-01",
+  "difficulty": "Easy",
+  "tags": [
+    "Binary Search",
+    "Interactive"
+  ],
+  "patterns": [],
+  "firstTrackedAt": "2027-01-01T04:46:01.729Z",
+  "lastSyncedAt": "2027-01-01T04:46:01.719Z",
+  "solutions": {
+    "cpp/solution": {
+      "language": "cpp",
+      "approachName": "solution",
+      "filePath": "solutions/0278-first-bad-version/cpp/solution.cpp",
+      "contentHash": "934d9d42e23e5b9d54926a8f6597097b02bff49d58a2d9740f70e450a1c68e7d",
+      "syncedAt": "2027-01-01T04:46:01.719Z",
+      "solveSeconds": 64,
+      "complexity": {
+        "time": "O(?)",
+        "space": "O(?)"
+      }
+    }
+  },
+  "confidenceRating": 3,
+  "reviewHistory": [
+    {
+      "date": "2027-01-01",
+      "rating": 3,
+      "recalled": true,
+      "intervalDays": 2,
+      "kind": "solve",
+      "recordedAt": "2027-01-01T04:46:01.729Z"
+    }
+  ],
+  "nextReviewDate": "2027-01-03",
+  "reviewsCount": 0,
+  "failedRecallCount": 0,
+  "verifiedComplexity": false
+}

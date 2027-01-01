@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-31T03:29:55.154Z",
-  "totalProblems": 141,
-  "totalSubmissions": 157,
+  "lastUpdated": "2027-01-01T04:46:01.719Z",
+  "totalProblems": 142,
+  "totalSubmissions": 158,
   "submissions": {
     "1794703316": {
       "problemId": "1612",
@@ -1910,6 +1910,19 @@
       "filePath": "solutions/1791-find-center-of-star-graph/cpp/solution.cpp",
       "solvedAt": "2026-12-31T03:05:56.511Z",
       "solveSeconds": 32
+    },
+    "first-bad-version-934d9d42e23e": {
+      "problemId": "0278",
+      "slug": "first-bad-version",
+      "title": "First Bad Version",
+      "difficulty": "Easy",
+      "language": "cpp",
+      "approachName": "solution",
+      "contentHash": "934d9d42e23e5b9d54926a8f6597097b02bff49d58a2d9740f70e450a1c68e7d",
+      "syncedAt": "2027-01-01T04:46:01.719Z",
+      "filePath": "solutions/0278-first-bad-version/cpp/solution.cpp",
+      "solvedAt": "2027-01-01T04:45:59.878Z",
+      "solveSeconds": 64
     }
   },
   "problems": {
@@ -4157,6 +4170,25 @@
         "Bit Manipulation",
         "Depth-First Search",
         "Breadth-First Search"
+      ],
+      "patterns": []
+    },
+    "0278": {
+      "id": "0278",
+      "title": "First Bad Version",
+      "slug": "first-bad-version",
+      "difficulty": "Easy",
+      "languages": [
+        "cpp"
+      ],
+      "approachesCount": 1,
+      "lastSyncedAt": "2027-01-01T04:46:01.719Z",
+      "confidenceRating": 3,
+      "nextReviewDate": "2027-01-03",
+      "lastReviewedAt": "2027-01-01T04:46:01.719Z",
+      "tags": [
+        "Binary Search",
+        "Interactive"
       ],
       "patterns": []
     }

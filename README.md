@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798687795)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798778761)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798687795)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798778761)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,24 +24,24 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-141-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-142-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **🔥 Current Streak**: **14 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
-- **Distinct Problems Tracked**: **141**
-- **Total Accepted Submissions**: **157**
-- **Repository Solutions & Historical Versions**: **157** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **🔥 Current Streak**: **15 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
+- **Distinct Problems Tracked**: **142**
+- **Total Accepted Submissions**: **158**
+- **Repository Solutions & Historical Versions**: **158** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
-| 🟢 Easy | **25** |
+| 🟢 Easy | **26** |
 | 🟡 Medium | **111** |
 | 🔴 Hard | **5** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `134` |
+| C++ | `135` |
 | SQL | `4` |
 | Python 3 | `3` |
 
@@ -58,6 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [0278. First Bad Version](./solutions/0278-first-bad-version) | Easy | C++ | [solution.cpp](./solutions/0278-first-bad-version/cpp/solution.cpp) |
 | [1791. Find Center of Star Graph](./solutions/1791-find-center-of-star-graph) | Easy | C++ | [solution.cpp](./solutions/1791-find-center-of-star-graph/cpp/solution.cpp) |
 | [2053. Kth Distinct String in an Array](./solutions/2053-kth-distinct-string-in-an-array) | Easy | C++ | [solution.cpp](./solutions/2053-kth-distinct-string-in-an-array/cpp/solution.cpp) |
 | [3530. Maximum Profit from Valid Topological Order in DAG](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag) | Hard | C++ | [solution.cpp](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag/cpp/solution.cpp) |
@@ -65,10 +66,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [3894. Traffic Signal Color](./solutions/3894-traffic-signal-color) | Easy | C++ | [solution.cpp](./solutions/3894-traffic-signal-color/cpp/solution.cpp) |
 | [3842. Toggle Light Bulbs](./solutions/3842-toggle-light-bulbs) | Easy | C++ | [solution.cpp](./solutions/3842-toggle-light-bulbs/cpp/solution.cpp) |
 | [0672. Bulb Switcher II](./solutions/0672-bulb-switcher-ii) | Medium | C++ | [solution.cpp](./solutions/0672-bulb-switcher-ii/cpp/solution.cpp) |
-| [0319. Bulb Switcher](./solutions/0319-bulb-switcher) | Easy | C++ | [solution.cpp](./solutions/0319-bulb-switcher/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (141)</strong></summary>
+<summary><strong>View All Tracked Problems (142)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -88,6 +88,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 0178 | [Rank Scores](./solutions/0178-rank-scores) | Medium | [`SQL`](./solutions/0178-rank-scores/sql) | - | [Notes](./solutions/0178-rank-scores/notes.md) | 2026-10-25 | `2026-10-27` |
 | 0197 | [Rising Temperature](./solutions/0197-rising-temperature) | Easy | [`SQL`](./solutions/0197-rising-temperature/sql) | - | [Notes](./solutions/0197-rising-temperature/notes.md) | 2026-10-25 | `2026-10-27` |
 | 0228 | [Summary Ranges](./solutions/0228-summary-ranges) | Medium | [`C++`](./solutions/0228-summary-ranges/cpp) | - | [Notes](./solutions/0228-summary-ranges/notes.md) | 2026-10-25 | `2026-10-25` |
+| 0278 | [First Bad Version](./solutions/0278-first-bad-version) | Easy | [`C++`](./solutions/0278-first-bad-version/cpp) | Binary Search, Interactive | [Notes](./solutions/0278-first-bad-version/notes.md) | 2027-01-01 | `2027-01-03` |
 | 0301 | [Remove Invalid Parentheses](./solutions/0301-remove-invalid-parentheses) | Medium | [`C++`](./solutions/0301-remove-invalid-parentheses/cpp) | - | [Notes](./solutions/0301-remove-invalid-parentheses/notes.md) | 2026-10-25 | `2026-10-25` |
 | 0319 | [Bulb Switcher](./solutions/0319-bulb-switcher) | Easy | [`C++`](./solutions/0319-bulb-switcher/cpp) | Math, Brainteaser | [Notes](./solutions/0319-bulb-switcher/notes.md) | 2026-12-24 | `2026-12-26` |
 | 0448 | [Find All Numbers Disappeared in an Array](./solutions/0448-find-all-numbers-disappeared-in-an-array) | Medium | [`C++`](./solutions/0448-find-all-numbers-disappeared-in-an-array/cpp) | - | [Notes](./solutions/0448-find-all-numbers-disappeared-in-an-array/notes.md) | 2026-10-25 | `2026-10-25` |
@@ -218,7 +219,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2026-12-31T03:29:55.154Z`_
+_Last synchronized via LC-Sync: `2027-01-01T04:46:01.719Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
