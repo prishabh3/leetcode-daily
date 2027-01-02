@@ -11,10 +11,10 @@
 - **Total Solved on LeetCode**: **108** (🟢 Easy: **39** • 🟡 Medium: **50** • 🔴 Hard: **19**) • Ranking: `#1650932`
 
 ### 📈 Account Statistics
-[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798778761)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Stats](https://leetcard.jacoblin.cool/rishxxbh?theme=dark&font=Roboto&v=1798858428)](https://leetcode.com/u/rishxxbh/)
 
 ### 🔥 Submission Activity Heatmap
-[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798778761)](https://leetcode.com/u/rishxxbh/)
+[![LeetCode Heatmap](https://leetcard.jacoblin.cool/rishxxbh?ext=heatmap&theme=dark&v=1798858428)](https://leetcode.com/u/rishxxbh/)
 
 _External card caching notice: JacobLinCool and GitHub Camo cache card graphics for 1–4 hours. Local repository records below are updated immediately upon every sync._
 
@@ -24,29 +24,29 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
   <img src="./assets/progress.svg" alt="LC-Sync Progress" width="450" />
 </p>
 
-[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-142-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
+[![Problems Tracked](https://img.shields.io/badge/Problems%20Tracked-143-blue)]() [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?logo=leetcode)](https://leetcode.com/u/rishxxbh/) [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/prishabh3)
 
-- **🔥 Current Streak**: **15 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
-- **Distinct Problems Tracked**: **142**
-- **Total Accepted Submissions**: **158**
-- **Repository Solutions & Historical Versions**: **158** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
+- **🔥 Current Streak**: **16 days** • 🏆 Longest: **22** • 🎯 Daily goal: **1** problem/day
+- **Distinct Problems Tracked**: **143**
+- **Total Accepted Submissions**: **159**
+- **Repository Solutions & Historical Versions**: **159** • [GitHub Solutions Repo](https://github.com/prishabh3/leetcode-daily)
 
 ### 🎯 Difficulty Breakdown
 | Difficulty | Solved |
 | :--- | :--- |
-| 🟢 Easy | **26** |
+| 🟢 Easy | **27** |
 | 🟡 Medium | **111** |
 | 🔴 Hard | **5** |
 
 ### 💻 Language Distribution
 | Language | Solved Problems |
 | :--- | :--- |
-| C++ | `135` |
+| C++ | `136` |
 | SQL | `4` |
 | Python 3 | `3` |
 
 ### 🏷️ Topic Tags
-`Array (14)` • `String (11)` • `Dynamic Programming (7)` • `Hash Table (6)` • `Math (4)` • `Simulation (4)` • `Depth-First Search (3)` • `Graph Theory (3)` • `Prefix Sum (3)` • `Bit Manipulation (2)` • `Breadth-First Search (2)` • `Two Pointers (2)` • `Matrix (2)` • `Counting (2)` • `Greedy (2)`
+`Array (14)` • `String (12)` • `Hash Table (7)` • `Dynamic Programming (7)` • `Math (4)` • `Simulation (4)` • `Depth-First Search (3)` • `Graph Theory (3)` • `Prefix Sum (3)` • `Bit Manipulation (2)` • `Breadth-First Search (2)` • `Two Pointers (2)` • `Matrix (2)` • `Counting (2)` • `Greedy (2)`
 
 ---
 
@@ -58,6 +58,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 | Problem | Difficulty | Language | Solution |
 | :--- | :-: | :--- | :--- |
+| [1796. Second Largest Digit in a String](./solutions/1796-second-largest-digit-in-a-string) | Easy | C++ | [solution.cpp](./solutions/1796-second-largest-digit-in-a-string/cpp/solution.cpp) |
 | [0278. First Bad Version](./solutions/0278-first-bad-version) | Easy | C++ | [solution.cpp](./solutions/0278-first-bad-version/cpp/solution.cpp) |
 | [1791. Find Center of Star Graph](./solutions/1791-find-center-of-star-graph) | Easy | C++ | [solution.cpp](./solutions/1791-find-center-of-star-graph/cpp/solution.cpp) |
 | [2053. Kth Distinct String in an Array](./solutions/2053-kth-distinct-string-in-an-array) | Easy | C++ | [solution.cpp](./solutions/2053-kth-distinct-string-in-an-array/cpp/solution.cpp) |
@@ -65,10 +66,9 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | [3964. Minimum Lights to Illuminate a Road](./solutions/3964-minimum-lights-to-illuminate-a-road) | Medium | C++ | [solution.cpp](./solutions/3964-minimum-lights-to-illuminate-a-road/cpp/solution.cpp) |
 | [3894. Traffic Signal Color](./solutions/3894-traffic-signal-color) | Easy | C++ | [solution.cpp](./solutions/3894-traffic-signal-color/cpp/solution.cpp) |
 | [3842. Toggle Light Bulbs](./solutions/3842-toggle-light-bulbs) | Easy | C++ | [solution.cpp](./solutions/3842-toggle-light-bulbs/cpp/solution.cpp) |
-| [0672. Bulb Switcher II](./solutions/0672-bulb-switcher-ii) | Medium | C++ | [solution.cpp](./solutions/0672-bulb-switcher-ii/cpp/solution.cpp) |
 
 <details>
-<summary><strong>View All Tracked Problems (142)</strong></summary>
+<summary><strong>View All Tracked Problems (143)</strong></summary>
 
 | # | Title | Difficulty | Languages | Topics | Notes | Date Solved | Next Revision |
 | :-: | :--- | :-: | :--- | :--- | :-: | :-: | :-: |
@@ -123,6 +123,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 | 1710 | [Find Servers That Handled Most Number of Requests](./solutions/1710-find-servers-that-handled-most-number-of-requests) | Medium | [`C++`](./solutions/1710-find-servers-that-handled-most-number-of-requests/cpp) | - | [Notes](./solutions/1710-find-servers-that-handled-most-number-of-requests/notes.md) | 2026-11-17 | `2026-11-17` |
 | 1737 | [Maximum Nesting Depth of the Parentheses](./solutions/1737-maximum-nesting-depth-of-the-parentheses) | Medium | [`C++`](./solutions/1737-maximum-nesting-depth-of-the-parentheses/cpp) | - | [Notes](./solutions/1737-maximum-nesting-depth-of-the-parentheses/notes.md) | 2026-10-25 | `2026-10-25` |
 | 1791 | [Find Center of Star Graph](./solutions/1791-find-center-of-star-graph) | Easy | [`C++`](./solutions/1791-find-center-of-star-graph/cpp) | Graph Theory | [Notes](./solutions/1791-find-center-of-star-graph/notes.md) | 2026-12-31 | `2027-01-02` |
+| 1796 | [Second Largest Digit in a String](./solutions/1796-second-largest-digit-in-a-string) | Easy | [`C++`](./solutions/1796-second-largest-digit-in-a-string/cpp) | Hash Table, String | [Notes](./solutions/1796-second-largest-digit-in-a-string/notes.md) | 2027-01-02 | `2027-01-04` |
 | 1844 | [Replace All Digits with Characters](./solutions/1844-replace-all-digits-with-characters) | Easy | [`C++`](./solutions/1844-replace-all-digits-with-characters/cpp) | String | [Notes](./solutions/1844-replace-all-digits-with-characters/notes.md) | 2026-12-13 | `2026-12-15` |
 | 1882 | [Process Tasks Using Servers](./solutions/1882-process-tasks-using-servers) | Medium | [`C++`](./solutions/1882-process-tasks-using-servers/cpp) | - | [Notes](./solutions/1882-process-tasks-using-servers/notes.md) | 2026-11-07 | `2026-11-09` |
 | 1961 | [Check If String Is a Prefix of Array](./solutions/1961-check-if-string-is-a-prefix-of-array) | Easy | [`C++`](./solutions/1961-check-if-string-is-a-prefix-of-array/cpp) | Array, Two Pointers, String | [Notes](./solutions/1961-check-if-string-is-a-prefix-of-array/notes.md) | 2026-12-19 | `2026-12-21` |
@@ -219,7 +220,7 @@ _External card caching notice: JacobLinCool and GitHub Camo cache card graphics 
 
 ---
 
-_Last synchronized via LC-Sync: `2027-01-01T04:46:01.719Z`_
+_Last synchronized via LC-Sync: `2027-01-02T02:53:48.420Z`_
 <!-- lc-sync:end -->
 
 ### 📂 Repository Layout
